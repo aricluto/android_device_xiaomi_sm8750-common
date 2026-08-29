@@ -11,6 +11,9 @@ persist.vendor.camera.sdk.third.jpegr.enable u:object_r:vendor_camera_prop:s0 ex
 persist.vendor.cameraid.totalnum u:object_r:vendor_camera_prop:s0
 vendor.camera.sensor. u:object_r:vendor_camera_sensor_prop:s0
 
+# PowerShare
+persist.vendor.powershare.min_battery u:object_r:vendor_powershare_prop:s0 exact int
+
 # Displayfeature
 init.svc.vendor.displayfeatureaidl-hal u:object_r:vendor_displayfeature_prop:s0
 persist.vendor.dc_backlight.enable u:object_r:vendor_displayfeature_prop:s0

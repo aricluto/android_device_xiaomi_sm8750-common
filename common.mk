@@ -205,9 +205,14 @@ PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
     $(LOCAL_PATH)/configs/linker.config.json
 
 # Lineage Health
+ifneq ($(filter haotian,$(TARGET_DEVICE)),)
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/xm_power/charger/smart_charge/smart_night)
+else
 $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/qcom-battery/night_charging)
+endif
 $(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
 $(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
+$(call soong_config_set,lineage_health,charging_control_supports_bypass,false)
 
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
@@ -267,10 +272,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     vendor/qcom/opensource/power/config/sun/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
 
-ifneq ($(filter miro piano,$(TARGET_DEVICE)),)
 # PowerShare
+ifneq ($(filter haotian,$(TARGET_DEVICE)),)
+$(call soong_config_set,lineage_powershare,powershare_path,/sys/class/xm_power/charger/wls_rev_charge/reverse_chg_mode)
+else ifneq ($(filter miro piano,$(TARGET_DEVICE)),)
 $(call soong_config_set,lineage_powershare,powershare_path,/sys/class/qcom-battery/reverse_chg_mode)
+endif
 
+ifneq ($(filter haotian miro piano,$(TARGET_DEVICE)),)
 PRODUCT_PACKAGES += \
     vendor.lineage.powershare-service.default
 endif

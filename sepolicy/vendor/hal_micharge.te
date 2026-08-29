@@ -7,6 +7,9 @@ hal_client_domain(hal_micharge_default, hal_micharge)
 hal_server_domain(hal_micharge_default, hal_micharge)
 init_daemon_domain(hal_micharge_default)
 
+# The platform-signed, local-only haotian charging page uses the stock HAL.
+hal_client_domain(platform_app, hal_micharge)
+
 r_dir_file(hal_micharge_default, vendor_sysfs_battery_supply)
 r_dir_file(hal_micharge_default, vendor_sysfs_qcom_battery)
 r_dir_file(hal_micharge_default, vendor_sysfs_usb_node)
