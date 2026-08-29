@@ -16,6 +16,8 @@ type vendor_sysfs_xm_power, fs_type, sysfs_type;
 
 # Diag
 type minidump_data_file, data_file_type, file_type;
+type ta_data_file, data_file_type, file_type;
+type vendor_qrtr_data_file, data_file_type, file_type;
 type vendor_bsp_data_log_file, data_file_type, file_type;
 
 # Display

@@ -1,11 +1,11 @@
-#  Common device configuration for Xiaomi 8750 family
+# Common device configuration for Xiaomi SM8750 devices
 
-Currently supported devices
+Currently supported devices:
 
 - Xiaomi 15 Pro (Haotian)
 
 
-Might (or might not) support 
+The platform may also be useful for:
 - Xiaomi 15 (Dada)
 - Xiaomi 15 Ultra (Xuanyuan)
 - Xiaomi Redmi Turbo 4 Pro (Onyx)

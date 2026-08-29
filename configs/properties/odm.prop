@@ -84,8 +84,8 @@ vendor.display.boost_cpu_layer_number_threshold=12
 vendor.display.disable_3d_adaptive_tm=1
 vendor.display.disable_stc_dimming=1
 vendor.display.disable_sdr_dimming=0
-vendor.display.disable_cwb_call=1
-vendor.display.enable_cwb_notify_sensor=0
+vendor.display.disable_cwb_call=0
+vendor.display.enable_cwb_notify_sensor=1
 vendor.display.enable_aod_insert_black_frame=1
 vendor.display.enable_hdr10_gpu_target=0
 vendor.display.enable_demura=1
@@ -113,7 +113,7 @@ persist.vendor.dc_backlight.enable=false
 persist.vendor.dc_backlight.threshold=0
 
 # NFC
-ro.vendor.se.type=HCE,UICC
+ro.vendor.se.type?=HCE,UICC
 ro.vendor.nfc.repair=1
 ro.vendor.nfc.dispatch_optim=2
 ro.vendor.nfc.disable.i2c=false

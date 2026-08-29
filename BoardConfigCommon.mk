@@ -70,6 +70,7 @@ BOARD_BOOTCONFIG := \
     androidboot.hypervisor.protected_vm.supported=0 \
     androidboot.load_modules_parallel=true \
     androidboot.memcg=1 \
+    androidboot.selinux=permissive \
     androidboot.vendor.qspa=true \
     androidboot.usbcontroller=a600000.dwc3
 
@@ -166,7 +167,10 @@ DEVICE_MATRIX_FILE := \
 DEVICE_MANIFEST_SKUS := sun
 DEVICE_MANIFEST_SUN_FILES := \
     $(COMMON_PATH)/configs/vintf/manifest_xiaomi.xml \
-    $(COMMON_PATH)/configs/vintf/manifest_sun.xml
+    $(COMMON_PATH)/configs/vintf/manifest_sun.xml \
+    hardware/qcom-caf/sm8750/audio/primary-hal/hal/default/manifest_audiocorehal_default.xml \
+    hardware/qcom-caf/sm8750/audio/primary-hal/hal/core/configs/sun/manifest_audio_qti_services.xml \
+    hardware/qcom-caf/sm8750/audio/primary-hal/hal/effects/audioeffectservice_qti.xml
 
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn

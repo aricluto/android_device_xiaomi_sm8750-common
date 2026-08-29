@@ -41,8 +41,22 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'odm/bin/hw/mfp-daemon': blob_fixup()
+        .replace_needed(
+            'android.hardware.biometrics.fingerprint-V5-ndk.so',
+            'android.hardware.biometrics.fingerprint-V5-ndk_xiaomi.so'
+        )
+        .replace_needed(
+            'android.hardware.sensors-V2-ndk.so',
+            'android.hardware.sensors-V2-ndk_xiaomi.so'
+        ),
+    'odm/etc/init/init.mfp-daemon.aidl.rc': blob_fixup()
+        .regex_replace(
+            r'\n    seclabel u:r:vendor_mfp-daemon:s0',
+            ''
+        ),
     (
-        'vendor/lib64/libwfdmmsrc_proprietary.so',
+       'vendor/lib64/libwfdmmsrc_proprietary.so',
     ): blob_fixup()
         .replace_needed(
             'android.media.audio.common.types-V2-ndk.so', 
@@ -170,13 +184,17 @@ blob_fixups: blob_fixups_user_type = {
             'libtinyxml2.so',
             'libtinyxml2-v34.so'
         ),
-     (
+    (
        'odm/lib64/libqc_hal.so',
-       'odm/lib64/hw/fingerprint.qcom_us.default.so',
-     ): blob_fixup()
+       'odm/lib64/hw/fingerprint.qcom_us.so',
+    ): blob_fixup()
         .replace_needed(
             'android.hardware.biometrics.fingerprint-V5-ndk.so',
             'android.hardware.biometrics.fingerprint-V4-ndk.so'
+        )
+        .replace_needed(
+            'android.hardware.sensors-V2-ndk.so',
+            'android.hardware.sensors-V3-ndk.so'
         ),
      (
        'odm/lib64/libmiXmlParser.so',

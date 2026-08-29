@@ -1035,6 +1035,15 @@ on property:sys.boot_completed=1 && property:ro.build.type=user && property:ro.d
     chmod 0666 /sys/class/thermal/thermal_zone66/temp
     chmod 0666 /sys/class/thermal/thermal_zone65/temp
 
+# Bring-up debugging: expose a root, unauthenticated USB adbd even when the
+# framework never reaches the developer-options service.
+on boot
+    setprop service.adb.root 1
+    setprop persist.sys.usb.config adb
+    setprop sys.usb.config none
+    start adbd
+    setprop sys.usb.config adb
+
 service qrtr-lookup /vendor/bin/qrtr-lookup
     class core
     user system

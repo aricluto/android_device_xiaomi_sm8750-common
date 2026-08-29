@@ -44,6 +44,13 @@ attribute hal_mlipay;
 attribute hal_mlipay_server;
 attribute hal_mlipay_client;
 
+# Xiaomi security services
+hal_attribute(mfidoca)
+hal_attribute(mtdservice)
+hal_attribute(tidaservice)
+hal_attribute(idmanager)
+hal_attribute(misyscore)
+
 # Micharge
 attribute hal_micharge;
 attribute hal_micharge_server;

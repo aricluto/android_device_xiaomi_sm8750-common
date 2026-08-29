@@ -140,8 +140,9 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint-service.xiaomi.sm8750 \
-    libudfpshandler
+    android.hardware.biometrics.fingerprint-V5-ndk_xiaomi \
+    android.hardware.sensors-V2-ndk_xiaomi \
+    mfp-daemon
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml

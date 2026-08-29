@@ -12,6 +12,7 @@ cc_library {
     compile_multilib: "64",
     shared_libs: [
         "libbase",
+        "libdl",
     ],
     static_libs: [
         "android.hardware.biometrics.fingerprint-V4-ndk",

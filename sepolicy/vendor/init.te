@@ -12,4 +12,8 @@ set_prop(vendor_init, vendor_touchfeature_prop)
 allow vendor_init minidump_data_file:dir create_dir_perms;
 allow vendor_init minidump_data_file:file create_file_perms;
 
+allow vendor_qti_init_shell proc_page_cluster:file w_file_perms;
+
+get_prop(vendor_hal_gatekeeper_qti, vendor_keymint_retry_timer_prop)
+
 allow init nfc:binder call;

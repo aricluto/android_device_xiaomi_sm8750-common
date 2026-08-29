@@ -55,8 +55,9 @@ namespace {
 constexpr int32_t kSensorHandle = 1;
 constexpr int32_t kPrimaryTouchId = 0;
 constexpr int32_t kTouchModeFodEnable = 10;
-constexpr int32_t kTouchModeFodIconEnable = 16;
+constexpr int32_t kGetModeValueTransaction = FIRST_CALL_TRANSACTION;
 constexpr int32_t kSetModeValueTransaction = FIRST_CALL_TRANSACTION + 8;
+constexpr int32_t kTouchModeWatchdogMs = 2000;
 constexpr int32_t kUdfpsBoundsMargin = 24;
 constexpr float kSyntheticUdfpsMajorMinor = 20.0f;
 constexpr char kInputDeviceName[] = "Xiaomi_Touch_Input";
@@ -126,6 +127,7 @@ class UdfpsInputSubHal : public ISensorsSubHal {
     const std::string getName() override { return "XiaomiSm8750UdfpsInputSubHal"; }
 
   private:
+    bool getTouchFeatureMode(int32_t mode, int32_t* value);
     bool setTouchFeatureMode(int32_t mode, int32_t value);
     bool setUdfpsTouchMode(bool enabled);
     bool ensureTouchFeatureBinderLocked();
@@ -167,8 +169,14 @@ UdfpsInputSubHal::UdfpsInputSubHal() {
     mSensorInfo.name = "UDFPS Sensor";
     mSensorInfo.vendor = "Xiaomi";
     mSensorInfo.version = 1;
-    mSensorInfo.type = static_cast<SensorType>(
-            static_cast<int32_t>(SensorType::DEVICE_PRIVATE_BASE) + 3);
+    // Xiaomi's FodSensorMonitor asks sensorservice for exactly
+    // SensorType::DEVICE_PRIVATE_BASE.  Registering this bridge at a private
+    // offset leaves it visible in dumpsys, but the stock fingerprint daemon
+    // never activates it and touchfeature modes 10/16 remain disabled.
+    mSensorInfo.type = SensorType::DEVICE_PRIVATE_BASE;
+    // Keep the Lineage sensor string used by SystemUI's doze UDFPS trigger,
+    // while the numeric type remains Xiaomi's DEVICE_PRIVATE_BASE for the
+    // stock FodSensorMonitor. Both consumers must resolve the same bridge.
     mSensorInfo.typeAsString = "org.lineageos.sensor.udfps";
     mSensorInfo.maxRange = 2048.0f;
     mSensorInfo.resolution = 1.0f;
@@ -254,13 +262,11 @@ Return<Result> UdfpsInputSubHal::activate(int32_t sensorHandle, bool enabled) {
         return Result::BAD_VALUE;
     }
 
-    bool shouldDisableTouchMode = false;
     {
         std::lock_guard<std::mutex> lock(mLock);
-        if (mActive == enabled && (enabled || !mTouchModeDisablePending)) {
+        if (mActive == enabled) {
             return Result::OK;
         }
-        shouldDisableTouchMode = !enabled && (mTouchModeEnabled || mTouchModeDisablePending);
         mActive = enabled;
         mTriggered = false;
         mTouchDown = false;
@@ -268,31 +274,20 @@ Return<Result> UdfpsInputSubHal::activate(int32_t sensorHandle, bool enabled) {
         mHaveY = false;
     }
 
-    bool touchModeEnabled = false;
-    bool touchModeDisabled = true;
+    bool touchModeEnabled = true;
     if (enabled) {
         touchModeEnabled = setUdfpsTouchMode(true);
-    } else if (shouldDisableTouchMode) {
-        touchModeDisabled = setUdfpsTouchMode(false);
     }
 
     {
         std::lock_guard<std::mutex> lock(mLock);
         if (enabled) {
-            if (mActive) {
-                mTouchModeEnabled = touchModeEnabled;
-                mTouchModeDisablePending = !touchModeEnabled;
-            } else if (touchModeEnabled) {
-                mTouchModeEnabled = false;
-                mTouchModeDisablePending = true;
-            } else {
-                mTouchModeDisablePending = true;
-            }
+            mTouchModeEnabled = touchModeEnabled;
         } else {
-            if (!mActive) {
-                mTouchModeEnabled = false;
-                mTouchModeDisablePending = shouldDisableTouchMode && !touchModeDisabled;
-            }
+            // Mode 10 must remain enabled between operations. Xiaomi's touch
+            // stack may clear it after an auth cycle, and a later pointer-down
+            // then never reaches the ultrasonic fingerprint driver.
+            mTouchModeDisablePending = false;
         }
     }
     interruptPoll();
@@ -434,14 +429,55 @@ bool UdfpsInputSubHal::setTouchFeatureMode(int32_t mode, int32_t value) {
     return ok;
 }
 
+bool UdfpsInputSubHal::getTouchFeatureMode(int32_t mode, int32_t* value) {
+    std::lock_guard<std::mutex> lock(mLock);
+    if (value == nullptr || !ensureTouchFeatureBinderLocked()) {
+        return false;
+    }
+
+    AParcel* in = nullptr;
+    binder_status_t status = AIBinder_prepareTransaction(mTouchFeatureBinder.get(), &in);
+    if (status != STATUS_OK) {
+        mTouchFeatureBinder = nullptr;
+        return false;
+    }
+
+    status = AParcel_writeInt32(in, kPrimaryTouchId);
+    status = status == STATUS_OK ? AParcel_writeInt32(in, mode) : status;
+    if (status != STATUS_OK) {
+        AParcel_delete(in);
+        return false;
+    }
+
+    AParcel* out = nullptr;
+    status = AIBinder_transact(mTouchFeatureBinder.get(), kGetModeValueTransaction, &in, &out, 0);
+    if (status != STATUS_OK) {
+        mTouchFeatureBinder = nullptr;
+        return false;
+    }
+
+    AStatus* aidlStatus = nullptr;
+    status = AParcel_readStatusHeader(out, &aidlStatus);
+    bool ok = status == STATUS_OK && aidlStatus != nullptr && AStatus_isOk(aidlStatus);
+    if (ok) {
+        status = AParcel_readInt32(out, value);
+        ok = status == STATUS_OK;
+    }
+
+    if (aidlStatus != nullptr) {
+        AStatus_delete(aidlStatus);
+    }
+    AParcel_delete(out);
+    return ok;
+}
+
 bool UdfpsInputSubHal::setUdfpsTouchMode(bool enabled) {
     const int32_t value = enabled ? 1 : 0;
     const bool fodEnabled = setTouchFeatureMode(kTouchModeFodEnable, value);
-    const bool fodIconEnabled = setTouchFeatureMode(kTouchModeFodIconEnable, value);
-    if (!fodEnabled || !fodIconEnabled) {
+    if (!fodEnabled) {
         ALOGW("Failed to %s Xiaomi UDFPS touch modes", enabled ? "enable" : "disable");
     }
-    return fodEnabled && fodIconEnabled;
+    return fodEnabled;
 }
 
 std::string UdfpsInputSubHal::findTouchInputDevice() {
@@ -526,14 +562,11 @@ bool UdfpsInputSubHal::isInUdfpsBounds(float x, float y) const {
 
 void UdfpsInputSubHal::loop() {
     while (true) {
-        int pollTimeoutMs = -1;
+        int pollTimeoutMs = kTouchModeWatchdogMs;
         {
             std::lock_guard<std::mutex> lock(mLock);
             if (!mAvailable) {
                 return;
-            }
-            if ((mActive && !mTouchModeEnabled) || mTouchModeDisablePending) {
-                pollTimeoutMs = 500;
             }
         }
 
@@ -581,34 +614,22 @@ void UdfpsInputSubHal::interruptPoll() {
 }
 
 void UdfpsInputSubHal::retryTouchModeStateIfNeeded() {
-    bool shouldEnable = false;
-    bool shouldDisable = false;
-    {
+    int32_t currentMode = 0;
+    const bool modeReadable = getTouchFeatureMode(kTouchModeFodEnable, &currentMode);
+    if (modeReadable && currentMode == 1) {
         std::lock_guard<std::mutex> lock(mLock);
-        shouldEnable = mActive && !mTouchModeEnabled;
-        shouldDisable = !mActive && mTouchModeDisablePending;
-        if (!shouldEnable && !shouldDisable) {
-            return;
-        }
+        mTouchModeEnabled = true;
+        mTouchModeDisablePending = false;
+        return;
     }
 
-    if (shouldEnable) {
-        const bool enabled = setUdfpsTouchMode(true);
+    const bool enabled = setUdfpsTouchMode(true);
+    {
         std::lock_guard<std::mutex> lock(mLock);
-        if (mActive) {
-            mTouchModeEnabled = enabled;
-            mTouchModeDisablePending = !enabled;
-            if (enabled) {
-                ALOGI("Enabled Xiaomi UDFPS touch modes after retry");
-            }
-        } else {
-            mTouchModeDisablePending = true;
-        }
-    } else if (shouldDisable && setUdfpsTouchMode(false)) {
-        std::lock_guard<std::mutex> lock(mLock);
-        if (!mActive) {
-            mTouchModeDisablePending = false;
-            ALOGI("Disabled Xiaomi UDFPS touch modes after retry");
+        mTouchModeEnabled = enabled;
+        mTouchModeDisablePending = false;
+        if (enabled) {
+            ALOGI("Restored Xiaomi UDFPS touch mode 10");
         }
     }
 }
@@ -651,8 +672,6 @@ void UdfpsInputSubHal::handleInputEvent(const input_event& inputEvent) {
             if (mTouchDown && mHaveX && mHaveY && isInUdfpsBounds(x, y)) {
                 mTriggered = true;
                 mActive = false;
-                mTouchModeEnabled = false;
-                mTouchModeDisablePending = true;
                 shouldPost = true;
             }
         }
@@ -661,11 +680,6 @@ void UdfpsInputSubHal::handleInputEvent(const input_event& inputEvent) {
     if (shouldPost) {
         ALOGI("UDFPS input trigger at %.0f,%.0f", x, y);
         postUdfpsEvent(x, y);
-        const bool disabled = setUdfpsTouchMode(false);
-        std::lock_guard<std::mutex> lock(mLock);
-        if (!mActive) {
-            mTouchModeDisablePending = !disabled;
-        }
     }
 }
 

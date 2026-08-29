@@ -1471,6 +1471,24 @@
         <boolean name="carrier_vt_available_bool" value="true" />
         <boolean name="carrier_wfc_ims_available_bool" value="true" />
     </carrier_config>
+    <!-- CTM (Companhia de Telecomunicacoes de Macau) uses both 455-01 and
+         455-04. Keep the IMS capability flags aligned for both PLMNs. -->
+    <carrier_config mcc="455" mnc="01">
+        <boolean name="carrier_volte_available_bool" value="true" />
+        <boolean name="carrier_vt_available_bool" value="true" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="check_mobile_data_for_cf" value="true" />
+        <boolean name="config_update_service_status" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+    </carrier_config>
+    <carrier_config mcc="455" mnc="04">
+        <boolean name="carrier_volte_available_bool" value="true" />
+        <boolean name="carrier_vt_available_bool" value="true" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="check_mobile_data_for_cf" value="true" />
+        <boolean name="config_update_service_status" value="true" />
+        <boolean name="vonr_enabled_bool" value="true" />
+    </carrier_config>
     <carrier_config mcc="455" mnc="02">
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
@@ -1489,6 +1507,7 @@
             <item value="dun" />
             <item value="supl" />
         </string-array>
+        <boolean name="config_update_service_status" value="true" />
         <boolean name="vonr_enabled_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="455" mnc="07">
@@ -1509,6 +1528,7 @@
             <item value="dun" />
             <item value="supl" />
         </string-array>
+        <boolean name="config_update_service_status" value="true" />
         <boolean name="vonr_enabled_bool" value="true" />
     </carrier_config>
     <carrier_config mcc="460" mnc="00">

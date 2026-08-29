@@ -193,6 +193,7 @@ ro.incremental.enable=yes
 # Keymaster
 ro.crypto.metadata_init_delete_all_keys.enabled=true
 ro.hardware.keystore_desede=true
+vendor.keymint.retry_timer=5
 vendor.gatekeeper.disable_spu=true
 vendor.gatekeeper.is_security_level_spu=0
 

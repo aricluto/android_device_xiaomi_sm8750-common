@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from Xiaomi 15 (OS3.0.5.0.WOCCNXM). 
+## are extracted from Xiaomi 15 Pro (OS3.0.302.0.WOBCNXM) for haotian.
 
 # ACDB
 vendor/etc/acdbdata/ffv_models/ffv__5.0.2_0.1__eai_4.8_enpu_v5.pmd
@@ -275,7 +275,6 @@ vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so
 
 # Camera
 odm/etc/init/misensor_camera.rc
-odm/etc/init/vendor.qti.camera.provider-service_64.rc
 odm/etc/vintf/manifest/misensor_camera.xml
 odm/etc/vintf/manifest/vendor.qti.camera.provider.xml
 odm/etc/vintf/manifest/vendor.xiaomi.camera.aon-impl.xml
@@ -770,6 +769,7 @@ vendor/lib64/vendor.qti.hardware.dsp-V1-ndk.so
 # Dumpstate
 vendor/bin/hw/android.hardware.dumpstate-service.xiaomi
 vendor/etc/init/dumpstate-xiaomi.rc
+vendor/etc/vintf/manifest/manifest_blackbox.xml|eb1e4423585e84c35d6993469a5323e327d4e6d9
 vendor/etc/vintf/manifest/dumpstate-xiaomi.xml
 vendor/lib64/vendor.xiaomi.hardware.blackbox-V1-ndk.so
 
@@ -784,12 +784,19 @@ vendor/lib64/vendor.qti.hardware.embmsslaidl-V2-ndk.so
 vendor/lib64/vendor.qti.esepowermanager@1.0.so
 
 # Fingerprint
-odm/etc/vintf/manifest/fod-aidl.xml
-odm/lib64/hw/fingerprint.qcom_us.so:odm/lib64/hw/fingerprint.qcom_us.default.so;FIX_SONAME
-odm/lib64/libqc_hal.so
-vendor/etc/permissions/qti_fingerprint_interface.xml
-vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.fingerprint-V1-ndk.so
+odm/bin/hw/mfp-daemon|a2fdbb7284811d398a7dff370977016f82f9bcfc|a2fdbb7284811d398a7dff370977016f82f9bcfc
+odm/etc/init/init.mfp-daemon.aidl.rc|e60d20b00c3cce76dd8507cdcde9a17dd6660872|e60d20b00c3cce76dd8507cdcde9a17dd6660872
+odm/etc/vintf/manifest/AHBF-V3-service.xml|0d86da3da8adb371caa9d18b3e18b5a6e1415f55
+odm/etc/vintf/manifest/fod-aidl.xml|f907f972197c51b2868d8a77c141954c966c136c
+odm/lib64/hw/fingerprint.qcom_us.so;FIX_SONAME|3fab400f22e37b6da62d1d6ee169a272d0725839|559d5cb8695d898bacd1122a785d40d37b6a5ba6
+odm/lib64/libqc_hal.so|131b66c9af21fe2b79c8011642f82de7412447b5|131b66c9af21fe2b79c8011642f82de7412447b5
+vendor/etc/permissions/qti_fingerprint_interface.xml|c4f114c209e77c0d53e40e05078dfc7fda434a21
+vendor/lib64/android.hardware.biometrics.fingerprint-V5-ndk.so:vendor/lib64/android.hardware.biometrics.fingerprint-V5-ndk_xiaomi.so;FIX_SONAME|7069fef185cdefd158b6b540749249cd3f299bff|7069fef185cdefd158b6b540749249cd3f299bff
+vendor/lib64/android.hardware.sensors-V2-ndk.so:vendor/lib64/android.hardware.sensors-V2-ndk_xiaomi.so;FIX_SONAME|856491d1570cefd94111d3e38627084123df1f0f|856491d1570cefd94111d3e38627084123df1f0f
+vendor/lib64/com.fingerprints.extension3-V1-ndk.so|2283525b771590451394fdb140d1009c91a62034
+vendor/lib64/vendor.xiaomi.hardware.fingerprintextension-V1-ndk.so|47c439f20fd50ea5853a5b5ad0a2516061277461
+vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so|873606f01cfed5831e7dab461a9bfcda1c480972
+vendor/lib64/vendor.qti.hardware.fingerprint-V1-ndk.so|fb11733423b8fd509c66575ce6c12a33fa5328be
 
 # FM
 vendor/etc/init.qti.fm.sh
@@ -953,13 +960,23 @@ vendor/lib64/libnsptransactionservice.so
 vendor/lib64/vendor.qti.hardware.hexlp-V1-ndk.so
 
 # Idmanager
-odm/bin/idmanager
-odm/etc/init/vendor.xiaomi.hardware.idmanager.rc
-odm/etc/vintf/manifest/vendor.xiaomi.hardware.idmanager.xml
-odm/lib64/vendor.xiaomi.hardware.idmanager-V1-ndk.so
-odm/lib64/libidprovision.so
-odm/lib64/libsecid.so
-vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so
+odm/bin/idmanager|e28bb24d6323bc58a891957001edc108b4898569
+odm/etc/init/vendor.xiaomi.hardware.idmanager.rc|2dc581c0a55b9fc46a2603574d776fe71238ddb7
+odm/etc/vintf/manifest/vendor.xiaomi.hardware.idmanager.xml|493726743f011976f1c5441ee4f0b22ab9d592b5
+odm/lib64/vendor.xiaomi.hardware.idmanager-V1-ndk.so|6122370e572a9532efe20088391d74333172212d
+odm/lib64/libidprovision.so|1f444a681f440be97242be42bbb056c25ed8c97d
+odm/lib64/libsecid.so|78b130b79408355d90273a3c6a5011b8886d178c
+vendor/bin/hw/vendor.xiaomi.hardware.misys.core-service|7298e7a3de3203022701abf01b3a3f38b6a7e02d
+vendor/etc/init/vendor.xiaomi.hardware.misys.core-service.rc|c14195922f1dda68a9e673b1eac1d2948eac2653
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.core.xml|0134ce5dec96a4d1cd4f722f44ffd267129e843f
+vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so|641d1b765b6d8c2103d53a705bc7dbed2a1ed269
+
+# MiSys common
+system_ext/etc/vintf/manifest/manifest_hypsys_system.xml|ae13cfbdde4b244f5d2d5959f3f7ee886398779e
+vendor/bin/hypsys_vendor|90ab9bd12af17e80b871f6e6ec5422fff0b134dc
+vendor/etc/init/hypsys_vendor.rc|47a6f85c47453b40fa607e958fd218cda7f94640
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.common.xml|09c4f57f5723fa4340b8d27d49c2cac77514dc0d
+vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so|393176f11ad0458d589a8bf7c45c6767455ce386
 
 # IMS
 system/lib64/vendor.qti.diaghal-V1-ndk.so
@@ -1156,13 +1173,14 @@ vendor/lib64/vendor.xiaomi.hardware.videoservice-V7-ndk.so
 
 # Media (Xiaomi)
 vendor/bin/hw/android.hardware.media.c2-mi-service
+vendor/etc/encoder16k_aihc.minn
 vendor/etc/media_codecs_mi_c2_audio.xml
 vendor/etc/init/android.hardware.media.c2-mi-service.rc
 vendor/etc/vintf/manifest/media_c2_mi.xml
-# vendor/lib64/lib_AIVC_decoder.so
-# vendor/lib64/lib_AIVC_encoder.so
-# vendor/lib64/libcodec2_soft_aivc_dec.so
-# vendor/lib64/libcodec2_soft_aivc_enc.so
+vendor/lib64/lib_decoder_aihc.so
+vendor/lib64/lib_encoder_aihc.so
+vendor/lib64/libcodec2_soft_aihc_dec.so
+vendor/lib64/libcodec2_soft_aihc_enc.so
 vendor/lib64/libcodec2_soft_mihc_dec.so
 vendor/lib64/libcodec2_soft_mihc_enc.so
 vendor/lib64/libcodec2_store_mi.so
@@ -1822,7 +1840,7 @@ vendor/etc/sla/slad.conf
 vendor/lib64/vendor.qti.sla.service-V1-ndk.so
 
 # Soter
-mi_ext/product/app/SoterService/SoterService.apk:product/app/SoterService/SoterService.apk
+product/app/SoterService/SoterService.apk
 vendor/bin/vendor.qti.hardware.soter-provision
 vendor/bin/hw/vendor.qti.hardware.soter-service
 vendor/etc/init/vendor.qti.hardware.soter-service.rc

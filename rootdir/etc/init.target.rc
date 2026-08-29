@@ -128,6 +128,7 @@ on post-fs-data
     restorecon /sys/module/migt/parameters/super_task_max_num
     chmod 0777 /sys/module/migt/parameters/migt_ceiling_freq
     restorecon /sys/module/migt/parameters/migt_ceiling_freq
+
     chmod 0777 /sys/module/migt/parameters/stask_candidate_num
     restorecon /sys/module/migt/parameters/stask_candidate_num
     chmod 0666 /sys/module/migt/parameters/glk_disable
