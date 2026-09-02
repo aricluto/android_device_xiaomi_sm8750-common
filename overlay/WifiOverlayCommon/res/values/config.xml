@@ -6,6 +6,10 @@
          is no longer indicative, and a separate config now exists for each band -->
     <bool translatable="false" name="config_wifi5ghzSupport">true</bool>
 
+    <!-- PEACH supports 6 GHz operation. The regulatory database and HAL remain authoritative for
+         which channels and operating modes are allowed in the active country. -->
+    <bool translatable="false" name="config_wifi6ghzSupport">true</bool>
+
     <!-- Wifi driver supports WPA3 Simultaneous Authentication of Equals (WPA3-SAE) for softap -->
      <bool translatable="false" name="config_wifi_softap_sae_supported">true</bool>
 
@@ -14,6 +18,31 @@
 
     <!-- Enable 802.11ac for Wifi hotspot (SAP) -->
     <bool translatable="false" name="config_wifi_softap_ieee80211ac_supported">true</bool>
+
+    <!-- Match the stock PEACH SoftAP feature set. These framework declarations do not bypass
+         hostapd, firmware, or regulatory-domain capability checks. -->
+    <bool translatable="false" name="config_wifiSoftap6ghzSupported">true</bool>
+    <bool translatable="false" name="config_wifiSoftapAcsIncludeDfs">true</bool>
+    <bool translatable="false" name="config_wifiSoftapHeSuBeamformeeSupported">true</bool>
+    <bool translatable="false" name="config_wifiSoftapHeSuBeamformerSupported">true</bool>
+    <bool translatable="false" name="config_wifiSoftapIeee80211axSupported">true</bool>
+    <bool translatable="false" name="config_wifiSoftapOweSupported">true</bool>
+    <bool translatable="false" name="config_wifiSoftapOweTransitionSupported">true</bool>
+
+    <!-- Let the HAL-provided regulatory channel list drive ACS without an additional OEM filter. -->
+    <string translatable="false" name="config_wifiSoftap2gChannelList"></string>
+    <string translatable="false" name="config_wifiSoftap5gChannelList"></string>
+    <string translatable="false" name="config_wifiSoftap6gChannelList"></string>
+
+    <!-- The PEACH driver reports regulatory changes and supports applying country-code changes to
+         active STA and SoftAP interfaces. -->
+    <bool translatable="false" name="config_wifiDriverSupportedNl80211RegChangedEvent">true</bool>
+    <bool translatable="false" name="config_wifiSoftApDynamicCountryCodeUpdateSupported">true</bool>
+    <bool translatable="false" name="config_wifiStaDynamicCountryCodeUpdateSupported">true</bool>
+    <bool translatable="false" name="config_wifiForcedSoftApRestartWhenCountryCodeChanged">false</bool>
+
+    <!-- Stock does not opt supported devices into a bridged SoftAP configuration automatically. -->
+    <bool translatable="false" name="config_wifiSoftapAutoUpgradeToBridgedConfigWhenSupported">false</bool>
 
     <!-- Boolean indicating that enable roaming between linked networks -->
     <bool name="config_wifiEnableLinkedNetworkRoaming">false</bool>
