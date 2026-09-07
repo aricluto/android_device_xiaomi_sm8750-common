@@ -40,7 +40,98 @@ lib_fixups: lib_fixups_user_type = {
     ): lib_fixup_remove,
 }
 
+
+def patch_sdmextension_fp16_ucsc(
+    _ctx,
+    _file,
+    file_path: str,
+    *args,
+    **kwargs,
+):
+    """Route linear FP16/scRGB layers through UCSC on dedicated real pipes."""
+    # This is tied to GNU build-id ff3ae48550a0866562e6676503624d6b. The first trampoline changes
+    # PipeAllocImplV1::GetPipePreferences() only for FP16 HDR layers. The other two keep UCSC away
+    # from SDMA multirect virtual pipes: those pipes advertise a generic tonemap capability but do
+    # not program UCSC consistently across the two mixer halves.
+    old_cave_patch = bytes.fromhex(
+        '28 15 40 b9 08 6d 00 51 1f 05 00 71 88 00 00 54'
+        ' 48 00 80 52 68 2a 00 b9 df ff 00 14 28 e9 59 79 da ff 00 14'
+    )
+    patches = {
+        0xA5DFC: (
+            (b'\x00' * 44, old_cave_patch + b'\x00' * 8),
+            bytes.fromhex(
+                '28 15 40 b9'  # ldr  w8, [x9, #0x14] (LayerBuffer::format)
+                ' 08 6d 00 51'  # sub  w8, w8, #27
+                ' 1f 05 00 71'  # cmp  w8, #1 (FP16 or FP16_UBWC)
+                ' c8 00 00 54'  # b.hi original classification
+                ' 2a e9 59 79'  # ldrh w10, [x9, #0xcf4] (LayerRequestFlags)
+                ' 8a 00 20 36'  # tbz  w10, #4, original classification
+                ' 48 00 80 52'  # mov  w8, #2 (UCSC pipe preference)
+                ' 68 2a 00 b9'  # str  w8, [x19, #0x28]
+                ' dd ff 00 14'  # b    common preference setup
+                ' 28 e9 59 79'  # ldrh w8, [x9, #0xcf4] (original instruction)
+                ' d8 ff 00 14'  # b    original continuation
+            ),
+        ),
+        0xE5D80: (
+            (bytes.fromhex('28 e9 59 79'),),
+            bytes.fromhex('1f 00 ff 17'),  # b 0xa5dfc
+        ),
+        0xA5E30: (
+            (b'\x00' * 24,),
+            bytes.fromhex(
+                '1f 09 00 71'  # cmp  w8, #2 (real pipe currently uses UCSC)
+                ' 40 5e 20 54'  # b.eq invalid-pair return
+                ' 7f 0a 00 71'  # cmp  w19, #2 (incoming UCSC preference)
+                ' 00 5e 20 54'  # b.eq invalid-pair return
+                ' 1f 01 00 71'  # cmp  w8, #0 (original instruction)
+                ' 26 02 01 14'  # b    original continuation
+            ),
+        ),
+        0xE66D8: (
+            (bytes.fromhex('1f 01 00 71'),),
+            bytes.fromhex('d6 fd fe 17'),  # b 0xa5e30
+        ),
+        0xA5E48: (
+            (b'\x00' * 24,),
+            bytes.fromhex(
+                'b5 28 40 b9'  # ldr  w21, [x5, #0x28] (requested tonemap type)
+                ' bf 0a 00 71'  # cmp  w21, #2 (UCSC)
+                ' a0 c4 1f 54'  # b.eq store requested usage
+                ' 35 df 40 b9'  # ldr  w21, [x25, #0xdc] (original capability)
+                ' 95 c4 1f 34'  # cbz  w21, original continuation
+                ' 22 fe 00 14'  # b    store pipe usage
+            ),
+        ),
+        0xE56DC: (
+            (bytes.fromhex('35 df 40 b9'),),
+            bytes.fromhex('db 01 ff 17'),  # b 0xa5e48
+        ),
+    }
+
+    with open(file_path, 'rb+') as f:
+        for offset, (expected_values, replacement) in patches.items():
+            f.seek(offset)
+            current = f.read(len(replacement))
+            if current == replacement:
+                continue
+            if current not in expected_values:
+                raise ValueError(
+                    f'Unexpected libsdmextension.so bytes at 0x{offset:x}: {current.hex()}'
+                )
+            f.seek(offset)
+            f.write(replacement)
+
+
 blob_fixups: blob_fixups_user_type = {
+    'vendor/lib64/libclstc_algorithm_adapter.so': blob_fixup()
+        # FP16 UCSC receives the decoded JPEG_R gain-map content as a PQ working input while the
+        # display blend space remains linear. Qualcomm's adapter rejects that valid combination
+        # before generating the UCSC matrix. Limit the relaxation to this FP16-UCSC-only check.
+        .binary_regex_replace(b'\x88\x01\x00\x37', b'\x0c\x00\x00\x14'),
+    'vendor/lib64/libsdmextension.so': blob_fixup()
+        .call(patch_sdmextension_fp16_ucsc, need_tmp_dir=False),
     'odm/bin/hw/mfp-daemon': blob_fixup()
         .replace_needed(
             'android.hardware.biometrics.fingerprint-V5-ndk.so',

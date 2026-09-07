@@ -165,6 +165,17 @@ vendor/lib64/libVoiceSdk.so
 vendor/lib64/libxlog.so
 vendor/lib64/vendor.qti.hardware.qasr-V2-ndk.so
 
+# OZO Audio
+vendor/bin/hw/vendor.ozoaudio.notify@1.0-service
+vendor/etc/init/ozonotify-1.0-service.rc
+vendor/etc/vintf/manifest/ozonotify-1.0.xml
+vendor/lib64/com.android.ozoaudio.notify-V1-ndk.so
+vendor/lib64/libav_ozoencoder.so
+vendor/lib64/libozoaudio.so
+vendor/lib64/libozoaudioutils.so
+vendor/lib64/libozocapability.so
+vendor/lib64/libozotensorflowlite_c.so
+
 # Audio (AGM)
 odm/lib64/libagmdevice.so
 vendor/lib64/libagm_compress_plugin.so
@@ -237,6 +248,11 @@ vendor/etc/init/hw/init.batterysecret.rc
 
 # Bluetooth
 vendor/bin/hw/android.hardware.bluetooth@aidl-service-qti
+vendor/etc/aidl/hfp/hfp_codec_capabilities.xml
+vendor/etc/aidl/le_audio/aidl_audio_set_configurations.bfbs
+vendor/etc/aidl/le_audio/aidl_audio_set_configurations.json
+vendor/etc/aidl/le_audio/aidl_audio_set_scenarios.bfbs
+vendor/etc/aidl/le_audio/aidl_audio_set_scenarios.json
 vendor/etc/init/android.hardware.bluetooth@aidl-service-qti-debug.rc:vendor/etc/init/android.hardware.bluetooth@aidl-service-qti.rc
 vendor/etc/vintf/manifest/bluetooth_hci.xml
 vendor/etc/vintf/manifest/bluetooth_sar.xml

@@ -39,6 +39,7 @@ vendor.xiaomi.hardware.misys.common.IMiSysImpl/default    u:object_r:hal_hypsys_
 
 # Media
 android.hardware.media.c2.IComponentStore/xiaomi                   u:object_r:hal_codec2_service:s0
+com.android.ozoaudio.notify.IOzoNotify/default                     u:object_r:hal_ozonotify_service:s0
 vendor.xiaomi.hardware.mediaeventgatherservice.IMediaGather/default                       u:object_r:hal_mediaeventgatherservice_service:s0
 
 # Mlipay

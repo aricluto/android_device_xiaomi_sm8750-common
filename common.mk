@@ -112,7 +112,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     lib_bt_bundle \
     lib_bt_aptx \
-    lib_bt_ble
+    lib_bt_ble \
+    libqti_bluetooth_audio_provider_registrar
 
 PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
@@ -212,7 +213,7 @@ $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class
 endif
 $(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
 $(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
-$(call soong_config_set,lineage_health,charging_control_supports_bypass,false)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
@@ -273,13 +274,13 @@ PRODUCT_COPY_FILES += \
     vendor/qcom/opensource/power/config/sun/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
 
 # PowerShare
-ifneq ($(filter haotian,$(TARGET_DEVICE)),)
+ifneq ($(filter %_haotian,$(TARGET_PRODUCT)),)
 $(call soong_config_set,lineage_powershare,powershare_path,/sys/class/xm_power/charger/wls_rev_charge/reverse_chg_mode)
-else ifneq ($(filter miro piano,$(TARGET_DEVICE)),)
+else ifneq ($(filter %_miro %_piano,$(TARGET_PRODUCT)),)
 $(call soong_config_set,lineage_powershare,powershare_path,/sys/class/qcom-battery/reverse_chg_mode)
 endif
 
-ifneq ($(filter haotian miro piano,$(TARGET_DEVICE)),)
+ifneq ($(filter %_haotian %_miro %_piano,$(TARGET_PRODUCT)),)
 PRODUCT_PACKAGES += \
     vendor.lineage.powershare-service.default
 endif
@@ -312,12 +313,14 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
 
 # Sensors
+SM8750_SENSORS_HAL_CONFIG ?= device/xiaomi/sm8750-common/sensors/udfps/hals.conf
+
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.xiaomi-sm8750-multihal \
     sensors.xiaomi.sm8750.udfps
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/sensors/udfps/hals.conf:$(TARGET_COPY_OUT_ODM)/etc/sensors/hals.conf \
+    $(SM8750_SENSORS_HAL_CONFIG):$(TARGET_COPY_OUT_ODM)/etc/sensors/hals.conf \
 	frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/sku_sun/android.hardware.sensor.accelerometer.xml \
 	frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/sku_sun/android.hardware.sensor.compass.xml \
 	frameworks/native/data/etc/android.hardware.sensor.barometer.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.sensor.barometer.xml \

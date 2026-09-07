@@ -114,6 +114,7 @@
 
 # Media
 /vendor/bin/hw/android\.hardware\.media\.c2-mi-service u:object_r:mediacodec_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.ozoaudio\.notify@1\.0-service u:object_r:hal_ozonotify_default_exec:s0
 
 # Metis/Migt
 /dev/metis u:object_r:migt_dev:s0

@@ -30,6 +30,7 @@ attribute hal_aidl_dms_server;
 attribute hal_mediaeventgatherservice;
 attribute hal_mediaeventgatherservice_client;
 attribute hal_mediaeventgatherservice_server;
+hal_attribute(ozonotify)
 
 # SeaAudio
 attribute hal_seaaudio;
