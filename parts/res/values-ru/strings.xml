@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2020-2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="thermal_title">Профили нагрева</string>
+    <string name="thermal_summary">Настройка температурных профилей для отдельных приложений</string>
+    <string name="thermal_default">По умолчанию</string>
+    <string name="thermal_benchmark">Бенчмарк</string>
+    <string name="thermal_browser">Браузер</string>
+    <string name="thermal_camera">Камера</string>
+    <string name="thermal_dialer">Телефон</string>
+    <string name="thermal_gaming">Игры</string>
+    <string name="thermal_streaming">Стриминг</string>
+    <string name="touch_title">Сенсорный экран</string>
+    <string name="touch_summary">Игровой режим, отклик касания и режим перчаток</string>
+    <string name="touch_game_category">Игровой режим</string>
+    <string name="touch_game_mode_title">Игровой режим</string>
+    <string name="touch_game_mode_summary">Применить настройки ниже к сенсорному экрану</string>
+    <string name="touch_up_threshold_title">Отклик касания</string>
+    <string name="touch_tolerance_title">Допуск касания</string>
+    <string name="touch_aim_sensitivity_title">Чувствительность прицеливания</string>
+    <string name="touch_tap_stability_title">Стабильность нажатий</string>
+    <string name="touch_general_category">Общие</string>
+    <string name="touch_edge_suppression_title">Защита от случайных касаний по краям</string>
+    <string name="touch_edge_suppression_level">Уровень <xliff:g id="level" example="2">%1$d</xliff:g></string>
+    <string name="touch_glove_mode_title">Режим в перчатках</string>
+    <string name="touch_glove_mode_summary">Повысить чувствительность экрана для работы в перчатках</string>
+    <string name="saturation_title">Насыщенность</string>
+    <string name="saturation_summary">Настройка насыщенности цветов экрана</string>
+    <string name="saturation_level_title">Уровень насыщенности</string>
+    <string name="saturation_level_summary">100 сохраняет насыщенность выбранного цветового режима</string>
+    <string name="dc_dimming_title">DC Dimming</string>
+    <string name="dc_dimming_summary">Уменьшить мерцание экрана при низкой яркости</string>
+    <string name="dc_dimming_switch_title">Включить DC Dimming</string>
+    <string name="dc_dimming_footer">DC Dimming регулирует низкую яркость снижением тока панели вместо ШИМ. Это уменьшает мерцание, но может снизить равномерность цветов на низкой яркости.</string>
+    <string name="refresh_rate_title">Частота обновления по приложениям</string>
+    <string name="refresh_rate_summary">Задать частоту обновления для выбранных приложений</string>
+    <string name="refresh_rate_default">По умолчанию</string>
+    <string name="refresh_rate_hz"><xliff:g id="refresh_rate" example="120">%1$d</xliff:g> Гц</string>
+    <string name="fps_info_title">Оверлей FPS</string>
+    <string name="fps_info_summary">Показывать частоту кадров и нагрузку системы поверх приложений</string>
+    <string name="fps_info_show_overlay_title">Показывать оверлей FPS</string>
+    <string name="fps_info_lines_category">Дополнительная информация</string>
+    <string name="fps_info_show_cpu_usage_title">Загрузка ЦП</string>
+    <string name="fps_info_show_gpu_busy_title">Загрузка ГП</string>
+    <string name="fps_info_show_gpu_clock_title">Частота ГП</string>
+    <string name="fps_info_show_battery_temp_title">Температура батареи</string>
+    <string name="fps_info_footer">Оверлей можно перетаскивать, а также переключать из панели быстрых настроек.</string>
+    <string name="fps_info_notification_title">Оверлей FPS отображается</string>
+    <string name="fps_info_notification_stop">Скрыть</string>
+    <string name="fps_info_fps">FPS <xliff:g id="fps" example="120.0">%1$.1f</xliff:g></string>
+    <string name="fps_info_fps_unknown">FPS -</string>
+    <string name="fps_info_cpu_usage">ЦП <xliff:g id="usage" example="25">%1$d</xliff:g>%%</string>
+    <string name="fps_info_gpu_busy">ГП <xliff:g id="usage" example="40">%1$d</xliff:g>%%</string>
+    <string name="fps_info_gpu_clock">ГП <xliff:g id="frequency" example="680">%1$d</xliff:g> МГц</string>
+    <string name="fps_info_battery_temp">БАТ <xliff:g id="temperature" example="31.5">%1$.1f</xliff:g> °C</string>
+    <string name="clear_speaker_title">Очистка динамика</string>
+    <string name="clear_speaker_summary">Воспроизвести звук для удаления влаги и пыли из динамика</string>
+    <string name="clear_speaker_description">Положите телефон динамиком вниз и нажмите «Начать». Низкочастотный сигнал на максимальной громкости будет звучать 30 секунд.</string>
+    <string name="clear_speaker_start">Начать</string>
+    <string name="clear_speaker_stop">Остановить</string>
+</resources>

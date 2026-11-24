@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2020-2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="thermal_title">溫控設定檔</string>
+    <string name="thermal_summary">為個別應用程式調整溫控策略以獲得最佳效能</string>
+    <string name="thermal_default">預設</string>
+    <string name="thermal_benchmark">效能測試</string>
+    <string name="thermal_browser">瀏覽器</string>
+    <string name="thermal_camera">相機</string>
+    <string name="thermal_dialer">電話</string>
+    <string name="thermal_gaming">遊戲模式</string>
+    <string name="thermal_streaming">影音串流</string>
+    <string name="touch_title">觸控設定</string>
+    <string name="touch_summary">遊戲模式、觸控反應與手套模式</string>
+    <string name="touch_game_category">遊戲模式</string>
+    <string name="touch_game_mode_title">遊戲觸控增強</string>
+    <string name="touch_game_mode_summary">將下方觸控調校套用至觸控螢幕</string>
+    <string name="touch_up_threshold_title">觸控反應速度</string>
+    <string name="touch_tolerance_title">觸控容差</string>
+    <string name="touch_aim_sensitivity_title">瞄準靈敏度</string>
+    <string name="touch_tap_stability_title">點擊穩定性</string>
+    <string name="touch_general_category">一般</string>
+    <string name="touch_edge_suppression_title">邊緣防誤觸</string>
+    <string name="touch_edge_suppression_level">等級 <xliff:g id="level" example="2">%1$d</xliff:g></string>
+    <string name="touch_glove_mode_title">手套模式</string>
+    <string name="touch_glove_mode_summary">提高觸控螢幕靈敏度以便配戴手套時操作</string>
+    <string name="saturation_title">色彩飽和度</string>
+    <string name="saturation_summary">調整螢幕顯示的色彩飽和度</string>
+    <string name="saturation_level_title">飽和度等級</string>
+    <string name="saturation_level_summary">100 代表維持目前色彩模式的預設飽和度</string>
+    <string name="dc_dimming_title">DC 調光</string>
+    <string name="dc_dimming_summary">減少低亮度下的螢幕閃爍</string>
+    <string name="dc_dimming_switch_title">啟用 DC 調光</string>
+    <string name="dc_dimming_footer">DC 調光透過降低面板電流而非快速開關來控制低亮度，可減少閃爍，但低亮度下色彩均勻度可能會略微下降。</string>
+    <string name="refresh_rate_title">個別應用程式更新率</string>
+    <string name="refresh_rate_summary">開啟特定應用程式時強制使用指定的螢幕更新率</string>
+    <string name="refresh_rate_default">預設</string>
+    <string name="refresh_rate_hz"><xliff:g id="refresh_rate" example="120">%1$d</xliff:g> Hz</string>
+    <string name="fps_info_title">即時幀率浮動視窗</string>
+    <string name="fps_info_summary">在其他應用程式上方顯示畫面更新率與系統負載</string>
+    <string name="fps_info_show_overlay_title">顯示幀率浮動視窗</string>
+    <string name="fps_info_lines_category">附加資訊</string>
+    <string name="fps_info_show_cpu_usage_title">CPU 使用率</string>
+    <string name="fps_info_show_gpu_busy_title">GPU 使用率</string>
+    <string name="fps_info_show_gpu_clock_title">GPU 頻率</string>
+    <string name="fps_info_show_battery_temp_title">電池溫度</string>
+    <string name="fps_info_footer">浮動視窗可拖曳移動，也可從快速設定面板中切換。</string>
+    <string name="fps_info_notification_title">正在顯示幀率浮動視窗</string>
+    <string name="fps_info_notification_stop">隱藏</string>
+    <string name="fps_info_fps">FPS <xliff:g id="fps" example="120.0">%1$.1f</xliff:g></string>
+    <string name="fps_info_fps_unknown">FPS -</string>
+    <string name="fps_info_cpu_usage">CPU <xliff:g id="usage" example="25">%1$d</xliff:g>%%</string>
+    <string name="fps_info_gpu_busy">GPU <xliff:g id="usage" example="40">%1$d</xliff:g>%%</string>
+    <string name="fps_info_gpu_clock">GPU <xliff:g id="frequency" example="680">%1$d</xliff:g> MHz</string>
+    <string name="fps_info_battery_temp">電池 <xliff:g id="temperature" example="31.5">%1$.1f</xliff:g> °C</string>
+    <string name="clear_speaker_title">揚聲器清潔</string>
+    <string name="clear_speaker_summary">播放聲波以排出揚聲器中的水分或灰塵</string>
+    <string name="clear_speaker_description">請將手機揚聲器朝下放置後再開始。系統將以最大音量播放 30 秒低頻音以排出積水或灰塵；若聲音仍顯沉悶，請重複執行。</string>
+    <string name="clear_speaker_start">開始</string>
+    <string name="clear_speaker_stop">停止</string>
+</resources>

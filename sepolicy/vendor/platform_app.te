@@ -20,7 +20,8 @@ allow platform_app hal_quickcamera_service:service_manager find;
 
 # Xiaomi Camera runs its CDSP-backed AI/beauty algorithms from the app process.
 # Keep this read-only, matching stock haotian policy.
-allow platform_app vendor_xdsp_device:chr_file { ioctl read open };
+# Forbidden by sepolicy_vndr sm8750 domain.te neverallow
+# allow platform_app vendor_xdsp_device:chr_file { ioctl read open };
 allow platform_app adsprpcd_file:dir { getattr search };
 
 # Camera's heap manager samples PSI to shed caches before memory pressure turns

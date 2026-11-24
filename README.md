@@ -1,14 +1,28 @@
-# Common device configuration for Xiaomi SM8750 devices
+# Common Device Configuration for Xiaomi SM8750 Devices (`lineage-24.0`)
 
-Currently supported devices:
+Common device tree for building **LineageOS 24.0 (Android 17)** for Qualcomm SM8750 (`sun`) Xiaomi flagship devices.
 
-- Xiaomi 15 Pro (Haotian)
+## Supported Devices
 
+- **Xiaomi 15 Pro (`haotian`)** — HyperOS 4 (`OS4.0.4.0.XOBCNXM`) baseline
 
-The platform may also be useful for:
-- Xiaomi 15 (Dada)
-- Xiaomi 15 Ultra (Xuanyuan)
-- Xiaomi Redmi Turbo 4 Pro (Onyx)
-- Xiaomi Civi 5 Pro (Luming)
-- Xiaomi Redmi K80 Pro / Poco F7 Ultra (Miro)
-- Xiaomi Mix Flip 2 (Bixi)
+## Key LineageOS 24.0 / Android 17 Adaptations
+
+- **Proprietary Blobs (`OS4.0.4.0.XOBCNXM`)**:
+  - Updated `proprietary-files.txt` & `extract-files.py` for OS4.0.4.0 (`videoservice-V11-ndk`, `framemaster-V1-ndk`, `libframemasterintf`, `libdynamicelvss`, `libSurfaceUtil_jni`).
+  - Isolated stock `android.media.audio.common.types-V6-ndk_xiaomi.so` to avoid AOSP Android 17 unfrozen V6 build restrictions across audio/BT prebuilts.
+  - Isolated stock Codec2 HAL ABI closure (`libcodec2_{aidl,hal_common,vndk,hidl_plugin}_qti.so`) for QTI/Xiaomi/Dolby Codec2 services.
+  - Wired cross-partition `-vendor` suffix fixups (`vendor.qti.{ImsRtpService-V1-ndk,diaghal-V1-ndk,diaghal@1.0}`) and `hardware/xiaomi` source `vendor.xiaomi.hardware.misys.common-V3-ndk.vendor`.
+- **Telephony & 5G NR**:
+  - Added calibrated `5g_nr_ssrsrp_thresholds_int_array` (`[-120, -113, -105, -97]`) in `CarrierConfigOverlayCommon`.
+  - Included `QtiNrConfig` for explicit 5G SA+NSA modem configuration.
+- **Device Customization (`XiaomiParts`)**:
+  - Ported LineageOS `XiaomiParts` (DC Dimming, Per-app Thermal Profiles, Touch tuning, Per-app Refresh Rate, FPS overlay, Saturation, Clear Speaker) with 12-language localization (`en`, `zh-CN`, `zh-TW`, `zh-HK`, `ja`, `ko`, `de`, `fr`, `es`, `ru`, `pt-BR`, `it`) and full SEPolicy.
+- **SEPolicy & Security**:
+  - Resolved Android 17 / `sepolicy_vndr` conflicts (`genfs_contexts`, `platform_app.te` neverallow).
+  - Updated vendor SPL to `2026-10-01`.
+
+## Credits & Upstream
+
+- Upstream `lineage-23.2` base: [xiaomi-haotian-devs/android_device_xiaomi_sm8750-common](https://github.com/xiaomi-haotian-devs/android_device_xiaomi_sm8750-common)
+- `XiaomiParts` & `QtiNrConfig`: [LineageOS](https://github.com/LineageOS) SM8750 common trees

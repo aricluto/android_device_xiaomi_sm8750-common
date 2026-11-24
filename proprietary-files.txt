@@ -109,7 +109,7 @@ vendor/etc/models/acd/event.eai
 vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
 vendor/etc/vintf/manifest/qasr_vintf.xml
-vendor/lib64/android.media.audio.common.types-V6-ndk.so
+vendor/lib64/android.media.audio.common.types-V6-ndk.so:vendor/lib64/android.media.audio.common.types-V6-ndk_xiaomi.so;FIX_SONAME
 
 # Keep the stock audio VINTF fragments next to the HAL prebuilts and attach
 # them via cc_prebuilt_library_shared.vintf_fragments in the generated
@@ -696,14 +696,14 @@ vendor/etc/display/formats.json
 vendor/etc/display/graphics_alignments.json
 vendor/etc/display/pipe_config_DPU11__.xml
 vendor/etc/display/sdm_display_resolution_extn.xml
-vendor/etc/display/sm8750_sr_1x_y1280x720.dlc
-vendor/etc/display/sm8750_sr_1x_y720x1280.dlc
-vendor/etc/display/sm8750_sr_2x_y1280x720.dlc
-vendor/etc/display/sm8750_sr_2x_y544x960.dlc
-vendor/etc/display/sm8750_sr_2x_y720x1280.dlc
-vendor/etc/display/sm8750_sr_2x_y960x544.dlc
-vendor/etc/display/sm8750_sr_3x_y384x640.dlc
-vendor/etc/display/sm8750_sr_3x_y640x384.dlc
+# [OS4.0.4.0 absent] vendor/etc/display/sm8750_sr_1x_y1280x720.dlc
+# [OS4.0.4.0 absent] vendor/etc/display/sm8750_sr_1x_y720x1280.dlc
+# [OS4.0.4.0 absent] vendor/etc/display/sm8750_sr_2x_y1280x720.dlc
+# [OS4.0.4.0 absent] vendor/etc/display/sm8750_sr_2x_y544x960.dlc
+# [OS4.0.4.0 absent] vendor/etc/display/sm8750_sr_2x_y720x1280.dlc
+# [OS4.0.4.0 absent] vendor/etc/display/sm8750_sr_2x_y960x544.dlc
+# [OS4.0.4.0 absent] vendor/etc/display/sm8750_sr_3x_y384x640.dlc
+# [OS4.0.4.0 absent] vendor/etc/display/sm8750_sr_3x_y640x384.dlc
 vendor/etc/display/thermallevel_to_fps.xml
 vendor/etc/display/ubwc_alignments.json
 vendor/etc/display/video_alignments.json
@@ -785,7 +785,7 @@ vendor/lib64/vendor.qti.hardware.dsp-V1-ndk.so
 # Dumpstate
 vendor/bin/hw/android.hardware.dumpstate-service.xiaomi
 vendor/etc/init/dumpstate-xiaomi.rc
-vendor/etc/vintf/manifest/manifest_blackbox.xml|eb1e4423585e84c35d6993469a5323e327d4e6d9
+vendor/etc/vintf/manifest/manifest_blackbox.xml
 vendor/etc/vintf/manifest/dumpstate-xiaomi.xml
 vendor/lib64/vendor.xiaomi.hardware.blackbox-V1-ndk.so
 
@@ -800,19 +800,19 @@ vendor/lib64/vendor.qti.hardware.embmsslaidl-V2-ndk.so
 vendor/lib64/vendor.qti.esepowermanager@1.0.so
 
 # Fingerprint
-odm/bin/hw/mfp-daemon|a2fdbb7284811d398a7dff370977016f82f9bcfc|a2fdbb7284811d398a7dff370977016f82f9bcfc
-odm/etc/init/init.mfp-daemon.aidl.rc|e60d20b00c3cce76dd8507cdcde9a17dd6660872|e60d20b00c3cce76dd8507cdcde9a17dd6660872
-odm/etc/vintf/manifest/AHBF-V3-service.xml|0d86da3da8adb371caa9d18b3e18b5a6e1415f55
-odm/etc/vintf/manifest/fod-aidl.xml|f907f972197c51b2868d8a77c141954c966c136c
-odm/lib64/hw/fingerprint.qcom_us.so;FIX_SONAME|3fab400f22e37b6da62d1d6ee169a272d0725839|559d5cb8695d898bacd1122a785d40d37b6a5ba6
-odm/lib64/libqc_hal.so|131b66c9af21fe2b79c8011642f82de7412447b5|131b66c9af21fe2b79c8011642f82de7412447b5
-vendor/etc/permissions/qti_fingerprint_interface.xml|c4f114c209e77c0d53e40e05078dfc7fda434a21
-vendor/lib64/android.hardware.biometrics.fingerprint-V5-ndk.so:vendor/lib64/android.hardware.biometrics.fingerprint-V5-ndk_xiaomi.so;FIX_SONAME|7069fef185cdefd158b6b540749249cd3f299bff|7069fef185cdefd158b6b540749249cd3f299bff
-vendor/lib64/android.hardware.sensors-V2-ndk.so:vendor/lib64/android.hardware.sensors-V2-ndk_xiaomi.so;FIX_SONAME|856491d1570cefd94111d3e38627084123df1f0f|856491d1570cefd94111d3e38627084123df1f0f
-vendor/lib64/com.fingerprints.extension3-V1-ndk.so|2283525b771590451394fdb140d1009c91a62034
-vendor/lib64/vendor.xiaomi.hardware.fingerprintextension-V1-ndk.so|47c439f20fd50ea5853a5b5ad0a2516061277461
-vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so|873606f01cfed5831e7dab461a9bfcda1c480972
-vendor/lib64/vendor.qti.hardware.fingerprint-V1-ndk.so|fb11733423b8fd509c66575ce6c12a33fa5328be
+odm/bin/hw/mfp-daemon
+odm/etc/init/init.mfp-daemon.aidl.rc
+odm/etc/vintf/manifest/AHBF-V3-service.xml
+odm/etc/vintf/manifest/fod-aidl.xml
+odm/lib64/hw/fingerprint.qcom_us.so;FIX_SONAME
+odm/lib64/libqc_hal.so
+vendor/etc/permissions/qti_fingerprint_interface.xml
+vendor/lib64/android.hardware.biometrics.fingerprint-V5-ndk.so:vendor/lib64/android.hardware.biometrics.fingerprint-V5-ndk_xiaomi.so;FIX_SONAME
+vendor/lib64/android.hardware.sensors-V2-ndk.so:vendor/lib64/android.hardware.sensors-V2-ndk_xiaomi.so;FIX_SONAME
+vendor/lib64/com.fingerprints.extension3-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.fingerprintextension-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so
+vendor/lib64/vendor.qti.hardware.fingerprint-V1-ndk.so
 
 # FM
 vendor/etc/init.qti.fm.sh
@@ -976,23 +976,24 @@ vendor/lib64/libnsptransactionservice.so
 vendor/lib64/vendor.qti.hardware.hexlp-V1-ndk.so
 
 # Idmanager
-odm/bin/idmanager|e28bb24d6323bc58a891957001edc108b4898569
-odm/etc/init/vendor.xiaomi.hardware.idmanager.rc|2dc581c0a55b9fc46a2603574d776fe71238ddb7
-odm/etc/vintf/manifest/vendor.xiaomi.hardware.idmanager.xml|493726743f011976f1c5441ee4f0b22ab9d592b5
-odm/lib64/vendor.xiaomi.hardware.idmanager-V1-ndk.so|6122370e572a9532efe20088391d74333172212d
-odm/lib64/libidprovision.so|1f444a681f440be97242be42bbb056c25ed8c97d
-odm/lib64/libsecid.so|78b130b79408355d90273a3c6a5011b8886d178c
-vendor/bin/hw/vendor.xiaomi.hardware.misys.core-service|7298e7a3de3203022701abf01b3a3f38b6a7e02d
-vendor/etc/init/vendor.xiaomi.hardware.misys.core-service.rc|c14195922f1dda68a9e673b1eac1d2948eac2653
-vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.core.xml|0134ce5dec96a4d1cd4f722f44ffd267129e843f
-vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so|641d1b765b6d8c2103d53a705bc7dbed2a1ed269
+odm/bin/idmanager
+odm/etc/init/vendor.xiaomi.hardware.idmanager.rc
+odm/etc/vintf/manifest/vendor.xiaomi.hardware.idmanager.xml
+odm/lib64/vendor.xiaomi.hardware.idmanager-V1-ndk.so
+odm/lib64/libidprovision.so
+odm/lib64/libsecid.so
+vendor/bin/hw/vendor.xiaomi.hardware.misys.core-service
+vendor/etc/init/vendor.xiaomi.hardware.misys.core-service.rc
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.core.xml
+vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so
 
 # MiSys common
-system_ext/etc/vintf/manifest/manifest_hypsys_system.xml|ae13cfbdde4b244f5d2d5959f3f7ee886398779e
-vendor/bin/hypsys_vendor|90ab9bd12af17e80b871f6e6ec5422fff0b134dc
-vendor/etc/init/hypsys_vendor.rc|47a6f85c47453b40fa607e958fd218cda7f94640
-vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.common.xml|09c4f57f5723fa4340b8d27d49c2cac77514dc0d
-vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so|393176f11ad0458d589a8bf7c45c6767455ce386
+system_ext/etc/vintf/manifest/manifest_hypsys_system.xml
+vendor/bin/hypsys_vendor
+vendor/etc/init/hypsys_vendor.rc
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.common.xml
+# Built from source via hardware/xiaomi/interfaces/xiaomi/hardware/misys/aidl
+# vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so
 
 # IMS
 system/lib64/vendor.qti.diaghal-V1-ndk.so
@@ -1016,14 +1017,15 @@ system_ext/lib64/lib-imsvt.so
 system_ext/lib64/lib-imsvtextutils.so
 system_ext/lib64/lib-imsvtutils.so
 system_ext/lib64/libdiag_system.so
-system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so|1eac50a6667c694db20c440615591cfb59a9c500
-system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so|9adb751d5ce569e99be074db88d6a1ac7ad850f0
+# [OS4.0.4.0 absent] system_ext/lib64/libimscamera_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimscamera_jni.so
+system_ext/lib64/libimsmedia_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libimsmedia_jni.so
+system_ext/lib64/libSurfaceUtil_jni.so;SYMLINK=system_ext/priv-app/ims/lib/arm64/libSurfaceUtil_jni.so
 system_ext/lib64/vendor.qti.ims.datachannelservice-V1-ndk.so
 system_ext/lib64/vendor.qti.ImsRtpService-V1-ndk.so
 system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.0.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.1.so
-system_ext/priv-app/ims/ims.apk;REQUIRED=QtiTelephonyCompat|309b0cf24f335a1d974798cf85d697e89ddf3323
+system_ext/priv-app/ims/ims.apk;REQUIRED=QtiTelephonyCompat
 vendor/bin/ims-dataservice-daemon
 vendor/bin/ims_rtp_daemon
 vendor/bin/imsdaemon
@@ -1136,6 +1138,10 @@ odm/etc/vintf/manifest/vendor.xiaomi.hardware.mediaeventgatherservice.xml
 odm/lib64/vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk.so
 vendor/bin/init.qti.media.sh
 vendor/bin/hw/vendor.qti.media.c2@1.0-service
+vendor/lib64/libcodec2_aidl.so:vendor/lib64/libcodec2_aidl_qti.so;FIX_SONAME
+vendor/lib64/libcodec2_hal_common.so:vendor/lib64/libcodec2_hal_common_qti.so;FIX_SONAME
+vendor/lib64/libcodec2_vndk.so:vendor/lib64/libcodec2_vndk_qti.so;FIX_SONAME
+vendor/lib64/libcodec2_hidl_plugin.so:vendor/lib64/libcodec2_hidl_plugin_qti.so;FIX_SONAME
 vendor/bin/hw/vendor.qti.media.c2audio@1.0-service
 vendor/etc/init/init.qti.media.rc
 vendor/etc/init/vendor.qti.media.c2@1.0-service.rc
@@ -1185,7 +1191,11 @@ vendor/lib64/libqcodec2_videofrcfilter.so
 vendor/lib64/libresourcemanager.so
 vendor/lib64/libvideoservice_utils.so
 vendor/lib64/qti.video.utils.videobufferlayout.so
-vendor/lib64/vendor.xiaomi.hardware.videoservice-V7-ndk.so
+# [OS4.0.4.0 bumped V7 -> V11 + framemaster + dynamicelvss]
+vendor/lib64/vendor.xiaomi.hardware.videoservice-V11-ndk.so
+odm/lib64/vendor.xiaomi.hardware.framemaster-V1-ndk.so
+odm/lib64/libframemasterintf.so
+odm/lib64/libdynamicelvss.so
 
 # Media (Xiaomi)
 vendor/bin/hw/android.hardware.media.c2-mi-service
@@ -1433,13 +1443,13 @@ vendor/bin/init.qti.qcv.sh
 vendor/etc/init/init.qti.qcv.rc
 
 # QESDK
-vendor/bin/qesdk-manager
+# [OS4.0.4.0 absent] vendor/bin/qesdk-manager
 vendor/bin/snapdragon_services
-vendor/etc/init/qesdk-manager.rc
+# [OS4.0.4.0 absent] vendor/etc/init/qesdk-manager.rc
 vendor/etc/init/snapdragon_services.rc
-vendor/etc/seccomp_policy/qesdk.policy
-vendor/etc/seccomp_policy/qesdksec.policy
-vendor/etc/vintf/manifest/qesdk-manager.xml
+# [OS4.0.4.0 absent] vendor/etc/seccomp_policy/qesdk.policy
+# [OS4.0.4.0 absent] vendor/etc/seccomp_policy/qesdksec.policy
+# [OS4.0.4.0 absent] vendor/etc/vintf/manifest/qesdk-manager.xml
 vendor/etc/vintf/manifest/snapdragon_services.xml
 vendor/lib64/libqesdoem_query_sys.so
 vendor/lib64/libqesdk2_0.so
@@ -1489,9 +1499,9 @@ vendor/lib64/libqmiextservices.so
 vendor/lib64/libqmiservices.so
 
 # QSAP
-vendor/bin/qsap_qapeservice
-vendor/etc/init/vendor.qsap.qapeservice.rc
-vendor/etc/seccomp_policy/qsap_qapeservice.policy
+# [OS4.0.4.0 absent] vendor/bin/qsap_qapeservice
+# [OS4.0.4.0 absent] vendor/etc/init/vendor.qsap.qapeservice.rc
+# [OS4.0.4.0 absent] vendor/etc/seccomp_policy/qsap_qapeservice.policy
 vendor/etc/seccomp_policy/qsap_voiceui.policy
 vendor/lib64/libSensorsInterface.so
 
@@ -1578,12 +1588,12 @@ product/framework/uimgbalibrary.jar
 product/framework/uimgbamanagerlibrary.jar
 product/framework/uimservicelibrary.jar
 product/lib64/vendor.qti.hardware.radio.internal.deviceinfo@1.0.so
-system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
+# [OS4.0.4.0 absent] system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
 system_ext/etc/permissions/qcrilhook.xml
 system_ext/etc/permissions/qti_libpermissions.xml
 system_ext/etc/permissions/qti_permissions.xml
 system_ext/etc/permissions/vendor.qti.imsdcservice.xml
-system_ext/framework/qcrilhook.jar|b8d52a393c64ffe80de7bac7170154985ad1b41c
+system_ext/framework/qcrilhook.jar
 system_ext/framework/vendor.qti.ims.callcapability-V1.0-java.jar
 system_ext/framework/vendor.qti.ims.callcapabilityaidlservice-V1-java.jar
 system_ext/framework/vendor.qti.ims.callinfo-V1.0-java.jar
@@ -1849,9 +1859,9 @@ vendor/lib64/vendor.qti.hardware.sensorscalibrate-V1-ndk.so
 
 # SLA
 vendor/bin/slad
-vendor/bin/hw/vendor.qti.sla.service@2.0-service
+# [OS4.0.4.0 absent] vendor/bin/hw/vendor.qti.sla.service@2.0-service
 vendor/etc/init/slad.rc
-vendor/etc/init/vendor.qti.sla.service@2.0-service.rc
+# [OS4.0.4.0 absent] vendor/etc/init/vendor.qti.sla.service@2.0-service.rc
 vendor/etc/sla/slad.conf
 vendor/lib64/vendor.qti.sla.service-V1-ndk.so
 

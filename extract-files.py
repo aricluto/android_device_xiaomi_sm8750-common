@@ -5,6 +5,9 @@
 #
 
 import extract_utils.tools
+from pathlib import Path
+from extract_utils.elf import file_needs_lib
+from extract_utils.utils import run_cmd
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -34,6 +37,11 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
 
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
+    (
+        'vendor.qti.ImsRtpService-V1-ndk',
+        'vendor.qti.diaghal-V1-ndk',
+        'vendor.qti.diaghal@1.0',
+    ): lib_fixup_vendor_suffix,
     (
         'libmialgo',
         'libaudioserviceexampleimpl',
@@ -130,8 +138,7 @@ blob_fixups: blob_fixups_user_type = {
         # display blend space remains linear. Qualcomm's adapter rejects that valid combination
         # before generating the UCSC matrix. Limit the relaxation to this FP16-UCSC-only check.
         .binary_regex_replace(b'\x88\x01\x00\x37', b'\x0c\x00\x00\x14'),
-    'vendor/lib64/libsdmextension.so': blob_fixup()
-        .call(patch_sdmextension_fp16_ucsc, need_tmp_dir=False),
+    # OS4.0.4.0 libsdmextension.so has different offsets than OS3.0.302.0; skip OS3 FP16 UCSC cave patch.
     'odm/bin/hw/mfp-daemon': blob_fixup()
         .replace_needed(
             'android.hardware.biometrics.fingerprint-V5-ndk.so',
@@ -160,7 +167,19 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.hardware.audio.core.sounddose-V2-ndk.so', 'android.hardware.audio.core.sounddose-V2-ndk_xiaomi.so')
         .replace_needed('android.hardware.bluetooth.audio-impl.so', 'android.hardware.bluetooth.audio-impl_xiaomi.so')
         .replace_needed('libbluetooth_audio_session_aidl.so', 'libbluetooth_audio_session_aidl_xiaomi.so')
-        .replace_needed('libaudio_aidl_conversion_common_ndk.so', 'libaudio_aidl_conversion_common_ndk_xiaomi.so'),
+        .replace_needed('libaudio_aidl_conversion_common_ndk.so', 'libaudio_aidl_conversion_common_ndk_xiaomi.so')
+        .replace_needed('android.media.audio.common.types-V6-ndk.so', 'android.media.audio.common.types-V6-ndk_xiaomi.so'),
+    (
+        'vendor/lib64/android.hardware.audio.core.sounddose-V2-ndk_xiaomi.so',
+        'vendor/lib64/libaudio_aidl_conversion_common_ndk_xiaomi.so',
+        'vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so',
+        'vendor/lib64/soundfx/libdownmixaidl.so',
+        'vendor/lib64/soundfx/libdynamicsprocessingaidl.so',
+        'vendor/lib64/soundfx/libloudnessenhanceraidl.so',
+        'vendor/lib64/soundfx/libreverbaidl.so',
+        'vendor/lib64/soundfx/libvisualizeraidl.so',
+    ): blob_fixup()
+        .replace_needed('android.media.audio.common.types-V6-ndk.so', 'android.media.audio.common.types-V6-ndk_xiaomi.so'),
     'vendor/lib64/android.hardware.bluetooth.audio-impl_xiaomi.so': blob_fixup()
         .replace_needed('libbluetooth_audio_session_aidl.so', 'libbluetooth_audio_session_aidl_xiaomi.so'),
     (
@@ -178,6 +197,10 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed(
             'libaudio_aidl_conversion_common_ndk.so', 
             'libaudio_aidl_conversion_common_ndk_xiaomi.so'
+        )
+        .replace_needed(
+            'android.media.audio.common.types-V6-ndk.so',
+            'android.media.audio.common.types-V6-ndk_xiaomi.so'
         ),
      (
        'vendor/lib64/libsxrservice.so'
@@ -204,6 +227,7 @@ blob_fixups: blob_fixups_user_type = {
        'odm/lib64/libadaptivehdr.so',
        'odm/lib64/libcolortempmode.so',
        'odm/lib64/libdither.so',
+       'odm/lib64/libdynamicelvss.so',
        'odm/lib64/libflatmode.so',
        'odm/lib64/libhistprocess.so',
        'odm/lib64/libmiBrightness.so',
@@ -242,6 +266,8 @@ blob_fixups: blob_fixups_user_type = {
             'libtinyxml2.so',
             'libtinyxml2-v34.so'
         ),
+    'vendor/bin/init.qcom.early_boot.sh': blob_fixup()
+        .regex_replace(r'setprop vendor\.display\.lcd_density 600', 'setprop vendor.display.lcd_density 560'),
     'vendor/bin/init.qti.display_boot.sh': blob_fixup()
         .regex_replace(
             r'\n        setprop debug\.sf\.enable_vrr_config 1\n        setprop vendor\.display\.enable_hal_self_refresh 1',
@@ -332,6 +358,34 @@ module = ExtractUtilsModule(
     namespace_imports=namespace_imports,
     check_elf=True,
 )
+
+PRIVATE_CODEC2_NEEDED_REWRITES = {
+    'libcodec2_aidl.so': 'libcodec2_aidl_qti.so',
+    'libcodec2_hal_common.so': 'libcodec2_hal_common_qti.so',
+    'libcodec2_vndk.so': 'libcodec2_vndk_qti.so',
+    'libcodec2_hidl_plugin.so': 'libcodec2_hidl_plugin_qti.so',
+}
+
+
+def _rewrite_private_codec2_abi(_ctx):
+    """Keep QTI/Xiaomi/Dolby Codec2 services & plugins on stock Android 15 Codec2 HAL ABI."""
+    proprietary = Path(module.vendor_path) / 'proprietary' / 'vendor'
+    if not proprietary.is_dir():
+        return
+    patchelf = extract_utils.tools.patchelf_version_path_map[
+        extract_utils.tools.DEFAULT_PATCHELF_VERSION
+    ]
+    for file_path in proprietary.rglob('*'):
+        if not file_path.is_file() or file_path.is_symlink():
+            continue
+        with file_path.open('rb') as f:
+            if f.read(4) != b'\x7fELF':
+                continue
+        for old, new in PRIVATE_CODEC2_NEEDED_REWRITES.items():
+            if file_needs_lib(str(file_path), old):
+                run_cmd([patchelf, '--replace-needed', old, new, str(file_path)])
+
+module.add_postprocess_fn(_rewrite_private_codec2_abi)
 
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)

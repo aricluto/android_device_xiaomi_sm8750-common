@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2020-2022 The LineageOS Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Thermal Profiles -->
+    <string name="thermal_title">Thermal Profiles</string>
+    <string name="thermal_summary">Adjust per-app thermal profiles for optimum performance</string>
+    <string name="thermal_default">Default</string>
+    <string name="thermal_benchmark">Benchmark</string>
+    <string name="thermal_browser">Browser</string>
+    <string name="thermal_camera">Camera</string>
+    <string name="thermal_dialer">Dialer</string>
+    <string name="thermal_gaming">Gaming</string>
+    <string name="thermal_streaming">Streaming</string>
+
+    <!-- Touch -->
+    <string name="touch_title">Touch</string>
+    <string name="touch_summary">Game mode, touch response and glove mode</string>
+    <string name="touch_game_category">Game mode</string>
+    <string name="touch_game_mode_title">Game mode</string>
+    <string name="touch_game_mode_summary">Apply the tuning below to the touchscreen</string>
+    <string name="touch_up_threshold_title">Touch response</string>
+    <string name="touch_tolerance_title">Touch tolerance</string>
+    <string name="touch_aim_sensitivity_title">Aim sensitivity</string>
+    <string name="touch_tap_stability_title">Tap stability</string>
+    <string name="touch_general_category">General</string>
+    <string name="touch_edge_suppression_title">Edge suppression</string>
+    <string name="touch_edge_suppression_level">Level <xliff:g id="level" example="2">%1$d</xliff:g></string>
+    <string name="touch_glove_mode_title">Glove mode</string>
+    <string name="touch_glove_mode_summary">Increase touchscreen sensitivity for use with gloves</string>
+
+    <!-- Saturation -->
+    <string name="saturation_title">Saturation</string>
+    <string name="saturation_summary">Adjust the color saturation of the display</string>
+    <string name="saturation_level_title">Saturation level</string>
+    <string name="saturation_level_summary">100 keeps the saturation of the selected color mode</string>
+
+    <!-- DC dimming -->
+    <string name="dc_dimming_title">DC dimming</string>
+    <string name="dc_dimming_summary">Reduce flicker at low brightness</string>
+    <string name="dc_dimming_switch_title">Use DC dimming</string>
+    <string name="dc_dimming_footer">DC dimming controls low brightness by lowering the panel current instead of switching it on and off quickly. This reduces flicker, but may make colors less uniform at low brightness.</string>
+
+    <!-- Per-app refresh rate -->
+    <string name="refresh_rate_title">Per-app refresh rate</string>
+    <string name="refresh_rate_summary">Force a refresh rate while specific apps are open</string>
+    <string name="refresh_rate_default">Default</string>
+    <string name="refresh_rate_hz"><xliff:g id="refresh_rate" example="120">%1$d</xliff:g> Hz</string>
+
+    <!-- FPS overlay -->
+    <string name="fps_info_title">FPS overlay</string>
+    <string name="fps_info_summary">Show the frame rate and system load on top of other apps</string>
+    <string name="fps_info_show_overlay_title">Show FPS overlay</string>
+    <string name="fps_info_lines_category">Additional information</string>
+    <string name="fps_info_show_cpu_usage_title">CPU usage</string>
+    <string name="fps_info_show_gpu_busy_title">GPU usage</string>
+    <string name="fps_info_show_gpu_clock_title">GPU frequency</string>
+    <string name="fps_info_show_battery_temp_title">Battery temperature</string>
+    <string name="fps_info_footer">The overlay can be moved by dragging it. It can also be toggled from Quick Settings.</string>
+    <string name="fps_info_notification_title">FPS overlay is shown</string>
+    <string name="fps_info_notification_stop">Hide</string>
+    <string name="fps_info_fps">FPS <xliff:g id="fps" example="120.0">%1$.1f</xliff:g></string>
+    <string name="fps_info_fps_unknown">FPS -</string>
+    <string name="fps_info_cpu_usage">CPU <xliff:g id="usage" example="25">%1$d</xliff:g>%%</string>
+    <string name="fps_info_gpu_busy">GPU <xliff:g id="usage" example="40">%1$d</xliff:g>%%</string>
+    <string name="fps_info_gpu_clock">GPU <xliff:g id="frequency" example="680">%1$d</xliff:g> MHz</string>
+    <string name="fps_info_battery_temp">BAT <xliff:g id="temperature" example="31.5">%1$.1f</xliff:g> \u00B0C</string>
+
+    <!-- Clear speaker -->
+    <string name="clear_speaker_title">Clear speaker</string>
+    <string name="clear_speaker_summary">Play a sound to push water out of the speaker</string>
+    <string name="clear_speaker_description">Place the phone with the speaker facing down, then start. A low tone plays at full volume for 30 seconds and moves the speaker to push water out. Repeat if the sound is still muffled.</string>
+    <string name="clear_speaker_start">Start</string>
+    <string name="clear_speaker_stop">Stop</string>
+</resources>

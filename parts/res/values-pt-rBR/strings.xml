@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2020-2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="thermal_title">Perfis térmicos</string>
+    <string name="thermal_summary">Ajustar perfis térmicos por aplicativo para desempenho ideal</string>
+    <string name="thermal_default">Padrão</string>
+    <string name="thermal_benchmark">Benchmark</string>
+    <string name="thermal_browser">Navegador</string>
+    <string name="thermal_camera">Câmera</string>
+    <string name="thermal_dialer">Telefone</string>
+    <string name="thermal_gaming">Jogos</string>
+    <string name="thermal_streaming">Streaming</string>
+    <string name="touch_title">Toque</string>
+    <string name="touch_summary">Modo jogo, resposta ao toque e modo luvas</string>
+    <string name="touch_game_category">Modo jogo</string>
+    <string name="touch_game_mode_title">Modo jogo</string>
+    <string name="touch_game_mode_summary">Aplicar os ajustes abaixo à tela sensível ao toque</string>
+    <string name="touch_up_threshold_title">Resposta ao toque</string>
+    <string name="touch_tolerance_title">Tolerância ao toque</string>
+    <string name="touch_aim_sensitivity_title">Sensibilidade de mira</string>
+    <string name="touch_tap_stability_title">Estabilidade do toque</string>
+    <string name="touch_general_category">Geral</string>
+    <string name="touch_edge_suppression_title">Supressão de bordas</string>
+    <string name="touch_edge_suppression_level">Nível <xliff:g id="level" example="2">%1$d</xliff:g></string>
+    <string name="touch_glove_mode_title">Modo luvas</string>
+    <string name="touch_glove_mode_summary">Aumentar a sensibilidade ao toque para uso com luvas</string>
+    <string name="saturation_title">Saturação</string>
+    <string name="saturation_summary">Ajustar a saturação de cores da tela</string>
+    <string name="saturation_level_title">Nível de saturação</string>
+    <string name="saturation_level_summary">100 mantém a saturação do modo de cor selecionado</string>
+    <string name="dc_dimming_title">DC Dimming</string>
+    <string name="dc_dimming_summary">Reduzir a cintilação em brilho baixo</string>
+    <string name="dc_dimming_switch_title">Usar DC Dimming</string>
+    <string name="dc_dimming_footer">O DC Dimming controla o brilho baixo reduzindo a corrente do painel em vez de alternar rapidamente. Reduz a cintilação, mas pode afetar a uniformidade das cores.</string>
+    <string name="refresh_rate_title">Taxa de atualização por app</string>
+    <string name="refresh_rate_summary">Forçar uma taxa de atualização em aplicativos específicos</string>
+    <string name="refresh_rate_default">Padrão</string>
+    <string name="refresh_rate_hz"><xliff:g id="refresh_rate" example="120">%1$d</xliff:g> Hz</string>
+    <string name="fps_info_title">Sobreposição de FPS</string>
+    <string name="fps_info_summary">Mostrar taxa de quadros e carga do sistema sobre outros apps</string>
+    <string name="fps_info_show_overlay_title">Mostrar sobreposição de FPS</string>
+    <string name="fps_info_lines_category">Informações adicionais</string>
+    <string name="fps_info_show_cpu_usage_title">Uso de CPU</string>
+    <string name="fps_info_show_gpu_busy_title">Uso de GPU</string>
+    <string name="fps_info_show_gpu_clock_title">Frequência da GPU</string>
+    <string name="fps_info_show_battery_temp_title">Temperatura da bateria</string>
+    <string name="fps_info_footer">A sobreposição pode ser arrastada e alternada nas Configurações rápidas.</string>
+    <string name="fps_info_notification_title">Sobreposição de FPS ativa</string>
+    <string name="fps_info_notification_stop">Ocultar</string>
+    <string name="fps_info_fps">FPS <xliff:g id="fps" example="120.0">%1$.1f</xliff:g></string>
+    <string name="fps_info_fps_unknown">FPS -</string>
+    <string name="fps_info_cpu_usage">CPU <xliff:g id="usage" example="25">%1$d</xliff:g>%%</string>
+    <string name="fps_info_gpu_busy">GPU <xliff:g id="usage" example="40">%1$d</xliff:g>%%</string>
+    <string name="fps_info_gpu_clock">GPU <xliff:g id="frequency" example="680">%1$d</xliff:g> MHz</string>
+    <string name="fps_info_battery_temp">BAT <xliff:g id="temperature" example="31.5">%1$.1f</xliff:g> °C</string>
+    <string name="clear_speaker_title">Limpar alto-falante</string>
+    <string name="clear_speaker_summary">Reproduzir um som para remover água do alto-falante</string>
+    <string name="clear_speaker_description">Posicione o telefone com o alto-falante para baixo e inicie. Um som grave será reproduzido no volume máximo por 30 segundos para expelir a água.</string>
+    <string name="clear_speaker_start">Iniciar</string>
+    <string name="clear_speaker_stop">Parar</string>
+</resources>

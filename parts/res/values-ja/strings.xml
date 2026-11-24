@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2020-2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="thermal_title">サーマルプロファイル</string>
+    <string name="thermal_summary">アプリごとに最適なパフォーマンスとなるサーマル設定を調整</string>
+    <string name="thermal_default">デフォルト</string>
+    <string name="thermal_benchmark">ベンチマーク</string>
+    <string name="thermal_browser">ブラウザ</string>
+    <string name="thermal_camera">カメラ</string>
+    <string name="thermal_dialer">電話</string>
+    <string name="thermal_gaming">ゲーム</string>
+    <string name="thermal_streaming">ストリーミング</string>
+    <string name="touch_title">タッチ設定</string>
+    <string name="touch_summary">ゲームモード、タッチ応答、手袋モード</string>
+    <string name="touch_game_category">ゲームモード</string>
+    <string name="touch_game_mode_title">ゲームモード</string>
+    <string name="touch_game_mode_summary">以下のタッチ調整をタッチスクリーンに適用</string>
+    <string name="touch_up_threshold_title">タッチ応答性</string>
+    <string name="touch_tolerance_title">タッチ許容範囲</string>
+    <string name="touch_aim_sensitivity_title">エイム感度</string>
+    <string name="touch_tap_stability_title">タップ安定性</string>
+    <string name="touch_general_category">一般</string>
+    <string name="touch_edge_suppression_title">エッジ誤タッチ防止</string>
+    <string name="touch_edge_suppression_level">レベル <xliff:g id="level" example="2">%1$d</xliff:g></string>
+    <string name="touch_glove_mode_title">手袋モード</string>
+    <string name="touch_glove_mode_summary">手袋着用時の操作のためにタッチ感度を向上</string>
+    <string name="saturation_title">彩度</string>
+    <string name="saturation_summary">ディスプレイの色の彩度を調整</string>
+    <string name="saturation_level_title">彩度レベル</string>
+    <string name="saturation_level_summary">100 で選択中のカラーモードの彩度を維持します</string>
+    <string name="dc_dimming_title">DC 調光</string>
+    <string name="dc_dimming_summary">低輝度時の画面のちらつきを軽減</string>
+    <string name="dc_dimming_switch_title">DC 調光を使用</string>
+    <string name="dc_dimming_footer">DC 調光は高速な点滅ではなくパネル電流を下げることで低輝度を制御します。ちらつきは軽減されますが、低輝度時の色の均一性が低下する場合があります。</string>
+    <string name="refresh_rate_title">アプリ別リフレッシュレート</string>
+    <string name="refresh_rate_summary">特定のアプリ使用時にリフレッシュレートを固定</string>
+    <string name="refresh_rate_default">デフォルト</string>
+    <string name="refresh_rate_hz"><xliff:g id="refresh_rate" example="120">%1$d</xliff:g> Hz</string>
+    <string name="fps_info_title">FPS オーバーレイ</string>
+    <string name="fps_info_summary">他のアプリの上にフレームレートとシステム負荷を表示</string>
+    <string name="fps_info_show_overlay_title">FPS オーバーレイを表示</string>
+    <string name="fps_info_lines_category">追加情報</string>
+    <string name="fps_info_show_cpu_usage_title">CPU 使用率</string>
+    <string name="fps_info_show_gpu_busy_title">GPU 使用率</string>
+    <string name="fps_info_show_gpu_clock_title">GPU 周波数</string>
+    <string name="fps_info_show_battery_temp_title">バッテリー温度</string>
+    <string name="fps_info_footer">オーバーレイはドラッグして移動できます。クイック設定からも切り替え可能です。</string>
+    <string name="fps_info_notification_title">FPS オーバーレイを表示中</string>
+    <string name="fps_info_notification_stop">非表示</string>
+    <string name="fps_info_fps">FPS <xliff:g id="fps" example="120.0">%1$.1f</xliff:g></string>
+    <string name="fps_info_fps_unknown">FPS -</string>
+    <string name="fps_info_cpu_usage">CPU <xliff:g id="usage" example="25">%1$d</xliff:g>%%</string>
+    <string name="fps_info_gpu_busy">GPU <xliff:g id="usage" example="40">%1$d</xliff:g>%%</string>
+    <string name="fps_info_gpu_clock">GPU <xliff:g id="frequency" example="680">%1$d</xliff:g> MHz</string>
+    <string name="fps_info_battery_temp">BAT <xliff:g id="temperature" example="31.5">%1$.1f</xliff:g> °C</string>
+    <string name="clear_speaker_title">スピーカークリーニング</string>
+    <string name="clear_speaker_summary">音を鳴らしてスピーカーから水分を排出</string>
+    <string name="clear_speaker_description">スピーカーを下向きにして開始してください。最大音量で 30 秒間低音を再生し、スピーカーを振動させて水分を排出します。音がこもる場合は繰り返してください。</string>
+    <string name="clear_speaker_start">開始</string>
+    <string name="clear_speaker_stop">停止</string>
+</resources>

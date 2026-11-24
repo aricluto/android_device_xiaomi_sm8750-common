@@ -112,8 +112,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     lib_bt_bundle \
     lib_bt_aptx \
-    lib_bt_ble \
-    libqti_bluetooth_audio_provider_registrar
+    lib_bt_ble
 
 PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
@@ -171,8 +170,9 @@ PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/android.software.opengles.deqp.level-2023-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level.xml \
 	frameworks/native/data/etc/android.software.vulkan.deqp.level-2023-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml
 
-# Hypsy
+# Hypsy & AIDL interfaces built from source in LineageOS 24
 PRODUCT_PACKAGES += \
+    vendor.xiaomi.hardware.misys.common-V3-ndk.vendor \
     xiaomi.system.hypsys.common-service
 
 # Health
@@ -442,3 +442,14 @@ PRODUCT_PACKAGES += \
 # core route and brings in source-side V5 bluetooth audio dependencies.
 PRODUCT_PACKAGES -= \
     audio.bluetooth.default
+
+# Double tap to wake
+$(call soong_config_set,qtipower,tap_to_wake_node,/sys/class/touch/touch_dev/gesture_double_tap_enabled)
+
+# 5G NR config (explicit SA+NSA via IQtiRadio)
+PRODUCT_PACKAGES += \
+    QtiNrConfig
+
+# XiaomiParts (DC Dimming, Thermal Profiles, Touch, Refresh Rate, FPS, Saturation, Clear Speaker)
+PRODUCT_PACKAGES += \
+    XiaomiParts
