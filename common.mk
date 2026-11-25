@@ -88,10 +88,15 @@ PRODUCT_PACKAGES += \
     libvui_intf
 
 PRODUCT_PACKAGES += \
-    libaudioutils_shim \
+    libagmclient \
     libalsautilsv2.vendor \
-    libtinyalsav2.vendor \
-    libmediautils_vendor.vendor
+    libaudioutils_shim \
+    liblx-ar_util \
+    libmediautils_vendor.vendor \
+    libpalclient \
+    libpaleventnotifier \
+    libpalipcservice \
+    libtinyalsav2.vendor
 
 AUDIO_HAL_DIR := hardware/qcom-caf/sm8750/audio/primary-hal
 
