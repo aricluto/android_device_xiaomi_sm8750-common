@@ -1,3 +1,5 @@
+binder_call(bootanim, vendor_hal_qspmhal_default)
+binder_call(surfaceflinger, vendor_hal_qspmhal_default)
 binder_call(system_server, hal_touchfeature_xiaomi_default)
 
 allow system_server hal_touchfeature_xiaomi_default:process signal;

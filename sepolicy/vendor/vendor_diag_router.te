@@ -1,0 +1,4 @@
+userdebug_or_eng(`
+allow vendor_diag-router vendor_data_file:dir { add_name write };
+allow vendor_diag-router vendor_data_file:fifo_file { create open write };
+')

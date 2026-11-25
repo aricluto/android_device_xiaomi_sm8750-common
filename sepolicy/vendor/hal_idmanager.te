@@ -10,6 +10,8 @@ binder_use(hal_idmanager_default)
 hal_client_domain(platform_app, hal_idmanager)
 hal_client_domain(system_app, hal_idmanager)
 hal_client_domain(hal_idmanager_default, hal_misyscore)
+hal_client_domain(hal_idmanager_default, hal_secure_element)
+binder_call(hal_idmanager_default, hal_misyscore_default)
 
 allow hal_idmanager_default block_device:dir r_dir_perms;
 allow hal_idmanager_default secinfo_block_device:blk_file rw_file_perms;

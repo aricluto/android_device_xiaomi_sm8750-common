@@ -1,3 +1,5 @@
 # Qualcomm's vendor module loader resolves module/block-device dependencies
 # through /dev/block. It only needs to inspect and traverse the directory.
 allow vendor_modprobe block_device:dir { getattr search };
+allow vendor_modprobe kernel:process setsched;
+allow vendor_modprobe self:capability sys_nice;

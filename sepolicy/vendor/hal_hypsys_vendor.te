@@ -12,3 +12,31 @@ allow hal_hypsys_vendor hal_hypsys_vendor_service:service_manager { add find };
 # MiSys core service and consumes the local HypSys compatibility service.
 hal_client_domain(hal_hypsys_vendor, hal_misyscore)
 binder_call(hal_hypsys_vendor, hal_hypsys_vendor)
+binder_call(hal_hypsys_vendor, hal_misyscore_default)
+
+allow hal_hypsys_vendor block_device:dir search;
+allow hal_hypsys_vendor blackbox_block_device:blk_file rw_file_perms;
+allow hal_hypsys_vendor minidump_block_device:blk_file r_file_perms;
+allow hal_hypsys_vendor minidump_data_file:dir create_dir_perms;
+allow hal_hypsys_vendor minidump_data_file:file create_file_perms;
+allow hal_hypsys_vendor vendor_bsp_data_log_file:dir create_dir_perms;
+allow hal_hypsys_vendor vendor_bsp_data_log_file:file { create_file_perms append };
+allow hal_hypsys_vendor self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow hal_hypsys_vendor proc_tp_file:file r_file_perms;
+allow hal_hypsys_vendor proc_tp_lockdown:file r_file_perms;
+allow hal_hypsys_vendor sysfs_wake_lock:file rw_file_perms;
+allow hal_hypsys_vendor vendor_sysfs_battery_supply:dir search;
+allow hal_hypsys_vendor vendor_sysfs_displayfeature:dir search;
+allow hal_hypsys_vendor vendor_sysfs_displayfeature:file r_file_perms;
+allow hal_hypsys_vendor vendor_sysfs_hardwareinfo:file rw_file_perms;
+allow hal_hypsys_vendor vendor_sysfs_soc_sensitive:file r_file_perms;
+allow hal_hypsys_vendor vendor_sysfs_xm_power:dir search;
+allow hal_hypsys_vendor vendor_sysfs_xm_power:file rw_file_perms;
+allow hal_hypsys_vendor vfat:dir search;
+allow hal_hypsys_vendor vfat:file r_file_perms;
+
+get_prop(hal_hypsys_vendor, boot_status_prop)
+get_prop(hal_hypsys_vendor, vendor_camera_sensor_prop)
+get_prop(hal_hypsys_vendor, vendor_fp_prop)
+get_prop(hal_hypsys_vendor, vendor_wifi_version)
+set_prop(hal_hypsys_vendor, vendor_minidump_prop)

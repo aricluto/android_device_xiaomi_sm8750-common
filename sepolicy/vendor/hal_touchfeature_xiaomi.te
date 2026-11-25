@@ -13,6 +13,7 @@ vndbinder_use(hal_touchfeature_xiaomi)
 
 set_prop(hal_touchfeature_xiaomi_default, vendor_touch_hostprocess_prop)
 set_prop(hal_touchfeature_xiaomi_default, vendor_touchfeature_prop)
+get_prop(hal_touchfeature_xiaomi_default, vendor_sensors_prop)
 
 allow hal_touchfeature_xiaomi touchfeature_device:chr_file rw_file_perms;
 allow hal_touchfeature_xiaomi_client hal_touchfeature_xiaomi_server:binder { call transfer };

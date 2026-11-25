@@ -1,0 +1,4 @@
+userdebug_or_eng(`
+allow vendor_subsystem_ramdump vendor_bsp_data_log_file:dir getattr;
+allow vendor_subsystem_ramdump self:capability net_admin;
+')

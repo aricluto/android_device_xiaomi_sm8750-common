@@ -7,6 +7,9 @@ vendor_public_prop(vendor_camera_p3enable_prop)
 vendor_public_prop(vendor_camera_sensor_prop)
 vendor_public_prop(vendor_camera_xdrversion_prop)
 
+# Diag
+vendor_internal_prop(vendor_minidump_prop)
+
 # Displayfeature
 vendor_public_prop(vendor_displayfeature_prop)
 
