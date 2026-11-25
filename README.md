@@ -22,6 +22,10 @@ Common device tree for building **LineageOS 24.0 (Android 17)** for Qualcomm SM8
   - Resolved Android 17 / `sepolicy_vndr` conflicts (`genfs_contexts`, `platform_app.te` neverallow).
   - Updated vendor SPL to `2026-10-01`.
 
+## Proprietary Vendor Tree
+
+- `vendor/xiaomi/sm8750-common` — [aricluto01/proprietary_vendor_xiaomi_sm8750-common](https://gitlab.com/aricluto01/proprietary_vendor_xiaomi_sm8750-common) (`lineage-24.0`)
+
 ## Credits & Upstream
 
 - Upstream `lineage-23.2` base: [xiaomi-haotian-devs/android_device_xiaomi_sm8750-common](https://github.com/xiaomi-haotian-devs/android_device_xiaomi_sm8750-common)
