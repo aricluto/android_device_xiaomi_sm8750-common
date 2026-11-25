@@ -59,6 +59,8 @@
     <string name="refresh_rate_summary">Force a refresh rate while specific apps are open</string>
     <string name="refresh_rate_default">Default</string>
     <string name="refresh_rate_hz"><xliff:g id="refresh_rate" example="120">%1$d</xliff:g> Hz</string>
+    <string name="refresh_rate_tile_title">Refresh rate</string>
+    <string name="refresh_rate_tile_dynamic">Dynamic</string>
 
     <!-- FPS overlay -->
     <string name="fps_info_title">FPS overlay</string>

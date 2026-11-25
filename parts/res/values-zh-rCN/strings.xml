@@ -40,6 +40,8 @@
     <string name="refresh_rate_summary">打开指定应用时强制使用设定的刷新率</string>
     <string name="refresh_rate_default">默认</string>
     <string name="refresh_rate_hz"><xliff:g id="refresh_rate" example="120">%1$d</xliff:g> Hz</string>
+    <string name="refresh_rate_tile_title">刷新率</string>
+    <string name="refresh_rate_tile_dynamic">动态 120 Hz</string>
     <string name="fps_info_title">实时帧率悬浮窗</string>
     <string name="fps_info_summary">在其他应用上方显示实时帧率与系统负载</string>
     <string name="fps_info_show_overlay_title">显示帧率悬浮窗</string>
