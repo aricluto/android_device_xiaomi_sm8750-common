@@ -61,7 +61,6 @@ vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc
 vendor/lib64/libadsp_default_listener.so
 vendor/lib64/libadsprpc.so
 vendor/lib64/libloadalgo_stub.so
-vendor/lib64/libvmmem.so
 
 # Audio
 odm/bin/hw/vendor.xiaomi.hardware.seaaudio-service
@@ -1366,7 +1365,6 @@ vendor/lib64/vendor.qti.power.pasrmanager@1.0.so
 vendor/bin/pm-proxy
 vendor/bin/pm-service
 vendor/bin/pm_ioctl_app
-vendor/lib64/libPeripheralStateUtils.so
 vendor/lib64/libperipheral_client.so
 vendor/lib64/libspcom.so
 
@@ -1491,7 +1489,6 @@ vendor/lib64/vendor.qti.hardware.qseecom@1.0.so
 # QSPA
 system_ext/etc/init/qspa_system.rc
 system_ext/etc/qspa/qspa_default.rc
-vendor/bin/vendor.qti.qspa-service
 vendor/etc/vintf/manifest/qspa/qspa-modem.xml
 
 # QSPM
@@ -1937,7 +1934,6 @@ vendor/lib64/libFileMux_proprietary.so
 vendor/lib64/libmmosal_vendor.so
 vendor/lib64/libmmrtpdecoder_vendor.so
 vendor/lib64/libmmrtpencoder_vendor.so
-vendor/lib64/libwfdaac_vendor.so
 vendor/lib64/libwfdcodecv4l2_proprietary.so
 vendor/lib64/libwfdcommonutils_proprietary.so
 vendor/lib64/libwfdconfigutils_proprietary.so

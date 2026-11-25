@@ -290,8 +290,10 @@ PRODUCT_PACKAGES += \
     libprotobuf-cpp-full \
 	libprotobuf-cpp-lite
 
-# QSPA
+# QSPA & Core OSS utilities (Stage 2 Batch 1)
 PRODUCT_PACKAGES += \
+    libPeripheralStateUtils \
+    libvmmem \
     qspa_vendor.rc \
     vendor.qti.qspa-service
 
