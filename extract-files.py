@@ -202,13 +202,6 @@ blob_fixups: blob_fixups_user_type = {
             'android.media.audio.common.types-V6-ndk.so',
             'android.media.audio.common.types-V6-ndk_xiaomi.so'
         ),
-     (
-       'vendor/lib64/libsxrservice.so'
-     ): blob_fixup()
-        .replace_needed(
-            'android.hardware.common-V2-ndk_platform.so',
-            'android.hardware.common-V2-ndk.so'
-        ),
     (
         'vendor/lib64/libqti-perfd.so',
     ): blob_fixup()
