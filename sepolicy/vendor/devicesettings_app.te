@@ -8,5 +8,6 @@ allow devicesettings_app vendor_sysfs_kgsl:dir search;
 allow devicesettings_app vendor_sysfs_kgsl:lnk_file read;
 allow devicesettings_app { vendor_sysfs_kgsl vendor_sysfs_kgsl_gpuclk }:file r_file_perms;
 
-# Touch
+# Touch & QSPM
 hal_client_domain(devicesettings_app, hal_touchfeature_xiaomi)
+hal_client_domain(devicesettings_app, vendor_hal_qspmhal)
