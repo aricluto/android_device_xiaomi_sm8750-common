@@ -6,6 +6,10 @@ binder_use(hal_mlipay_default)
 hal_server_domain(hal_mlipay_default, hal_mlipay)
 init_daemon_domain(hal_mlipay_default)
 
+hal_client_domain(platform_app, hal_mlipay)
+hal_client_domain(platform_app_36, hal_mlipay)
+hal_client_domain(system_app, hal_mlipay)
+
 get_prop(hal_mlipay_default, vendor_fp_prop)
 get_prop(hal_mlipay_default, vendor_system_prop)
 set_prop(hal_mlipay_default, vendor_payment_security_prop)

@@ -1218,6 +1218,7 @@ vendor/etc/vintf/manifest/vendor.xiaomi.hardware.micharge.xml
 vendor/lib64/vendor.xiaomi.hardware.micharge-V2-ndk.so
 
 # Mlipay
+product/app/IFAAService/IFAAService.apk:product/app/XiaomiIFAAService/XiaomiIFAAService.apk
 odm/bin/fidoca
 odm/bin/mlipayd
 odm/bin/mtd

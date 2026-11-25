@@ -5,8 +5,13 @@ get_prop(platform_app, vendor_camera_sensor_prop)
 get_prop(platform_app, vendor_camera_xdrversion_prop)
 get_prop(platform_app, vendor_display_prop)
 get_prop(platform_app, vendor_displayfeature_prop)
-get_prop(platform_app, vendor_fp_prop)
+get_prop(platform_app_all, vendor_fp_prop)
+get_prop(platform_app_all, vendor_payment_security_prop)
 get_prop(platform_app, vendor_panel_info_prop)
+
+# WeChat Soter payment service (SoterService.apk targets SDK 35 -> platform_app_36)
+hal_client_domain(platform_app, vendor_hal_soter)
+hal_client_domain(platform_app_36, vendor_hal_soter)
 
 # Xiaomi Camera uses MiSys common for its vendor-side camera data handoff.
 allow platform_app hal_hypsys_vendor_service:service_manager find;
