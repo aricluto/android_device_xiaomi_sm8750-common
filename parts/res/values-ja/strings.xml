@@ -32,10 +32,6 @@
     <string name="saturation_summary">ディスプレイの色の彩度を調整</string>
     <string name="saturation_level_title">彩度レベル</string>
     <string name="saturation_level_summary">100 で選択中のカラーモードの彩度を維持します</string>
-    <string name="dc_dimming_title">DC 調光</string>
-    <string name="dc_dimming_summary">低輝度時の画面のちらつきを軽減</string>
-    <string name="dc_dimming_switch_title">DC 調光を使用</string>
-    <string name="dc_dimming_footer">DC 調光は高速な点滅ではなくパネル電流を下げることで低輝度を制御します。ちらつきは軽減されますが、低輝度時の色の均一性が低下する場合があります。</string>
     <string name="refresh_rate_title">アプリ別リフレッシュレート</string>
     <string name="refresh_rate_summary">特定のアプリ使用時にリフレッシュレートを固定</string>
     <string name="refresh_rate_default">デフォルト</string>

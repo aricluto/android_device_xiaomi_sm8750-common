@@ -32,10 +32,6 @@
     <string name="saturation_summary">Ajustar la saturación de color de la pantalla</string>
     <string name="saturation_level_title">Nivel de saturación</string>
     <string name="saturation_level_summary">100 mantiene la saturación del modo de color seleccionado</string>
-    <string name="dc_dimming_title">Atenuación CC (DC Dimming)</string>
-    <string name="dc_dimming_summary">Reducir el parpadeo con brillo bajo</string>
-    <string name="dc_dimming_switch_title">Usar atenuación CC</string>
-    <string name="dc_dimming_footer">La atenuación CC controla el brillo bajo reduciendo la corriente del panel en lugar de alternarlo rápidamente. Reduce el parpadeo, pero puede afectar la uniformidad del color.</string>
     <string name="refresh_rate_title">Frecuencia por aplicación</string>
     <string name="refresh_rate_summary">Forzar una tasa de refresco al abrir aplicaciones específicas</string>
     <string name="refresh_rate_default">Predeterminado</string>

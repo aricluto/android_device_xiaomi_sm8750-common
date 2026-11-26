@@ -32,10 +32,6 @@
     <string name="saturation_summary">Ajuster la saturation des couleurs de l’écran</string>
     <string name="saturation_level_title">Niveau de saturation</string>
     <string name="saturation_level_summary">100 conserve la saturation du mode couleur sélectionné</string>
-    <string name="dc_dimming_title">Atténuation CC (DC Dimming)</string>
-    <string name="dc_dimming_summary">Réduire le scintillement à faible luminosité</string>
-    <string name="dc_dimming_switch_title">Utiliser l’atténuation CC</string>
-    <string name="dc_dimming_footer">L’atténuation CC réduit le courant de la dalle au lieu de l’allumer et l’éteindre rapidement. Cela réduit le scintillement, mais peut diminuer l’uniformité des couleurs à faible luminosité.</string>
     <string name="refresh_rate_title">Fréquence par application</string>
     <string name="refresh_rate_summary">Forcer une fréquence de rafraîchissement par application</string>
     <string name="refresh_rate_default">Par défaut</string>

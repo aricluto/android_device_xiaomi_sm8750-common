@@ -32,10 +32,6 @@
     <string name="saturation_summary">Ajustar a saturação de cores da tela</string>
     <string name="saturation_level_title">Nível de saturação</string>
     <string name="saturation_level_summary">100 mantém a saturação do modo de cor selecionado</string>
-    <string name="dc_dimming_title">DC Dimming</string>
-    <string name="dc_dimming_summary">Reduzir a cintilação em brilho baixo</string>
-    <string name="dc_dimming_switch_title">Usar DC Dimming</string>
-    <string name="dc_dimming_footer">O DC Dimming controla o brilho baixo reduzindo a corrente do painel em vez de alternar rapidamente. Reduz a cintilação, mas pode afetar a uniformidade das cores.</string>
     <string name="refresh_rate_title">Taxa de atualização por app</string>
     <string name="refresh_rate_summary">Forçar uma taxa de atualização em aplicativos específicos</string>
     <string name="refresh_rate_default">Padrão</string>

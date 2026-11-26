@@ -22,7 +22,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
 
-import org.lineageos.settings.dcdimming.DcDimmingUtils;
+import org.lineageos.settings.coloradjust.ColorAdjustUtils;
 import org.lineageos.settings.fpsinfo.FpsInfoUtils;
 import org.lineageos.settings.refreshrate.RefreshRateUtils;
 import org.lineageos.settings.saturation.SaturationUtils;
@@ -40,7 +40,7 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         ThermalUtils.startService(context);
         TouchUtils.onBootCompleted(context);
         SaturationUtils.onBootCompleted(context);
-        DcDimmingUtils.onBootCompleted(context);
+        ColorAdjustUtils.onBootCompleted(context);
         RefreshRateUtils.onBootCompleted(context);
         FpsInfoUtils.onBootCompleted(context);
     }

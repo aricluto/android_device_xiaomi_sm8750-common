@@ -32,10 +32,6 @@
     <string name="saturation_summary">디스플레이 색상 채도 조정</string>
     <string name="saturation_level_title">채도 수준</string>
     <string name="saturation_level_summary">100은 선택한 색상 모드의 기본 채도를 유지합니다</string>
-    <string name="dc_dimming_title">DC 디밍</string>
-    <string name="dc_dimming_summary">낮은 밝기에서 화면 깜빡임 감소</string>
-    <string name="dc_dimming_switch_title">DC 디밍 사용</string>
-    <string name="dc_dimming_footer">DC 디밍은 빠른 점멸 대신 패널 전류를 낮춰 낮은 밝기를 제어합니다. 깜빡임이 줄어들지만 저휘도에서 색상 균일도가 떨어질 수 있습니다.</string>
     <string name="refresh_rate_title">앱별 주사율</string>
     <string name="refresh_rate_summary">특정 앱 실행 시 주사율 강제 적용</string>
     <string name="refresh_rate_default">기본값</string>

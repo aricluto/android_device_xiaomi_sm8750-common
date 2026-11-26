@@ -32,10 +32,6 @@
     <string name="saturation_summary">Farbsättigung des Displays anpassen</string>
     <string name="saturation_level_title">Sättigungsstufe</string>
     <string name="saturation_level_summary">100 behält die Sättigung des gewählten Farbmodus bei</string>
-    <string name="dc_dimming_title">DC-Dimming</string>
-    <string name="dc_dimming_summary">Flimmern bei geringer Helligkeit reduzieren</string>
-    <string name="dc_dimming_switch_title">DC-Dimming verwenden</string>
-    <string name="dc_dimming_footer">DC-Dimming steuert geringe Helligkeit über den Panelstrom statt schnellem Ein- und Ausschalten. Dies reduziert Flimmern, kann aber die Farbgleichmäßigkeit bei niedriger Helligkeit verringern.</string>
     <string name="refresh_rate_title">Bildwiederholrate pro App</string>
     <string name="refresh_rate_summary">Bestimmte Bildwiederholrate für einzelne Apps erzwingen</string>
     <string name="refresh_rate_default">Standard</string>

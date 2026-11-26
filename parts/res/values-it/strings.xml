@@ -32,10 +32,6 @@
     <string name="saturation_summary">Regola la saturazione dei colori dello schermo</string>
     <string name="saturation_level_title">Livello di saturazione</string>
     <string name="saturation_level_summary">100 mantiene la saturazione della modalità colore selezionata</string>
-    <string name="dc_dimming_title">DC Dimming</string>
-    <string name="dc_dimming_summary">Riduci lo sfarfallio a bassa luminosità</string>
-    <string name="dc_dimming_switch_title">Usa DC Dimming</string>
-    <string name="dc_dimming_footer">Il DC Dimming regola la bassa luminosità riducendo la corrente del pannello invece di accenderlo e spegnerlo rapidamente. Riduce lo sfarfallio ma può diminuire l’uniformità cromatica.</string>
     <string name="refresh_rate_title">Frequenza per app</string>
     <string name="refresh_rate_summary">Forza una frequenza di aggiornamento per app specifiche</string>
     <string name="refresh_rate_default">Predefinito</string>

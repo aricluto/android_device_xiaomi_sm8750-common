@@ -3,15 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.lineageos.settings.dcdimming;
+package org.lineageos.settings.coloradjust;
 
 import android.os.Bundle;
 
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
 
-public class DcDimmingActivity extends CollapsingToolbarBaseActivity {
+public class ColorAdjustActivity extends CollapsingToolbarBaseActivity {
 
-    private static final String TAG_DC_DIMMING = "dc_dimming";
+    private static final String TAG_COLOR_ADJUST = "color_adjust";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,7 +19,7 @@ public class DcDimmingActivity extends CollapsingToolbarBaseActivity {
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction().replace(
                     com.android.settingslib.collapsingtoolbar.R.id.content_frame,
-                    new DcDimmingSettingsFragment(), TAG_DC_DIMMING).commit();
+                    new ColorAdjustSettingsFragment(), TAG_COLOR_ADJUST).commit();
         }
     }
 }

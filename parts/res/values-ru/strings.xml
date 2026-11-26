@@ -32,10 +32,6 @@
     <string name="saturation_summary">Настройка насыщенности цветов экрана</string>
     <string name="saturation_level_title">Уровень насыщенности</string>
     <string name="saturation_level_summary">100 сохраняет насыщенность выбранного цветового режима</string>
-    <string name="dc_dimming_title">DC Dimming</string>
-    <string name="dc_dimming_summary">Уменьшить мерцание экрана при низкой яркости</string>
-    <string name="dc_dimming_switch_title">Включить DC Dimming</string>
-    <string name="dc_dimming_footer">DC Dimming регулирует низкую яркость снижением тока панели вместо ШИМ. Это уменьшает мерцание, но может снизить равномерность цветов на низкой яркости.</string>
     <string name="refresh_rate_title">Частота обновления по приложениям</string>
     <string name="refresh_rate_summary">Задать частоту обновления для выбранных приложений</string>
     <string name="refresh_rate_default">По умолчанию</string>

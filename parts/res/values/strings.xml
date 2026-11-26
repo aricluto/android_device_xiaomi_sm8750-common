@@ -49,10 +49,6 @@
     <string name="saturation_level_summary">100 keeps the saturation of the selected color mode</string>
 
     <!-- DC dimming -->
-    <string name="dc_dimming_title">DC dimming</string>
-    <string name="dc_dimming_summary">Reduce flicker at low brightness</string>
-    <string name="dc_dimming_switch_title">Use DC dimming</string>
-    <string name="dc_dimming_footer">DC dimming controls low brightness by lowering the panel current instead of switching it on and off quickly. This reduces flicker, but may make colors less uniform at low brightness.</string>
 
     <!-- Per-app refresh rate -->
     <string name="refresh_rate_title">Per-app refresh rate</string>
@@ -87,4 +83,16 @@
     <string name="clear_speaker_description">Place the phone with the speaker facing down, then start. A low tone plays at full volume for 30 seconds and moves the speaker to push water out. Repeat if the sound is still muffled.</string>
     <string name="clear_speaker_start">Start</string>
     <string name="clear_speaker_stop">Stop</string>
+
+    <!-- Colour adjustment -->
+    <string name="color_adjust_title">Colour adjustment</string>
+    <string name="color_adjust_summary">Fine-tune the display colour balance</string>
+    <string name="color_adjust_red_title">Red gain</string>
+    <string name="color_adjust_green_title">Green gain</string>
+    <string name="color_adjust_blue_title">Blue gain</string>
+    <string name="color_adjust_temperature_title">Colour temperature</string>
+    <string name="color_adjust_temperature_summary">Lower is warmer, higher is cooler</string>
+    <string name="color_adjust_saturation_title">Saturation</string>
+    <string name="color_adjust_contrast_title">Contrast</string>
+    <string name="color_adjust_contrast_summary">Applied around the mid grey point</string>
 </resources>

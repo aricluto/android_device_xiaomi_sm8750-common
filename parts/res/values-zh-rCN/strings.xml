@@ -32,10 +32,6 @@
     <string name="saturation_summary">调整屏幕显示的色彩饱和度</string>
     <string name="saturation_level_title">饱和度等级</string>
     <string name="saturation_level_summary">100 表示保持当前色彩模式的默认饱和度</string>
-    <string name="dc_dimming_title">DC 调光</string>
-    <string name="dc_dimming_summary">降低低亮度下的屏幕频闪</string>
-    <string name="dc_dimming_switch_title">开启 DC 调光</string>
-    <string name="dc_dimming_footer">DC 调光通过降低面板电流而非高频开关来控制低亮度，可有效减少频闪，但低亮度下色彩均匀度可能会略有下降。</string>
     <string name="refresh_rate_title">分应用刷新率</string>
     <string name="refresh_rate_summary">打开指定应用时强制使用设定的刷新率</string>
     <string name="refresh_rate_default">默认</string>
