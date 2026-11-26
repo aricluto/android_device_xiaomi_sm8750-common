@@ -21,6 +21,10 @@ Common device tree for building **LineageOS 24.0 (Android 17)** for Qualcomm SM8
 - **SEPolicy & Security**:
   - Resolved Android 17 / `sepolicy_vndr` conflicts (`genfs_contexts`, `platform_app.te` neverallow).
   - Updated vendor SPL to `2026-10-01`.
+- **Sensors**:
+  - Fused front/back ambient light sensor (`org.lineageos.sensor.fused_light`) for auto-brightness.
+- **Secure Element**:
+  - Thales StrongBox KeyMint HAL on the ST54L eSE; Weaver is not shipped.
 
 ## Proprietary Vendor Tree
 
