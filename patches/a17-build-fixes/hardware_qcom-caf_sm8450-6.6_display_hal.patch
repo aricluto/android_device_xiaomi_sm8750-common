@@ -1,0 +1,91 @@
+From 88541ff577f8218628f927758727624f1f658858 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I6182978e3acb0a84aa9e687f60aaa1b859dbb64f
+---
+ composer/hwc_layers.cpp        | 1 +
+ composer/hwc_layers.h          | 1 +
+ gralloc/gr_buf_mgr.h           | 1 +
+ gralloc/gr_device_impl.cpp     | 1 +
+ gralloc/gr_device_impl.h       | 1 +
+ sdm/libs/dal/hw_device_drm.cpp | 1 +
+ 6 files changed, 6 insertions(+)
+
+diff --git a/composer/hwc_layers.cpp b/composer/hwc_layers.cpp
+index 5f1600104b..7e7de34ee5 100644
+--- a/composer/hwc_layers.cpp
++++ b/composer/hwc_layers.cpp
+@@ -25,6 +25,7 @@
+  */
+ 
+ #include "hwc_layers.h"
++#include <atomic>
+ #include "hwc_debugger.h"
+ #include <utils/debug.h>
+ #include <stdint.h>
+diff --git a/composer/hwc_layers.h b/composer/hwc_layers.h
+index e03789cdf2..3e62bef508 100644
+--- a/composer/hwc_layers.h
++++ b/composer/hwc_layers.h
+@@ -31,6 +31,7 @@
+  */
+ 
+ #include <QtiGralloc.h>
++#include <atomic>
+ #include <QtiGrallocDefs.h>
+ #include <core/layer_stack.h>
+ #include <core/layer_buffer.h>
+diff --git a/gralloc/gr_buf_mgr.h b/gralloc/gr_buf_mgr.h
+index 169a125e1a..c336731534 100644
+--- a/gralloc/gr_buf_mgr.h
++++ b/gralloc/gr_buf_mgr.h
+@@ -25,6 +25,7 @@
+ #define __GR_BUF_MGR_H__
+ 
+ #include <pthread.h>
++#include <atomic>
+ 
+ #include <mutex>
+ #include <unordered_map>
+diff --git a/gralloc/gr_device_impl.cpp b/gralloc/gr_device_impl.cpp
+index 3c8a08a11a..42d36b23c1 100644
+--- a/gralloc/gr_device_impl.cpp
++++ b/gralloc/gr_device_impl.cpp
+@@ -36,6 +36,7 @@
+ 
+ #define ATRACE_TAG (ATRACE_TAG_GRAPHICS | ATRACE_TAG_HAL)
+ #include <log/log.h>
++#include <atomic>
+ #include <cutils/trace.h>
+ #include <sync/sync.h>
+ #include <utils/Trace.h>
+diff --git a/gralloc/gr_device_impl.h b/gralloc/gr_device_impl.h
+index 9b98122cba..17e9d386d4 100644
+--- a/gralloc/gr_device_impl.h
++++ b/gralloc/gr_device_impl.h
+@@ -31,6 +31,7 @@
+ #define __GR_DEVICE_IMPL_H__
+ 
+ #include <hardware/gralloc1.h>
++#include <atomic>
+ #include <hardware/hardware.h>
+ #include "gr_buf_mgr.h"
+ 
+diff --git a/sdm/libs/dal/hw_device_drm.cpp b/sdm/libs/dal/hw_device_drm.cpp
+index 8a54080c35..ad62f68623 100644
+--- a/sdm/libs/dal/hw_device_drm.cpp
++++ b/sdm/libs/dal/hw_device_drm.cpp
+@@ -67,6 +67,7 @@
+ #define __STDC_FORMAT_MACROS
+ 
+ #include <ctype.h>
++#include <atomic>
+ #include <time.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm_lib_loader.h>
+-- 
+2.56.1
+

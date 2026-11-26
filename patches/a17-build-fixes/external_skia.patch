@@ -1,0 +1,26 @@
+From 0887089d8e66610dcef0649c2961cbfc0eaeec83 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I00d06533815b2c21549ca7d87edf0da358c2760b
+---
+ Android.bp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Android.bp b/Android.bp
+index ff23e96425..f39608b084 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -1157,6 +1157,7 @@ gensrcs {
+ 
+ cc_library_static {
+     name: "libskia_skcms",
++    vendor_available: true,
+     host_supported: true,
+     sdk_version: "current",
+     srcs: [
+-- 
+2.56.1
+

@@ -1,0 +1,27 @@
+From c2220528df1fcc3fbd8ed649f54cd7b27f862616 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I5767ca0a2cf8da4a631241cc5ca41f3ac19eaa66
+---
+ ipanat/Android.bp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ipanat/Android.bp b/ipanat/Android.bp
+index 732549d3..061f3c17 100644
+--- a/ipanat/Android.bp
++++ b/ipanat/Android.bp
+@@ -1,7 +1,7 @@
+ cc_library_shared {
+     name: "libipanat",
+ 
+-    header_libs: ["device_kernel_headers"]+["qti_kernel_headers"]+["qti_ipa_kernel_headers"],
++    header_libs: ["device_kernel_headers"]+["qti_kernel_headers"]+["qti_ipa_kernel_headers"]+["local_kernel_uapi_headers"],
+ 
+     srcs: [
+         "src/ipa_nat_map.cpp",
+-- 
+2.56.1
+

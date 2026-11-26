@@ -1,0 +1,26 @@
+From bf0725458aa854d604512477441d86af5f09614d Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:21 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: If9f924fa51d7972619daf85a413673489625156f
+---
+ liburing_cpp/src/IoUring.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/liburing_cpp/src/IoUring.cpp b/liburing_cpp/src/IoUring.cpp
+index 85892204..8709a5e5 100644
+--- a/liburing_cpp/src/IoUring.cpp
++++ b/liburing_cpp/src/IoUring.cpp
+@@ -15,6 +15,7 @@
+ //
+ 
+ #include <errno.h>
++#include <atomic>
+ #include <liburing_cpp/IoUring.h>
+ #include <string.h>
+ 
+-- 
+2.56.1
+

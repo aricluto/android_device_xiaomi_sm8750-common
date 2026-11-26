@@ -1,0 +1,26 @@
+From 0cc5283265a0e77f5841e540888ffba22f9f3f0c Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I02233ad45dbb2212db068168a291a2d977bd7d7c
+---
+ hal/audio_extn/AudioExtn.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/hal/audio_extn/AudioExtn.cpp b/hal/audio_extn/AudioExtn.cpp
+index 718ac0084..e326b2985 100644
+--- a/hal/audio_extn/AudioExtn.cpp
++++ b/hal/audio_extn/AudioExtn.cpp
+@@ -33,6 +33,7 @@
+ 
+ #define LOG_TAG "AHAL: AudioExtn"
+ #include <dlfcn.h>
++#include <atomic>
+ #include <unistd.h>
+ #include "AudioExtn.h"
+ #include "AudioDevice.h"
+-- 
+2.56.1
+

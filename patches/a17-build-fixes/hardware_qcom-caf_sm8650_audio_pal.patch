@@ -1,0 +1,39 @@
+From c25b253eec42e68082ec050382c037145fb9efe8 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I47fa61faf9812311c41974e9fedfd81322625bdc
+---
+ ipc/HwBinders/pal_ipc_client/inc/PalCallback.h          | 1 +
+ ipc/HwBinders/pal_ipc_client/src/pal_client_wrapper.cpp | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/ipc/HwBinders/pal_ipc_client/inc/PalCallback.h b/ipc/HwBinders/pal_ipc_client/inc/PalCallback.h
+index 8be861adb..93665fd9e 100644
+--- a/ipc/HwBinders/pal_ipc_client/inc/PalCallback.h
++++ b/ipc/HwBinders/pal_ipc_client/inc/PalCallback.h
+@@ -34,6 +34,7 @@
+ #pragma once
+ 
+ #include <vendor/qti/hardware/pal/1.0/IPALCallback.h>
++#include <atomic>
+ #include <hidl/MQDescriptor.h>
+ #include <hidl/Status.h>
+ #include <fmq/EventFlag.h>
+diff --git a/ipc/HwBinders/pal_ipc_client/src/pal_client_wrapper.cpp b/ipc/HwBinders/pal_ipc_client/src/pal_client_wrapper.cpp
+index 49b99b9f0..5a13be882 100644
+--- a/ipc/HwBinders/pal_ipc_client/src/pal_client_wrapper.cpp
++++ b/ipc/HwBinders/pal_ipc_client/src/pal_client_wrapper.cpp
+@@ -33,6 +33,7 @@
+ 
+ #define LOG_TAG "pal_client_wrapper"
+ #include <vendor/qti/hardware/pal/1.0/IPAL.h>
++#include <atomic>
+ #include <android/hidl/allocator/1.0/IAllocator.h>
+ #include <android/hidl/memory/1.0/IMemory.h>
+ #include <hidlmemory/mapping.h>
+-- 
+2.56.1
+

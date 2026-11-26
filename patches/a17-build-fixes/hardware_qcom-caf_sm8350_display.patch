@@ -1,0 +1,65 @@
+From 7c5306a134bc7a3b2a19a6a2fec9e75df4345055 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: If382240241f9f5a3c0ebf15266fea67c8cc0ffd5
+---
+ composer/hwc_layers.cpp             | 1 +
+ composer/hwc_layers.h               | 1 +
+ gralloc/gr_buf_mgr.h                | 1 +
+ sdm/libs/core/drm/hw_device_drm.cpp | 1 +
+ 4 files changed, 4 insertions(+)
+
+diff --git a/composer/hwc_layers.cpp b/composer/hwc_layers.cpp
+index db2eece599..df0b9e7b45 100644
+--- a/composer/hwc_layers.cpp
++++ b/composer/hwc_layers.cpp
+@@ -18,6 +18,7 @@
+  */
+ 
+ #include "hwc_layers.h"
++#include <atomic>
+ #include <qdMetaData.h>
+ #include <qd_utils.h>
+ #include <utils/debug.h>
+diff --git a/composer/hwc_layers.h b/composer/hwc_layers.h
+index 9c8c640d7f..587b2c70f1 100644
+--- a/composer/hwc_layers.h
++++ b/composer/hwc_layers.h
+@@ -24,6 +24,7 @@
+  */
+ 
+ #include <gralloc_priv.h>
++#include <atomic>
+ #include <qdMetaData.h>
+ #include <core/layer_stack.h>
+ #include <core/layer_buffer.h>
+diff --git a/gralloc/gr_buf_mgr.h b/gralloc/gr_buf_mgr.h
+index bbefb0c14e..6bca096f95 100644
+--- a/gralloc/gr_buf_mgr.h
++++ b/gralloc/gr_buf_mgr.h
+@@ -21,6 +21,7 @@
+ #define __GR_BUF_MGR_H__
+ 
+ #include <pthread.h>
++#include <atomic>
+ 
+ #include <mutex>
+ #include <unordered_map>
+diff --git a/sdm/libs/core/drm/hw_device_drm.cpp b/sdm/libs/core/drm/hw_device_drm.cpp
+index abb12c56d9..0bcffd31e2 100644
+--- a/sdm/libs/core/drm/hw_device_drm.cpp
++++ b/sdm/libs/core/drm/hw_device_drm.cpp
+@@ -67,6 +67,7 @@
+ #define __STDC_FORMAT_MACROS
+ 
+ #include <ctype.h>
++#include <atomic>
+ #include <time.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm_lib_loader.h>
+-- 
+2.56.1
+

@@ -1,0 +1,26 @@
+From 8f2226778452056b0a372a303fafb1a674cd8b5d Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I2860d2dac44efdaff35d69f62dcc7de9c219bb23
+---
+ ipc/aidl/client/PalCallback.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/ipc/aidl/client/PalCallback.h b/ipc/aidl/client/PalCallback.h
+index b2da4a944..83fcdbdd5 100644
+--- a/ipc/aidl/client/PalCallback.h
++++ b/ipc/aidl/client/PalCallback.h
+@@ -6,6 +6,7 @@
+ #pragma once
+ 
+ #include <PalDefs.h>
++#include <atomic>
+ #include <aidl/vendor/qti/hardware/pal/BnPALCallback.h>
+ #include <aidl/vendor/qti/hardware/pal/PalMessageQueueFlagBits.h>
+ #include <fmq/AidlMessageQueue.h>
+-- 
+2.56.1
+

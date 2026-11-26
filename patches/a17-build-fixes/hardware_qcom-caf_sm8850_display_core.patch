@@ -1,0 +1,52 @@
+From 77484e02f4e7d924b5b68743ac24434cee4952ec Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I6777521bbad45c1c04f46e3a1fb79f0216c68940
+---
+ sdm/libs/core/display_base.cpp | 1 +
+ sdm/libs/dal/hw_device_drm.cpp | 1 +
+ snapalloc/SnapAllocCore.h      | 1 +
+ 3 files changed, 3 insertions(+)
+
+diff --git a/sdm/libs/core/display_base.cpp b/sdm/libs/core/display_base.cpp
+index 6ba04b1..c1d9f5f 100644
+--- a/sdm/libs/core/display_base.cpp
++++ b/sdm/libs/core/display_base.cpp
+@@ -29,6 +29,7 @@
+  */
+ 
+ #include <stdio.h>
++#include <atomic>
+ #include <malloc.h>
+ #include <utils/constants.h>
+ #include <utils/debug.h>
+diff --git a/sdm/libs/dal/hw_device_drm.cpp b/sdm/libs/dal/hw_device_drm.cpp
+index e0b72c0..f9adefa 100644
+--- a/sdm/libs/dal/hw_device_drm.cpp
++++ b/sdm/libs/dal/hw_device_drm.cpp
+@@ -36,6 +36,7 @@
+ #define __STDC_FORMAT_MACROS
+ 
+ #include <ctype.h>
++#include <atomic>
+ #include <time.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm_lib_loader.h>
+diff --git a/snapalloc/SnapAllocCore.h b/snapalloc/SnapAllocCore.h
+index de39bed..90e2b15 100644
+--- a/snapalloc/SnapAllocCore.h
++++ b/snapalloc/SnapAllocCore.h
+@@ -7,6 +7,7 @@
+ #define __SNAPALLOCCORE_H__
+ 
+ #include "SnapConstraintManager.h"
++#include <atomic>
+ #include "SnapHandleInternal.h"
+ #include "SnapMemAllocator.h"
+ #include "SnapMetadataManager.h"
+-- 
+2.56.1
+

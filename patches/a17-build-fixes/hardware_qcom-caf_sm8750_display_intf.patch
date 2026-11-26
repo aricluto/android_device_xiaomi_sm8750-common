@@ -1,0 +1,29 @@
+From 3c2fa1d741d2f24e1322c093a6b063223ad32dfe Mon Sep 17 00:00:00 2001
+From: aricluto <143420611+aricluto@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 19:18:49 +0800
+Subject: [PATCH] haotian bring-up: expose GetDisplayAttributesForConfig on
+ lifecycle intf
+
+Change-Id: I228f28c0ad800d6a6e286570606555a6aa06a917
+---
+ sdmclient/sdm_display_intf_lifecycle.h | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/sdmclient/sdm_display_intf_lifecycle.h b/sdmclient/sdm_display_intf_lifecycle.h
+index 01f7010..1b686eb 100644
+--- a/sdmclient/sdm_display_intf_lifecycle.h
++++ b/sdmclient/sdm_display_intf_lifecycle.h
+@@ -147,6 +147,10 @@ public:
+ 
+   virtual DisplayError GetConfigCount(uint64_t disp_id, uint32_t *count) = 0;
+ 
++  virtual DisplayError GetDisplayAttributesForConfig(
++      uint64_t disp_id, int32_t config,
++      DisplayConfigVariableInfo *attributes) = 0;
++
+   virtual DisplayError TryDrawMethod(Display display,
+                                      DisplayDrawMethod drawMethod) = 0;
+ 
+-- 
+2.56.1
+

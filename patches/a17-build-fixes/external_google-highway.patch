@@ -1,0 +1,26 @@
+From dff4df72bef9ce78e718841a2d55425826b55c34 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:19 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I5e266d797edda830971c5359aad192be374bfc97
+---
+ Android.bp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Android.bp b/Android.bp
+index b2febd1e..07549857 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -34,6 +34,7 @@ cc_library_headers {
+ 
+ cc_library {
+     name: "libhwy",
++    vendor_available: true,
+     host_supported: true,
+     sdk_version: "current",
+     stl: "c++_shared",
+-- 
+2.56.1
+

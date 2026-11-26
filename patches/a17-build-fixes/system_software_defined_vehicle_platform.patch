@@ -1,0 +1,26 @@
+From 6a5658600484faf4946fd1a40586464a466603d2 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:21 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I71aaf61819d3ae753467b4727d932d8b845a685e
+---
+ logging/src/logging.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/logging/src/logging.cpp b/logging/src/logging.cpp
+index f914a0b..2ede664 100644
+--- a/logging/src/logging.cpp
++++ b/logging/src/logging.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include "sdv/logging.h"
++#include <atomic>
+ 
+ #include <libgen.h>
+ 
+-- 
+2.56.1
+

@@ -1,0 +1,39 @@
+From be8532c3d87975338fef67bc722eb0e75d975cf2 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:21 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I72b9e2970b4bdbdc6f86e27538e882cc1ea5a50d
+---
+ apexd/apexd_lifecycle.h | 1 +
+ apexd/apexd_utils.h     | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/apexd/apexd_lifecycle.h b/apexd/apexd_lifecycle.h
+index e444161d..bfc8b25c 100644
+--- a/apexd/apexd_lifecycle.h
++++ b/apexd/apexd_lifecycle.h
+@@ -18,6 +18,7 @@
+ #define ANDROID_APEXD_APEXD_LIFECYCLE_H_
+ 
+ #include <android-base/result.h>
++#include <atomic>
+ 
+ namespace android {
+ namespace apex {
+diff --git a/apexd/apexd_utils.h b/apexd/apexd_utils.h
+index 05a789a8..d71600c0 100644
+--- a/apexd/apexd_utils.h
++++ b/apexd/apexd_utils.h
+@@ -18,6 +18,7 @@
+ #define ANDROID_APEXD_APEXD_UTILS_H_
+ 
+ #include <android-base/chrono_utils.h>
++#include <atomic>
+ #include <android-base/file.h>
+ #include <android-base/logging.h>
+ #include <android-base/properties.h>
+-- 
+2.56.1
+

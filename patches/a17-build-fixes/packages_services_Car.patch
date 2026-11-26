@@ -1,0 +1,182 @@
+From c3984b1f967d5928010ce95834f07c74c405192e Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:21 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I6db55900e587420a8d280c65864b5e7a54a04bf7
+---
+ cpp/computepipe/runner/graph/LocalPrebuiltGraph.h               | 1 +
+ cpp/evs/manager/aidl/tests/unit/include/MockEvsHal.h            | 1 +
+ cpp/evs/manager/aidl/tests/unit/include/MockHidlEvsHal.h        | 1 +
+ cpp/evs/manager/aidl/tests/unit/include/MockHidlEvsHal_1_0.h    | 1 +
+ cpp/evs/support_library/StreamHandler.h                         | 1 +
+ cpp/evs/v4l2_hal/aidl/include/EvsV4lCamera.h                    | 1 +
+ cpp/evs/v4l2_hal/aidl/src/EvsEnumerator.cpp                     | 1 +
+ cpp/evs/v4l2_hal/hidl/EvsEnumerator.cpp                         | 1 +
+ cpp/evs/v4l2_hal/hidl/EvsV4lCamera.h                            | 1 +
+ cpp/power/client/include/PowerPolicyClientBase.h                | 1 +
+ cpp/power/server/tests/CarPowerPolicyServerTest.cpp             | 1 +
+ cpp/watchdog/server/tests/WatchdogProcessServiceTest.cpp        | 1 +
+ cpp/watchdog/stable_server/tests/WatchdogProcessServiceTest.cpp | 1 +
+ 13 files changed, 13 insertions(+)
+
+diff --git a/cpp/computepipe/runner/graph/LocalPrebuiltGraph.h b/cpp/computepipe/runner/graph/LocalPrebuiltGraph.h
+index 4a5903760e..99c9cc2ba0 100644
+--- a/cpp/computepipe/runner/graph/LocalPrebuiltGraph.h
++++ b/cpp/computepipe/runner/graph/LocalPrebuiltGraph.h
+@@ -16,6 +16,7 @@
+ #define COMPUTEPIPE_RUNNER_GRAPH_GRPC_GRAPH_H
+ 
+ #include <functional>
++#include <atomic>
+ #include <shared_mutex>
+ #include <string>
+ 
+diff --git a/cpp/evs/manager/aidl/tests/unit/include/MockEvsHal.h b/cpp/evs/manager/aidl/tests/unit/include/MockEvsHal.h
+index 24712bbffb..0961d82e46 100644
+--- a/cpp/evs/manager/aidl/tests/unit/include/MockEvsHal.h
++++ b/cpp/evs/manager/aidl/tests/unit/include/MockEvsHal.h
+@@ -17,6 +17,7 @@
+ #pragma once
+ 
+ #include "MockEvsCamera.h"
++#include <atomic>
+ #include "MockEvsDisplay.h"
+ #include "MockEvsEnumerator.h"
+ 
+diff --git a/cpp/evs/manager/aidl/tests/unit/include/MockHidlEvsHal.h b/cpp/evs/manager/aidl/tests/unit/include/MockHidlEvsHal.h
+index bd617b2912..ef05908a8e 100644
+--- a/cpp/evs/manager/aidl/tests/unit/include/MockHidlEvsHal.h
++++ b/cpp/evs/manager/aidl/tests/unit/include/MockHidlEvsHal.h
+@@ -17,6 +17,7 @@
+ #pragma once
+ 
+ #include "MockHidlEvsCamera.h"
++#include <atomic>
+ #include "MockHidlEvsDisplay.h"
+ #include "MockHidlEvsEnumerator.h"
+ 
+diff --git a/cpp/evs/manager/aidl/tests/unit/include/MockHidlEvsHal_1_0.h b/cpp/evs/manager/aidl/tests/unit/include/MockHidlEvsHal_1_0.h
+index 0061a4bc81..e63b3e64dc 100644
+--- a/cpp/evs/manager/aidl/tests/unit/include/MockHidlEvsHal_1_0.h
++++ b/cpp/evs/manager/aidl/tests/unit/include/MockHidlEvsHal_1_0.h
+@@ -17,6 +17,7 @@
+ #pragma once
+ 
+ #include "MockHidlEvsCamera.h"
++#include <atomic>
+ #include "MockHidlEvsDisplay.h"
+ #include "MockHidlEvsEnumerator_1_0.h"
+ 
+diff --git a/cpp/evs/support_library/StreamHandler.h b/cpp/evs/support_library/StreamHandler.h
+index 04539d9970..dccb55a8c7 100644
+--- a/cpp/evs/support_library/StreamHandler.h
++++ b/cpp/evs/support_library/StreamHandler.h
+@@ -18,6 +18,7 @@
+ #define EVS_VTS_STREAMHANDLER_H
+ 
+ #include "BaseAnalyzeCallback.h"
++#include <atomic>
+ #include "BaseRenderCallback.h"
+ 
+ #include <android/hardware/automotive/evs/1.0/IEvsCamera.h>
+diff --git a/cpp/evs/v4l2_hal/aidl/include/EvsV4lCamera.h b/cpp/evs/v4l2_hal/aidl/include/EvsV4lCamera.h
+index 3842792603..20be85eb32 100644
+--- a/cpp/evs/v4l2_hal/aidl/include/EvsV4lCamera.h
++++ b/cpp/evs/v4l2_hal/aidl/include/EvsV4lCamera.h
+@@ -18,6 +18,7 @@
+ #define CPP_EVS_SAMPLEDRIVER_AIDL_INCLUDE_EVSV4LCAMERA_H
+ 
+ #include "ConfigManager.h"
++#include <atomic>
+ #include "VideoCapture.h"
+ 
+ #include <aidl/android/hardware/automotive/evs/BnEvsCamera.h>
+diff --git a/cpp/evs/v4l2_hal/aidl/src/EvsEnumerator.cpp b/cpp/evs/v4l2_hal/aidl/src/EvsEnumerator.cpp
+index a154af3f8d..49bbfb0d79 100644
+--- a/cpp/evs/v4l2_hal/aidl/src/EvsEnumerator.cpp
++++ b/cpp/evs/v4l2_hal/aidl/src/EvsEnumerator.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include "EvsEnumerator.h"
++#include <atomic>
+ 
+ #include "ConfigManager.h"
+ #include "EvsGlDisplay.h"
+diff --git a/cpp/evs/v4l2_hal/hidl/EvsEnumerator.cpp b/cpp/evs/v4l2_hal/hidl/EvsEnumerator.cpp
+index 2279b22e8c..1bb6b7e4b8 100644
+--- a/cpp/evs/v4l2_hal/hidl/EvsEnumerator.cpp
++++ b/cpp/evs/v4l2_hal/hidl/EvsEnumerator.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include "EvsEnumerator.h"
++#include <atomic>
+ 
+ #include "ConfigManager.h"
+ #include "EvsGlDisplay.h"
+diff --git a/cpp/evs/v4l2_hal/hidl/EvsV4lCamera.h b/cpp/evs/v4l2_hal/hidl/EvsV4lCamera.h
+index 358e8af8ee..8753f13e27 100644
+--- a/cpp/evs/v4l2_hal/hidl/EvsV4lCamera.h
++++ b/cpp/evs/v4l2_hal/hidl/EvsV4lCamera.h
+@@ -18,6 +18,7 @@
+ #define ANDROID_HARDWARE_AUTOMOTIVE_EVS_V1_1_EVSV4LCAMERA_H
+ 
+ #include "ConfigManager.h"
++#include <atomic>
+ #include "VideoCapture.h"
+ 
+ #include <android-base/result.h>
+diff --git a/cpp/power/client/include/PowerPolicyClientBase.h b/cpp/power/client/include/PowerPolicyClientBase.h
+index 448d761c6b..1d4cf5a76f 100644
+--- a/cpp/power/client/include/PowerPolicyClientBase.h
++++ b/cpp/power/client/include/PowerPolicyClientBase.h
+@@ -18,6 +18,7 @@
+ #define CPP_POWER_CLIENT_INCLUDE_POWERPOLICYCLIENTBASE_H_
+ 
+ #include <aidl/android/frameworks/automotive/powerpolicy/BnCarPowerPolicyChangeCallback.h>
++#include <atomic>
+ #include <aidl/android/frameworks/automotive/powerpolicy/BnCarPowerPolicyServer.h>
+ #include <aidl/android/frameworks/automotive/powerpolicy/CarPowerPolicyFilter.h>
+ #include <android-base/result.h>
+diff --git a/cpp/power/server/tests/CarPowerPolicyServerTest.cpp b/cpp/power/server/tests/CarPowerPolicyServerTest.cpp
+index 182ee5dd2c..e3a4995b68 100644
+--- a/cpp/power/server/tests/CarPowerPolicyServerTest.cpp
++++ b/cpp/power/server/tests/CarPowerPolicyServerTest.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include "CarPowerPolicyServer.h"
++#include <atomic>
+ 
+ #include <aidl/android/automotive/power/internal/BnCarPowerManagementDelegateCallback.h>
+ #include <aidl/android/automotive/power/internal/PowerPolicyFailureReason.h>
+diff --git a/cpp/watchdog/server/tests/WatchdogProcessServiceTest.cpp b/cpp/watchdog/server/tests/WatchdogProcessServiceTest.cpp
+index 69d50449fe..98f46e08e5 100644
+--- a/cpp/watchdog/server/tests/WatchdogProcessServiceTest.cpp
++++ b/cpp/watchdog/server/tests/WatchdogProcessServiceTest.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include "MockAIBinderDeathRegistrationWrapper.h"
++#include <atomic>
+ #include "MockCarWatchdogClient.h"
+ #include "MockCarWatchdogMonitor.h"
+ #include "MockCarWatchdogServiceForSystem.h"
+diff --git a/cpp/watchdog/stable_server/tests/WatchdogProcessServiceTest.cpp b/cpp/watchdog/stable_server/tests/WatchdogProcessServiceTest.cpp
+index 69d50449fe..98f46e08e5 100644
+--- a/cpp/watchdog/stable_server/tests/WatchdogProcessServiceTest.cpp
++++ b/cpp/watchdog/stable_server/tests/WatchdogProcessServiceTest.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include "MockAIBinderDeathRegistrationWrapper.h"
++#include <atomic>
+ #include "MockCarWatchdogClient.h"
+ #include "MockCarWatchdogMonitor.h"
+ #include "MockCarWatchdogServiceForSystem.h"
+-- 
+2.56.1
+

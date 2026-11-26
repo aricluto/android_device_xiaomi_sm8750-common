@@ -1,0 +1,28 @@
+From dcf4aede939bf69c0289834a7eefe0fe26109b03 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I11e1a84c65a21044ff2a9994a3cefc142461f6a4
+---
+ qcwcn/wpa_supplicant_8_lib/Android.bp | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/qcwcn/wpa_supplicant_8_lib/Android.bp b/qcwcn/wpa_supplicant_8_lib/Android.bp
+index 56406d6..938894b 100644
+--- a/qcwcn/wpa_supplicant_8_lib/Android.bp
++++ b/qcwcn/wpa_supplicant_8_lib/Android.bp
+@@ -43,6 +43,9 @@ cc_library_static {
+         "libnl",
+     ],
+     cflags: [
++        // driver_cmd_nl80211_common.h has tentative definitions of drv/bss that
++        // every variant .c includes; clang's -fno-common default breaks the link.
++        "-fcommon",
+         "-DCONFIG_ANDROID_LOG",
+         "-DCONFIG_P2P",
+         "-Wall",
+-- 
+2.56.1
+

@@ -1,0 +1,34 @@
+From a2c3c7df5226c1fd0eb577397eaf2e887b293ca5 Mon Sep 17 00:00:00 2001
+From: aricluto <143420611+aricluto@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 19:18:49 +0800
+Subject: [PATCH] haotian bring-up: index
+ DisplayConfigAIDL::getDisplayAttributes like getConfigCount
+
+Change-Id: I7cf0ecbc8e4dc7249c64646dec19a308a7fd3332
+---
+ composer/DisplayConfigAIDL.cpp | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/composer/DisplayConfigAIDL.cpp b/composer/DisplayConfigAIDL.cpp
+index 3db51c0d7f..f77b16106d 100644
+--- a/composer/DisplayConfigAIDL.cpp
++++ b/composer/DisplayConfigAIDL.cpp
+@@ -209,11 +209,13 @@ ScopedAStatus DisplayConfigAIDL::getDisplayAttributes(int config_index, DisplayT
+   auto error = sdm::kErrorNone;
+   int disp_id = MapDisplayType(dpy);
+ 
++  // The index space is the one of getConfigCount(), which counts every mode
++  // the panel reports, not only the configurations exposed to the client.
+   sdm::DisplayConfigVariableInfo var_info{};
+-  error = settings_->GetDisplayAttributes(disp_id, config_index, &var_info);
++  error = lifecycle_->GetDisplayAttributesForConfig(disp_id, config_index, &var_info);
+ 
+   if (error != sdm::kErrorNone) {
+-    ALOGW("%s: Invalid display = %d", __FUNCTION__, disp_id);
++    ALOGW("%s: Invalid display = %d or config = %d", __FUNCTION__, disp_id, config_index);
+     return ScopedAStatus(AStatus_fromExceptionCode(EX_ILLEGAL_ARGUMENT));
+   }
+ 
+-- 
+2.56.1
+

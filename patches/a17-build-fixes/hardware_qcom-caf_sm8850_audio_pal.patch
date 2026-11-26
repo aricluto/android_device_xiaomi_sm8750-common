@@ -1,0 +1,78 @@
+From 7f5fddc752a297e2a0d02f321f755505bc0eebdb Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I4a15100b39503fa90971d0ddbf169eeb3ce411ef
+---
+ device/HapticsDev/inc/HapticsDevProtection.h            | 1 +
+ device/HapticsDev/src/HapticsDevProtection.cpp          | 1 +
+ ipc/HwBinders/pal_ipc_client/src/pal_client_wrapper.cpp | 1 +
+ ipc/aidl/client/PalCallback.h                           | 1 +
+ sounddose/inc/SoundDoseUtility.h                        | 1 +
+ 5 files changed, 5 insertions(+)
+
+diff --git a/device/HapticsDev/inc/HapticsDevProtection.h b/device/HapticsDev/inc/HapticsDevProtection.h
+index 17bc04b09..11132e0a0 100644
+--- a/device/HapticsDev/inc/HapticsDevProtection.h
++++ b/device/HapticsDev/inc/HapticsDevProtection.h
+@@ -36,6 +36,7 @@
+ #define HAPTICSDEV_PROT
+ 
+ #include "HapticsDev.h"
++#include <atomic>
+ #include "wsa_haptics_vi_api.h"
+ #include "rx_haptics_api.h"
+ #include <tinyalsa/asoundlib.h>
+diff --git a/device/HapticsDev/src/HapticsDevProtection.cpp b/device/HapticsDev/src/HapticsDevProtection.cpp
+index eb0263563..c97b2f471 100644
+--- a/device/HapticsDev/src/HapticsDevProtection.cpp
++++ b/device/HapticsDev/src/HapticsDevProtection.cpp
+@@ -37,6 +37,7 @@
+ 
+ 
+ #include "HapticsDevProtection.h"
++#include <atomic>
+ #include "PalAudioRoute.h"
+ #include "ResourceManager.h"
+ #include "SessionAlsaUtils.h"
+diff --git a/ipc/HwBinders/pal_ipc_client/src/pal_client_wrapper.cpp b/ipc/HwBinders/pal_ipc_client/src/pal_client_wrapper.cpp
+index 8dcf379c7..9c96c7fa2 100644
+--- a/ipc/HwBinders/pal_ipc_client/src/pal_client_wrapper.cpp
++++ b/ipc/HwBinders/pal_ipc_client/src/pal_client_wrapper.cpp
+@@ -33,6 +33,7 @@
+ 
+ #define LOG_TAG "pal_client_wrapper"
+ #include <vendor/qti/hardware/pal/1.0/IPAL.h>
++#include <atomic>
+ #include <android/hidl/allocator/1.0/IAllocator.h>
+ #include <android/hidl/memory/1.0/IMemory.h>
+ #include <hidlmemory/mapping.h>
+diff --git a/ipc/aidl/client/PalCallback.h b/ipc/aidl/client/PalCallback.h
+index b2da4a944..83fcdbdd5 100644
+--- a/ipc/aidl/client/PalCallback.h
++++ b/ipc/aidl/client/PalCallback.h
+@@ -6,6 +6,7 @@
+ #pragma once
+ 
+ #include <PalDefs.h>
++#include <atomic>
+ #include <aidl/vendor/qti/hardware/pal/BnPALCallback.h>
+ #include <aidl/vendor/qti/hardware/pal/PalMessageQueueFlagBits.h>
+ #include <fmq/AidlMessageQueue.h>
+diff --git a/sounddose/inc/SoundDoseUtility.h b/sounddose/inc/SoundDoseUtility.h
+index 266d68b3f..d66ade64a 100644
+--- a/sounddose/inc/SoundDoseUtility.h
++++ b/sounddose/inc/SoundDoseUtility.h
+@@ -7,6 +7,7 @@
+ #define SOUND_DOSE_UTILITY_H
+ 
+ #include <memory>
++#include <atomic>
+ #include <mutex>
+ #include <thread>
+ #include <unordered_map>
+-- 
+2.56.1
+

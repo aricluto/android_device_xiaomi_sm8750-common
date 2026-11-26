@@ -1,0 +1,39 @@
+From 791f777d45e7965e217bcb426e155cd7fc2d4979 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:21 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I43a54a6d8910bfa583b5da821da64942fc1eab58
+---
+ simpleperf/cmd_record_test.cpp | 1 +
+ simpleperf/cmd_stat_test.cpp   | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/simpleperf/cmd_record_test.cpp b/simpleperf/cmd_record_test.cpp
+index 0937bf53..00ac6069 100644
+--- a/simpleperf/cmd_record_test.cpp
++++ b/simpleperf/cmd_record_test.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include <gtest/gtest.h>
++#include <atomic>
+ 
+ #include <stdio.h>
+ #include <stdlib.h>
+diff --git a/simpleperf/cmd_stat_test.cpp b/simpleperf/cmd_stat_test.cpp
+index dec8847e..1b9eee3a 100644
+--- a/simpleperf/cmd_stat_test.cpp
++++ b/simpleperf/cmd_stat_test.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include <gtest/gtest.h>
++#include <atomic>
+ 
+ #include <android-base/file.h>
+ #include <android-base/stringprintf.h>
+-- 
+2.56.1
+

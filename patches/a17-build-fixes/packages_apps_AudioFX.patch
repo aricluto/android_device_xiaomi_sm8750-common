@@ -1,0 +1,28 @@
+From 9ff63c23f5dd7c54dcd97e199e49f707c81aedda Mon Sep 17 00:00:00 2001
+From: aricluto <143420611+aricluto@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 19:18:49 +0800
+Subject: [PATCH] haotian bring-up: guard null mSessionManager in
+ AudioFxService.onStartCommand
+
+Change-Id: I0ef27f06d06c2a5f6f5d4c8712d8c0a579c05045
+---
+ src/org/lineageos/audiofx/service/AudioFxService.java | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/src/org/lineageos/audiofx/service/AudioFxService.java b/src/org/lineageos/audiofx/service/AudioFxService.java
+index 77083e4..c0edecf 100644
+--- a/src/org/lineageos/audiofx/service/AudioFxService.java
++++ b/src/org/lineageos/audiofx/service/AudioFxService.java
+@@ -122,6 +122,9 @@ public class AudioFxService extends Service
+             Log.i(TAG, "onStartCommand() called with " + "intent = [" + intent + "], flags = ["
+                     + flags + "], startId = [" + startId + "]");
+         }
++        if (mSessionManager == null) {
++            return START_NOT_STICKY;
++        }
+         if (intent != null && intent.getAction() != null) {
+             String action = intent.getAction();
+             int sessionId = intent.getIntExtra(AudioEffect.EXTRA_AUDIO_SESSION,
+-- 
+2.56.1
+

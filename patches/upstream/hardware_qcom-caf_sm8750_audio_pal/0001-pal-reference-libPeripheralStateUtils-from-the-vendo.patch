@@ -1,0 +1,41 @@
+From cc6673274729731e636407e0941ece3e9adbd594 Mon Sep 17 00:00:00 2001
+From: aricluto <143420611+aricluto@users.noreply.github.com>
+Date: Thu, 26 Nov 2026 13:49:52 +0800
+Subject: [PATCH] pal: reference libPeripheralStateUtils from the vendor blobs
+ namespace
+
+The stub cc_library_shared was removed in favour of the stock prebuilt that
+ships the registerPeripheralCB/getPeripheralState exports the NFC HAL dlopens.
+
+Change-Id: I937765f348da5f7c0220a6c4b03217ec01dad7a7
+---
+ Android.bp                  | 2 +-
+ peripheral_utils/Android.bp | 5 -----
+ 2 files changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/Android.bp b/Android.bp
+index 724d6a0..e512cca 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -166,7 +166,7 @@ cc_library_shared {
+         "true": ["libarmemlog"],
+         default: [],
+     }) + select(soong_config_variable("ANDROID", "target_board_platform"), {
+-        "sun": ["libPeripheralStateUtils"],
++        "sun": ["//vendor/xiaomi/sm8750-common:libPeripheralStateUtils"],
+         default: [],
+     }),
+ }
+diff --git a/peripheral_utils/Android.bp b/peripheral_utils/Android.bp
+index 8b3e998..76dd86e 100644
+--- a/peripheral_utils/Android.bp
++++ b/peripheral_utils/Android.bp
+@@ -3,8 +3,3 @@ cc_library_headers {
+     vendor: true,
+     export_include_dirs: ["inc"],
+ }
+-
+-cc_library_shared {
+-    name: "libPeripheralStateUtils",
+-    vendor: true,
+-}

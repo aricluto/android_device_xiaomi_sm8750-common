@@ -1,0 +1,39 @@
+From 40bd639ff3bfe193c3a5b4150dc4b0bf02441884 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:18 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I58ae6d264c5a4ce9d7078ad0760990f02e7c62f6
+---
+ volume_manager/PublicVolume.cpp                       | 1 +
+ volume_manager/include/volume_manager/VolumeManager.h | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/volume_manager/PublicVolume.cpp b/volume_manager/PublicVolume.cpp
+index b04135fd..7e20b3c5 100644
+--- a/volume_manager/PublicVolume.cpp
++++ b/volume_manager/PublicVolume.cpp
+@@ -16,6 +16,7 @@
+  */
+ 
+ #include "PublicVolume.h"
++#include <algorithm>
+ #include <volume_manager/ResponseCode.h>
+ #include <volume_manager/VolumeManager.h>
+ #include "Utils.h"
+diff --git a/volume_manager/include/volume_manager/VolumeManager.h b/volume_manager/include/volume_manager/VolumeManager.h
+index c2cb8dde..458783b3 100644
+--- a/volume_manager/include/volume_manager/VolumeManager.h
++++ b/volume_manager/include/volume_manager/VolumeManager.h
+@@ -19,6 +19,7 @@
+ #define _VOLMGR_VOLUME_MANAGER_H
+ 
+ #include <fnmatch.h>
++#include <vector>
+ #include <pthread.h>
+ #include <stdlib.h>
+ 
+-- 
+2.56.1
+

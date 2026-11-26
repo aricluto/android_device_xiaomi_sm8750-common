@@ -1,0 +1,78 @@
+From 6fb16085231954d0c6b3e09825a510d3029b7314 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:19 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I64625cff36237eb2c935d51e9b995f650e83e712
+---
+ hal/audiocontrol/aidl/1.0/AudioControlServer.cpp                 | 1 +
+ .../1.0/libandroid_audio_controller/android_audio_controller.cpp | 1 +
+ hal/vehicle/2.0/GarageModeServerSideHandler.cpp                  | 1 +
+ hal/vehicle/2.0/GrpcVehicleClient.cpp                            | 1 +
+ hal/vehicle/2.0/GrpcVehicleServer.cpp                            | 1 +
+ 5 files changed, 5 insertions(+)
+
+diff --git a/hal/audiocontrol/aidl/1.0/AudioControlServer.cpp b/hal/audiocontrol/aidl/1.0/AudioControlServer.cpp
+index 6339c5b..087c93b 100644
+--- a/hal/audiocontrol/aidl/1.0/AudioControlServer.cpp
++++ b/hal/audiocontrol/aidl/1.0/AudioControlServer.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include "AudioControlServer.h"
++#include <atomic>
+ 
+ #include <deque>
+ #include <string>
+diff --git a/hal/audiocontrol/aidl/1.0/libandroid_audio_controller/android_audio_controller.cpp b/hal/audiocontrol/aidl/1.0/libandroid_audio_controller/android_audio_controller.cpp
+index ecfc8cc..382b981 100644
+--- a/hal/audiocontrol/aidl/1.0/libandroid_audio_controller/android_audio_controller.cpp
++++ b/hal/audiocontrol/aidl/1.0/libandroid_audio_controller/android_audio_controller.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include "android_audio_controller.h"
++#include <atomic>
+ 
+ #include <sys/syscall.h>
+ #include <sys/types.h>
+diff --git a/hal/vehicle/2.0/GarageModeServerSideHandler.cpp b/hal/vehicle/2.0/GarageModeServerSideHandler.cpp
+index 60c36bf..d1460f6 100644
+--- a/hal/vehicle/2.0/GarageModeServerSideHandler.cpp
++++ b/hal/vehicle/2.0/GarageModeServerSideHandler.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include "GarageModeServerSideHandler.h"
++#include <atomic>
+ 
+ #include <chrono>
+ #include <condition_variable>
+diff --git a/hal/vehicle/2.0/GrpcVehicleClient.cpp b/hal/vehicle/2.0/GrpcVehicleClient.cpp
+index d23c651..028ab4e 100644
+--- a/hal/vehicle/2.0/GrpcVehicleClient.cpp
++++ b/hal/vehicle/2.0/GrpcVehicleClient.cpp
+@@ -14,6 +14,7 @@
+  * limitations under the License.
+  */
+ #include "GrpcVehicleClient.h"
++#include <atomic>
+ 
+ #include <condition_variable>
+ #include <mutex>
+diff --git a/hal/vehicle/2.0/GrpcVehicleServer.cpp b/hal/vehicle/2.0/GrpcVehicleServer.cpp
+index c5e2f33..9914d4d 100644
+--- a/hal/vehicle/2.0/GrpcVehicleServer.cpp
++++ b/hal/vehicle/2.0/GrpcVehicleServer.cpp
+@@ -14,6 +14,7 @@
+  * limitations under the License.
+  */
+ #include "GrpcVehicleServer.h"
++#include <atomic>
+ 
+ #include <condition_variable>
+ #include <mutex>
+-- 
+2.56.1
+

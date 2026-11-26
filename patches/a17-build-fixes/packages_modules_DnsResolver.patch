@@ -1,0 +1,26 @@
+From d405031a61aa44efd1a58d57f9fd8686be7445eb Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:21 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: Ida8fc51c79d46c0ee3a97183e130868120e30134
+---
+ PrivateDnsConfigurationTest.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/PrivateDnsConfigurationTest.cpp b/PrivateDnsConfigurationTest.cpp
+index f0ea72ae..426806a1 100644
+--- a/PrivateDnsConfigurationTest.cpp
++++ b/PrivateDnsConfigurationTest.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include <gmock/gmock.h>
++#include <atomic>
+ #include <gtest/gtest.h>
+ #include <netdutils/NetNativeTestBase.h>
+ #include <resolv_stats_test_utils.h>
+-- 
+2.56.1
+

@@ -1,0 +1,26 @@
+From 0a139fb3d3d46476c8ec427e91a37b15063e55fd Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: Ibdfbe0d93ee2151ed48cfd18b887c3a29cdc0c86
+---
+ media/eco/include/eco/ECOSession.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/media/eco/include/eco/ECOSession.h b/media/eco/include/eco/ECOSession.h
+index 696a26e..e14b292 100644
+--- a/media/eco/include/eco/ECOSession.h
++++ b/media/eco/include/eco/ECOSession.h
+@@ -18,6 +18,7 @@
+ #define ANDROID_MEDIA_ECO_SESSION_H_
+ 
+ #include <aidl/android/media/eco/BnECOSession.h>
++#include <atomic>
+ #include <aidl/android/media/eco/IECOServiceInfoListener.h>
+ #include <aidl/android/media/eco/IECOServiceStatsProvider.h>
+ 
+-- 
+2.56.1
+

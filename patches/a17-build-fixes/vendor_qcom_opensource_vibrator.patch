@@ -1,0 +1,65 @@
+From 88314f8dbc4123b470f25972b4ed628ad09a59b3 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:21 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: Id2cb85a3da519fca4e8469ae13e5040e3950d7f6
+---
+ aidl/VibratorCL/Vibrator.cpp               | 1 +
+ aidl/VibratorCL/Vibrator.h                 | 1 +
+ aidl/VibratorOL/Vibrator.h                 | 1 +
+ aidl/VibratorSelector/VibratorSelector.cpp | 1 +
+ 4 files changed, 4 insertions(+)
+
+diff --git a/aidl/VibratorCL/Vibrator.cpp b/aidl/VibratorCL/Vibrator.cpp
+index 1c6de74..2655d32 100644
+--- a/aidl/VibratorCL/Vibrator.cpp
++++ b/aidl/VibratorCL/Vibrator.cpp
+@@ -35,6 +35,7 @@
+ #define LOG_TAG "vendor.qti.vibratorCL"
+ 
+ #include <dirent.h>
++#include <atomic>
+ #include <inttypes.h>
+ #include <linux/input.h>
+ #include <log/log.h>
+diff --git a/aidl/VibratorCL/Vibrator.h b/aidl/VibratorCL/Vibrator.h
+index b99e016..1283582 100644
+--- a/aidl/VibratorCL/Vibrator.h
++++ b/aidl/VibratorCL/Vibrator.h
+@@ -35,6 +35,7 @@
+ #pragma once
+ 
+ #include <aidl/android/hardware/vibrator/BnVibrator.h>
++#include <atomic>
+ #include <thread>
+ #include <unordered_map>
+ #include <unordered_set>
+diff --git a/aidl/VibratorOL/Vibrator.h b/aidl/VibratorOL/Vibrator.h
+index 1a4f22a..8db61f6 100644
+--- a/aidl/VibratorOL/Vibrator.h
++++ b/aidl/VibratorOL/Vibrator.h
+@@ -34,6 +34,7 @@
+ #pragma once
+ 
+ #include <aidl/android/hardware/vibrator/BnVibrator.h>
++#include <atomic>
+ #include <thread>
+ #include <mutex>
+ 
+diff --git a/aidl/VibratorSelector/VibratorSelector.cpp b/aidl/VibratorSelector/VibratorSelector.cpp
+index e1f8a4b..763e0e8 100644
+--- a/aidl/VibratorSelector/VibratorSelector.cpp
++++ b/aidl/VibratorSelector/VibratorSelector.cpp
+@@ -34,6 +34,7 @@
+  */
+ 
+ #include <errno.h>
++#include <memory>
+ #include <log/log.h>
+ #include <string>
+ #include "VibratorSelector.h"
+-- 
+2.56.1
+

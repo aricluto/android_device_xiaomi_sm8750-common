@@ -1,0 +1,26 @@
+From 9db37440d0aec612444537374e257ab6c1ee2d9b Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:20 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I5b81d3e5deca53ac2cdee8ba79cf87e6f2a444c9
+---
+ hal/core/platform/include/qti-audio-core/AudioUsecase.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/hal/core/platform/include/qti-audio-core/AudioUsecase.h b/hal/core/platform/include/qti-audio-core/AudioUsecase.h
+index 9bd698205..be4dd0673 100644
+--- a/hal/core/platform/include/qti-audio-core/AudioUsecase.h
++++ b/hal/core/platform/include/qti-audio-core/AudioUsecase.h
+@@ -6,6 +6,7 @@
+ #pragma once
+ 
+ #include <PalDefs.h>
++#include <atomic>
+ #include <aidl/android/hardware/audio/common/AudioOffloadMetadata.h>
+ #include <aidl/android/hardware/audio/common/SinkMetadata.h>
+ #include <aidl/android/hardware/audio/common/SourceMetadata.h>
+-- 
+2.56.1
+

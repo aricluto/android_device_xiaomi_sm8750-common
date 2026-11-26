@@ -1,0 +1,26 @@
+From f7a7d23066aee158971f5e9cc609608bdc3dae1f Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:21 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: Icbf8791b4dcf850b439f3ec2dfbd2ba4388dabc2
+---
+ src/IOUringSocketHandler_test.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/IOUringSocketHandler_test.cpp b/src/IOUringSocketHandler_test.cpp
+index 08d7c29..1ff102a 100644
+--- a/src/IOUringSocketHandler_test.cpp
++++ b/src/IOUringSocketHandler_test.cpp
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include <chrono>
++#include <atomic>
+ #include <iostream>
+ #include <cstring>
+ #include <vector>
+-- 
+2.56.1
+

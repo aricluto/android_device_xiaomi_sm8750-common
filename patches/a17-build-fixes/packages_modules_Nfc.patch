@@ -1,0 +1,26 @@
+From c4caaa1391b084c9e94b2d9042729cb4aa198666 Mon Sep 17 00:00:00 2001
+From: aricluto <rkpszph@gmail.com>
+Date: Mon, 23 Nov 2026 23:01:21 +0800
+Subject: [PATCH] haotian bring-up 2026-11-23: build fixes
+ (include/kernel-UAPI/linkage)
+
+Change-Id: I899132dcef297c0f4c75575c50997ce690aac9b2
+---
+ libnfc-nci/src/gki/ulinux/gki_int.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/libnfc-nci/src/gki/ulinux/gki_int.h b/libnfc-nci/src/gki/ulinux/gki_int.h
+index 3ae789e7e..1aef93eeb 100644
+--- a/libnfc-nci/src/gki/ulinux/gki_int.h
++++ b/libnfc-nci/src/gki/ulinux/gki_int.h
+@@ -19,6 +19,7 @@
+ #define GKI_INT_H
+ 
+ #include <pthread.h>
++#include <atomic>
+ 
+ #include "gki_common.h"
+ 
+-- 
+2.56.1
+
