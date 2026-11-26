@@ -172,7 +172,9 @@ DEVICE_MANIFEST_SUN_FILES := \
     $(COMMON_PATH)/configs/vintf/manifest_sun.xml \
     hardware/qcom-caf/sm8750/audio/primary-hal/hal/default/manifest_audiocorehal_default.xml \
     hardware/qcom-caf/sm8750/audio/primary-hal/hal/core/configs/sun/manifest_audio_qti_services.xml \
-    hardware/qcom-caf/sm8750/audio/primary-hal/hal/effects/audioeffectservice_qti.xml
+    hardware/qcom-caf/sm8750/audio/primary-hal/hal/effects/audioeffectservice_qti.xml \
+    vendor/xiaomi/haotian/proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox-thales.xml \
+    vendor/xiaomi/haotian/proprietary/vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox-thales.xml
 
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn
