@@ -1678,6 +1678,7 @@ vendor/lib64/qcrilNr_aidl_UimService.so
 vendor/lib64/qcrilNrQmiModule.so
 vendor/lib64/qcrilNrSecureMode.so
 vendor/lib64/qtiPeripheralMgr.so
+vendor/lib64/libPeripheralStateUtils.so
 vendor/lib64/qtiril-utils.so
 vendor/lib64/qtiwakelock.so
 vendor/lib64/vendor.qti.data.mwqem@1.0.so
