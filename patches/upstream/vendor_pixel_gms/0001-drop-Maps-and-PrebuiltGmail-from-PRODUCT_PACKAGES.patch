@@ -1,0 +1,17 @@
+diff --git a/common/common-vendor.mk b/common/common-vendor.mk
+index f9f343e..62bff7e 100644
+--- a/common/common-vendor.mk
++++ b/common/common-vendor.mk
+@@ -135,12 +135,10 @@ PRODUCT_PACKAGES += \
+     GoogleTTS \
+     LatinIMEGooglePrebuilt \
+     LocationHistoryPrebuilt \
+-    Maps \
+     MarkupGoogle_v2 \
+     ModuleMetadataGoogle \
+     NgaResources \
+     Photos \
+-    PrebuiltGmail \
+     SoundAmplifierPrebuilt_v4.91.886631805 \
+     SwitchAccessPrebuilt_1.17.0.877181440 \
+     TrichromeLibrary-Stub \

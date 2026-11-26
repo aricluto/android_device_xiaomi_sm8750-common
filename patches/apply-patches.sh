@@ -62,6 +62,15 @@ if [ "$MODE" = "all" ] || [ "$MODE" = "upstream" ]; then
         # directory name encodes the project path: '_' -> '/', except sm8750_audio_pal
         case "$name" in
             hardware_qcom-caf_sm8750_audio_pal) proj="hardware/qcom-caf/sm8750/audio/pal" ;;
+            hardware_qcom-caf_sm8750_display_hal) proj="hardware/qcom-caf/sm8750/display/hal" ;;
+            hardware_qcom-caf_sm8750_display_intf) proj="hardware/qcom-caf/sm8750/display/intf" ;;
+            hardware_qcom-caf_sm8750_audio_graphservices) proj="hardware/qcom-caf/sm8750/audio/graphservices" ;;
+            hardware_qcom-caf_sm8750_audio_agm) proj="hardware/qcom-caf/sm8750/audio/agm" ;;
+            hardware_qcom-caf_sm8750_audio_primary-hal) proj="hardware/qcom-caf/sm8750/audio/primary-hal" ;;
+            hardware_qcom-caf_sm8750_dataipa) proj="hardware/qcom-caf/sm8750/dataipa" ;;
+            hardware_qcom-caf_sm8750_data-ipa-cfg-mgr) proj="hardware/qcom-caf/sm8750/data-ipa-cfg-mgr" ;;
+            vendor_pixel_gms) proj="vendor/pixel/gms" ;;
+            vendor_uwu) proj="vendor/uwu" ;;
             *) proj="$(printf '%s' "$name" | sed 's|_|/|')" ;;
         esac
         [ -d "$TREE/$proj/.git" ] || { echo "   SKIP  $proj (no repo)"; skip=$((skip+1)); continue; }
