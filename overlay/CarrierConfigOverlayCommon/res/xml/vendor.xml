@@ -8,10 +8,8 @@
             <item value="-97" />
         </int-array>
         <boolean name="apn_expand_bool" value="true" />
-        <boolean name="world_phone_bool" value="true" />
         <boolean name="allow_adding_apns_bool" value="true" />
         <boolean name="hide_preferred_network_type_bool" value="false" />
-        <boolean name="show_cdma_choices_bool" value="true" />
         <boolean name="allow_video_call_in_low_battery" value="true" />
         <boolean name="config_enable_display_14digit_imei" value="false" />
         <boolean name="video_call_use_ext" value="true" />
@@ -22,7 +20,6 @@
         <boolean name="show_video_quality_toast" value="true" />
         <boolean name="show_call_session_event_toast" value="true" />
         <boolean name="show_data_usage_toast" value="true" />
-        <boolean name="show_apn_setting_cdma_bool" value="true" />
         <boolean name="support_video_conference_call_bool" value="true" />
         <boolean name="show_static_image_ui" value="false" />
         <boolean name="transmit_static_image" value="false" />

@@ -252,6 +252,7 @@ PRODUCT_COPY_FILES += \
 # NFC
 PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/android.hardware.nfc.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.nfc.ese.xml \
+	frameworks/native/data/etc/android.hardware.se.omapi.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.se.omapi.ese.xml \
 	frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.nfc.hcef.xml \
 	frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.nfc.hce.xml \
 	frameworks/native/data/etc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.nfc.uicc.xml \
@@ -460,3 +461,8 @@ PRODUCT_PACKAGES += \
 # XiaomiParts (DC Dimming, Thermal Profiles, Touch, Refresh Rate, FPS, Saturation, Clear Speaker)
 PRODUCT_PACKAGES += \
     XiaomiParts
+
+# NFC: match the stock device-owner provisioning and card-emulation options
+PRODUCT_PACKAGES += \
+    NfcOverlayCommon \
+    SecureElementOverlayCommon

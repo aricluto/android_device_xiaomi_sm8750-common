@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Allow device owner provisioning over NFC, like stock. -->
+    <bool name="enable_nfc_provisioning">true</bool>
+
+    <!-- Let the user manage the card emulation services of the "other" category. -->
+    <bool name="enable_service_for_category_other">true</bool>
+</resources>
