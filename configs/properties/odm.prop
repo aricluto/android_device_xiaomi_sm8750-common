@@ -60,6 +60,7 @@ ro.camera.disableJpegR=true
 ro.camerax.extensions.enabled=true
 ro.product.camera.livephoto.support=3
 ro.vendor.dynamiccamera.ability_level=2
+persist.sys.miui.camera.quickcamera.supported=true
 
 # Display
 ro.vendor.display.type=oled
@@ -115,7 +116,9 @@ vendor.wv.oemcrypto.debug.enable_prov40=true
 ro.vendor.qti.va_odm.support=1
 
 # Graphics
-debug.sf.set_idle_timer_ms=110
+# Stock uses 110 ms for HyperOS' own LTPO state machine; AOSP has none, so
+# use the platform default and let the panel idle less aggressively.
+debug.sf.set_idle_timer_ms=300
 persist.vendor.dc_backlight.enable=false
 persist.vendor.dc_backlight.threshold=0
 
