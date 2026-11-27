@@ -5,9 +5,12 @@
 
 package org.lineageos.settings.coloradjust;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 
-import android.content.SharedPreferences;
+import androidx.preference.Preference;
+import androidx.preference.SeekBarPreference;
 
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
@@ -27,9 +30,18 @@ public class ColorAdjustSettingsFragment extends SettingsBasePreferenceFragment
             ColorAdjustUtils.KEY_CONTRAST,
             ColorAdjustUtils.KEY_TEMPERATURE);
 
+    private boolean mResetting;
+
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.color_adjust_settings, rootKey);
+        final Preference resetPref = findPreference(ColorAdjustUtils.KEY_RESET);
+        if (resetPref != null) {
+            resetPref.setOnPreferenceClickListener(preference -> {
+                resetToDefaults();
+                return true;
+            });
+        }
     }
 
     @Override
@@ -48,8 +60,33 @@ public class ColorAdjustSettingsFragment extends SettingsBasePreferenceFragment
 
     @Override
     public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
-        if (KEYS.contains(key)) {
-            ColorAdjustUtils.apply(getContext());
+        if (!mResetting && KEYS.contains(key)) {
+            final Context context = getContext();
+            if (context != null) {
+                ColorAdjustUtils.apply(context);
+            }
+        }
+    }
+
+    private void resetToDefaults() {
+        mResetting = true;
+        try {
+            resetSeekBar(ColorAdjustUtils.KEY_RED, ColorAdjustUtils.DEFAULT_GAIN);
+            resetSeekBar(ColorAdjustUtils.KEY_GREEN, ColorAdjustUtils.DEFAULT_GAIN);
+            resetSeekBar(ColorAdjustUtils.KEY_BLUE, ColorAdjustUtils.DEFAULT_GAIN);
+            resetSeekBar(ColorAdjustUtils.KEY_TEMPERATURE, ColorAdjustUtils.DEFAULT_TEMPERATURE);
+            resetSeekBar(ColorAdjustUtils.KEY_SATURATION, ColorAdjustUtils.DEFAULT_SATURATION);
+            resetSeekBar(ColorAdjustUtils.KEY_CONTRAST, ColorAdjustUtils.DEFAULT_CONTRAST);
+        } finally {
+            mResetting = false;
+        }
+        ColorAdjustUtils.reset();
+    }
+
+    private void resetSeekBar(String key, int defaultValue) {
+        final SeekBarPreference pref = findPreference(key);
+        if (pref != null) {
+            pref.setValue(defaultValue);
         }
     }
 }

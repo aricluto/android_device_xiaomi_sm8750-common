@@ -58,4 +58,17 @@
     <string name="clear_speaker_description">Положите телефон динамиком вниз и нажмите «Начать». Низкочастотный сигнал на максимальной громкости будет звучать 30 секунд.</string>
     <string name="clear_speaker_start">Начать</string>
     <string name="clear_speaker_stop">Остановить</string>
+
+    <string name="color_adjust_title">Настройка цветов</string>
+    <string name="color_adjust_summary">Точная настройка цветового баланса экрана</string>
+    <string name="color_adjust_red_title">Усиление красного</string>
+    <string name="color_adjust_green_title">Усиление зелёного</string>
+    <string name="color_adjust_blue_title">Усиление синего</string>
+    <string name="color_adjust_temperature_title">Цветовая температура</string>
+    <string name="color_adjust_temperature_summary">Ниже — теплее, выше — холоднее</string>
+    <string name="color_adjust_saturation_title">Насыщенность</string>
+    <string name="color_adjust_contrast_title">Контрастность</string>
+    <string name="color_adjust_contrast_summary">Применяется относительно средней серой точки</string>
+    <string name="color_adjust_reset_title">Сбросить по умолчанию</string>
+    <string name="color_adjust_reset_summary">Вернуть все ползунки настройки цветов к 100</string>
 </resources>

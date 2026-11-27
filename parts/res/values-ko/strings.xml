@@ -58,4 +58,17 @@
     <string name="clear_speaker_description">스피커가 아래를 향하도록 두고 시작하세요. 최대 볼륨으로 30초간 저음을 재생해 스피커 내부 물기를 밀어냅니다. 소리가 여전히 먹먹하면 반복하세요.</string>
     <string name="clear_speaker_start">시작</string>
     <string name="clear_speaker_stop">중지</string>
+
+    <string name="color_adjust_title">색상 조정</string>
+    <string name="color_adjust_summary">디스플레이 색상 균형을 미세 조정합니다</string>
+    <string name="color_adjust_red_title">빨강 게인</string>
+    <string name="color_adjust_green_title">초록 게인</string>
+    <string name="color_adjust_blue_title">파랑 게인</string>
+    <string name="color_adjust_temperature_title">색온도</string>
+    <string name="color_adjust_temperature_summary">낮을수록 따뜻하고 높을수록 차갑습니다</string>
+    <string name="color_adjust_saturation_title">채도</string>
+    <string name="color_adjust_contrast_title">대비</string>
+    <string name="color_adjust_contrast_summary">중간 회색 지점을 기준으로 적용됩니다</string>
+    <string name="color_adjust_reset_title">기본값으로 재설정</string>
+    <string name="color_adjust_reset_summary">모든 색상 조정 슬라이더를 100으로 복원합니다</string>
 </resources>

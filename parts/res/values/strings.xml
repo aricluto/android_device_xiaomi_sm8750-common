@@ -48,8 +48,6 @@
     <string name="saturation_level_title">Saturation level</string>
     <string name="saturation_level_summary">100 keeps the saturation of the selected color mode</string>
 
-    <!-- DC dimming -->
-
     <!-- Per-app refresh rate -->
     <string name="refresh_rate_title">Per-app refresh rate</string>
     <string name="refresh_rate_summary">Force a refresh rate while specific apps are open</string>
@@ -84,15 +82,17 @@
     <string name="clear_speaker_start">Start</string>
     <string name="clear_speaker_stop">Stop</string>
 
-    <!-- Colour adjustment -->
-    <string name="color_adjust_title">Colour adjustment</string>
-    <string name="color_adjust_summary">Fine-tune the display colour balance</string>
+    <!-- Color adjustment -->
+    <string name="color_adjust_title">Color adjustment</string>
+    <string name="color_adjust_summary">Fine-tune the display color balance</string>
     <string name="color_adjust_red_title">Red gain</string>
     <string name="color_adjust_green_title">Green gain</string>
     <string name="color_adjust_blue_title">Blue gain</string>
-    <string name="color_adjust_temperature_title">Colour temperature</string>
+    <string name="color_adjust_temperature_title">Color temperature</string>
     <string name="color_adjust_temperature_summary">Lower is warmer, higher is cooler</string>
     <string name="color_adjust_saturation_title">Saturation</string>
     <string name="color_adjust_contrast_title">Contrast</string>
     <string name="color_adjust_contrast_summary">Applied around the mid grey point</string>
+    <string name="color_adjust_reset_title">Reset to defaults</string>
+    <string name="color_adjust_reset_summary">Restore all color adjustment sliders to 100</string>
 </resources>

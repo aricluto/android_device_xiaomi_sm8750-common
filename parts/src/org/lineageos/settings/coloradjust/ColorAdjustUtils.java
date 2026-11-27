@@ -32,6 +32,7 @@ public final class ColorAdjustUtils {
     static final String KEY_SATURATION = "color_adjust_saturation";
     static final String KEY_CONTRAST = "color_adjust_contrast";
     static final String KEY_TEMPERATURE = "color_adjust_temperature";
+    static final String KEY_RESET = "color_adjust_reset";
 
     static final int DEFAULT_GAIN = 100;
     static final int DEFAULT_SATURATION = 100;
@@ -55,7 +56,19 @@ public final class ColorAdjustUtils {
     }
 
     public static void onBootCompleted(Context context) {
-        apply(context);
+        if (!isDefault(context)) {
+            apply(context);
+        }
+    }
+
+    static boolean isDefault(Context context) {
+        final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        return prefs.getInt(KEY_RED, DEFAULT_GAIN) == DEFAULT_GAIN
+                && prefs.getInt(KEY_GREEN, DEFAULT_GAIN) == DEFAULT_GAIN
+                && prefs.getInt(KEY_BLUE, DEFAULT_GAIN) == DEFAULT_GAIN
+                && prefs.getInt(KEY_SATURATION, DEFAULT_SATURATION) == DEFAULT_SATURATION
+                && prefs.getInt(KEY_CONTRAST, DEFAULT_CONTRAST) == DEFAULT_CONTRAST
+                && prefs.getInt(KEY_TEMPERATURE, DEFAULT_TEMPERATURE) == DEFAULT_TEMPERATURE;
     }
 
     /** Reads the stored values and pushes them to SurfaceFlinger. */
@@ -107,11 +120,12 @@ public final class ColorAdjustUtils {
                 0f, 0f, 0f, 1f,
         };
 
+        // Column-major Rec. 709 saturation matrix: each column scales one input channel.
         final float invSat = 1f - saturation;
         final float[] sat = {
-                LR * invSat + saturation, LG * invSat, LB * invSat, 0f,
-                LR * invSat, LG * invSat + saturation, LB * invSat, 0f,
-                LR * invSat, LG * invSat, LB * invSat + saturation, 0f,
+                LR * invSat + saturation, LR * invSat, LR * invSat, 0f,
+                LG * invSat, LG * invSat + saturation, LG * invSat, 0f,
+                LB * invSat, LB * invSat, LB * invSat + saturation, 0f,
                 0f, 0f, 0f, 1f,
         };
 

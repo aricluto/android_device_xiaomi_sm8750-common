@@ -58,4 +58,17 @@
     <string name="clear_speaker_description">スピーカーを下向きにして開始してください。最大音量で 30 秒間低音を再生し、スピーカーを振動させて水分を排出します。音がこもる場合は繰り返してください。</string>
     <string name="clear_speaker_start">開始</string>
     <string name="clear_speaker_stop">停止</string>
+
+    <string name="color_adjust_title">カラー調整</string>
+    <string name="color_adjust_summary">ディスプレイのカラーバランスを微調整します</string>
+    <string name="color_adjust_red_title">赤ゲイン</string>
+    <string name="color_adjust_green_title">緑ゲイン</string>
+    <string name="color_adjust_blue_title">青ゲイン</string>
+    <string name="color_adjust_temperature_title">色温度</string>
+    <string name="color_adjust_temperature_summary">低いほど暖色、高いほど寒色になります</string>
+    <string name="color_adjust_saturation_title">彩度</string>
+    <string name="color_adjust_contrast_title">コントラスト</string>
+    <string name="color_adjust_contrast_summary">中間グレーを基準に適用されます</string>
+    <string name="color_adjust_reset_title">デフォルトにリセット</string>
+    <string name="color_adjust_reset_summary">すべてのカラー調整スライダーを 100 に戻します</string>
 </resources>

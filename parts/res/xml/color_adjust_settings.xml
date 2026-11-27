@@ -63,4 +63,9 @@
         app:showSeekBarValue="true"
         app:updatesContinuously="true" />
 
+    <Preference
+        android:key="color_adjust_reset"
+        android:title="@string/color_adjust_reset_title"
+        android:summary="@string/color_adjust_reset_summary" />
+
 </PreferenceScreen>

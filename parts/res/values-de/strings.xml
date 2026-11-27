@@ -58,4 +58,17 @@
     <string name="clear_speaker_description">Legen Sie das Telefon mit dem Lautsprecher nach unten und starten Sie. Ein tiefer Ton wird 30 Sekunden lang bei voller Lautstärke abgespielt, um Wasser auszustoßen.</string>
     <string name="clear_speaker_start">Starten</string>
     <string name="clear_speaker_stop">Stoppen</string>
+
+    <string name="color_adjust_title">Farbanpassung</string>
+    <string name="color_adjust_summary">Farbbalance des Displays feinjustieren</string>
+    <string name="color_adjust_red_title">Rot-Verstärkung</string>
+    <string name="color_adjust_green_title">Grün-Verstärkung</string>
+    <string name="color_adjust_blue_title">Blau-Verstärkung</string>
+    <string name="color_adjust_temperature_title">Farbtemperatur</string>
+    <string name="color_adjust_temperature_summary">Niedriger ist wärmer, höher ist kälter</string>
+    <string name="color_adjust_saturation_title">Sättigung</string>
+    <string name="color_adjust_contrast_title">Kontrast</string>
+    <string name="color_adjust_contrast_summary">Wird um den mittleren Graupunkt angewendet</string>
+    <string name="color_adjust_reset_title">Auf Standard zurücksetzen</string>
+    <string name="color_adjust_reset_summary">Alle Regler der Farbanpassung auf 100 zurücksetzen</string>
 </resources>

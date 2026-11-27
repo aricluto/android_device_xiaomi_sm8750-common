@@ -58,4 +58,17 @@
     <string name="clear_speaker_description">請將手機揚聲器朝下放置後再開始。系統將以最大音量播放 30 秒低頻音以排出積水或灰塵；若聲音仍顯沉悶，請重複執行。</string>
     <string name="clear_speaker_start">開始</string>
     <string name="clear_speaker_stop">停止</string>
+
+    <string name="color_adjust_title">色彩調整</string>
+    <string name="color_adjust_summary">微調螢幕的色彩平衡</string>
+    <string name="color_adjust_red_title">紅色增益</string>
+    <string name="color_adjust_green_title">綠色增益</string>
+    <string name="color_adjust_blue_title">藍色增益</string>
+    <string name="color_adjust_temperature_title">色溫</string>
+    <string name="color_adjust_temperature_summary">越低越暖，越高越冷</string>
+    <string name="color_adjust_saturation_title">飽和度</string>
+    <string name="color_adjust_contrast_title">對比度</string>
+    <string name="color_adjust_contrast_summary">以中灰點為中心調整對比度</string>
+    <string name="color_adjust_reset_title">重設為預設值</string>
+    <string name="color_adjust_reset_summary">將所有色彩調整滑桿重設為 100</string>
 </resources>

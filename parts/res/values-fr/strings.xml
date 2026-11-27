@@ -58,4 +58,17 @@
     <string name="clear_speaker_description">Placez le téléphone haut-parleur vers le bas puis démarrez. Un son grave est joué à volume maximal pendant 30 secondes pour expulser l’eau.</string>
     <string name="clear_speaker_start">Démarrer</string>
     <string name="clear_speaker_stop">Arrêter</string>
+
+    <string name="color_adjust_title">Réglage des couleurs</string>
+    <string name="color_adjust_summary">Ajuster finement la balance des couleurs de l\'écran</string>
+    <string name="color_adjust_red_title">Gain rouge</string>
+    <string name="color_adjust_green_title">Gain vert</string>
+    <string name="color_adjust_blue_title">Gain bleu</string>
+    <string name="color_adjust_temperature_title">Température de couleur</string>
+    <string name="color_adjust_temperature_summary">Plus bas est plus chaud, plus haut est plus froid</string>
+    <string name="color_adjust_saturation_title">Saturation</string>
+    <string name="color_adjust_contrast_title">Contraste</string>
+    <string name="color_adjust_contrast_summary">Appliqué autour du point gris moyen</string>
+    <string name="color_adjust_reset_title">Réinitialiser par défaut</string>
+    <string name="color_adjust_reset_summary">Remettre tous les curseurs de réglage des couleurs à 100</string>
 </resources>

@@ -60,4 +60,17 @@
     <string name="clear_speaker_description">请将手机扬声器朝下放置后点击开始。系统将以最大音量播放 30 秒低频声波以震出积水或灰尘；如声音仍发闷，可重复执行。</string>
     <string name="clear_speaker_start">开始</string>
     <string name="clear_speaker_stop">停止</string>
+
+    <string name="color_adjust_title">色彩调整</string>
+    <string name="color_adjust_summary">微调屏幕的色彩平衡</string>
+    <string name="color_adjust_red_title">红色增益</string>
+    <string name="color_adjust_green_title">绿色增益</string>
+    <string name="color_adjust_blue_title">蓝色增益</string>
+    <string name="color_adjust_temperature_title">色温</string>
+    <string name="color_adjust_temperature_summary">越低越暖，越高越冷</string>
+    <string name="color_adjust_saturation_title">饱和度</string>
+    <string name="color_adjust_contrast_title">对比度</string>
+    <string name="color_adjust_contrast_summary">以中灰点为中心调整对比度</string>
+    <string name="color_adjust_reset_title">恢复默认</string>
+    <string name="color_adjust_reset_summary">将所有色彩调整滑块重置为 100</string>
 </resources>
