@@ -23,10 +23,8 @@
 #include <cerrno>
 #include <condition_variable>
 #include <cstring>
-#include <fstream>
 #include <memory>
 #include <mutex>
-#include <sstream>
 #include <string>
 #include <thread>
 
@@ -43,17 +41,6 @@ namespace {
 // on the sensor area.
 constexpr const char* kInputDir = "/dev/input";
 constexpr const char* kTouchscreenName = "Xiaomi_Touch_Input_0";
-
-template <typename T>
-static void set(const std::string& path, const T& value) {
-    std::ofstream file(path);
-    file << value;
-}
-
-static void traceResolver(const std::string& message) {
-    std::ofstream trace("/data/local/tmp/udfps-resolver.log", std::ios::app);
-    trace << message << '\n';
-}
 
 std::string findTouchscreen() {
     std::unique_ptr<DIR, decltype(&closedir)> dir(opendir(kInputDir), closedir);
@@ -127,12 +114,9 @@ class SM8750UdfpsHandler : public UdfpsHandler {
             return;
         }
 
-        {
-            std::lock_guard lock(mCommandMutex);
-            mFingerDown = true;
-            mPressId++;
-            pressChanged();
-        }
+        std::lock_guard lock(mCommandMutex);
+        mFingerDown = true;
+        mPressId++;
 
         // QFP's native pointer API consumes the touch axes and derives a contact
         // area from them. The Xiaomi extCmd compatibility path only forwards X/Y
@@ -141,21 +125,18 @@ class SM8750UdfpsHandler : public UdfpsHandler {
         refreshQfpServiceWrapper();
         if (mQfpServiceWrapper && mQfpOnPointerDown) {
             mQfpOnPointerDown(mQfpServiceWrapper, 0, x, y, minor, major);
-            return;
-        }
-
-        if (mDevice->onPointerDown) {
+        } else if (mDevice->onPointerDown) {
             mDevice->onPointerDown(mDevice, 0, x, y, minor, major);
-            return;
-        }
-
-        if (!mDevice->extCmd) {
+        } else if (mDevice->extCmd) {
+            mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_X, x);
+            mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_Y, y);
+            mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_STATUS, PARAM_FOD_PRESSED);
+        } else {
             LOG(ERROR) << __func__ << ": fingerprint HAL pointer APIs are unavailable";
+            mFingerDown = false;
             return;
         }
-        mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_X, x);
-        mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_Y, y);
-        mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_STATUS, PARAM_FOD_PRESSED);
+        pressChanged();
     }
 
     void onFingerUp() {
@@ -167,26 +148,6 @@ class SM8750UdfpsHandler : public UdfpsHandler {
 
         std::lock_guard lock(mCommandMutex);
         release();
-    }
-
-        refreshQfpServiceWrapper();
-        if (mQfpServiceWrapper && mQfpOnPointerUp) {
-            mQfpOnPointerUp(mQfpServiceWrapper, 0);
-            return;
-        }
-
-        if (mDevice->onPointerUp) {
-            mDevice->onPointerUp(mDevice, 0);
-            return;
-        }
-
-        if (!mDevice->extCmd) {
-            LOG(ERROR) << __func__ << ": fingerprint HAL pointer APIs are unavailable";
-            return;
-        }
-        mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_X, 0);
-        mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_Y, 0);
-        mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_STATUS, PARAM_FOD_RELEASED);
     }
 
     void onAcquired(int32_t result, int32_t vendorCode) {
@@ -271,9 +232,7 @@ class SM8750UdfpsHandler : public UdfpsHandler {
                 LOG(WARNING) << "Touchscreen does not report BTN_TOUCH; not watching releases";
                 fd.reset();
                 mTouchscreenPath.clear();
-                while (mTouchscreenPath.empty() && mFingerDown) {
-                    waitForPressEnd(pressId);
-                }
+                waitForPressEnd(pressId);
                 continue;
             }
             if (fd < 0) {
@@ -352,9 +311,7 @@ class SM8750UdfpsHandler : public UdfpsHandler {
     }
 
     void initQfpNativePointerApi() {
-        traceResolver("initQfpNativePointerApi: enter");
         if (!mDevice || !mDevice->extCmd) {
-            traceResolver("initQfpNativePointerApi: missing device/extCmd");
             return;
         }
 
@@ -362,16 +319,12 @@ class SM8750UdfpsHandler : public UdfpsHandler {
         if (!dladdr(reinterpret_cast<void*>(mDevice->extCmd), &extCmdInfo) ||
             !extCmdInfo.dli_fbase || !extCmdInfo.dli_fname) {
             LOG(WARNING) << __func__ << ": cannot identify the loaded fingerprint HAL";
-            traceResolver("initQfpNativePointerApi: dladdr failed");
             return;
         }
-
-        traceResolver(std::string("initQfpNativePointerApi: HAL=") + extCmdInfo.dli_fname);
 
         void* handle = dlopen(extCmdInfo.dli_fname, RTLD_NOW | RTLD_NOLOAD);
         if (!handle) {
             LOG(WARNING) << __func__ << ": cannot open " << extCmdInfo.dli_fname;
-            traceResolver(std::string("initQfpNativePointerApi: dlopen failed: ") + dlerror());
             return;
         }
 
@@ -384,11 +337,6 @@ class SM8750UdfpsHandler : public UdfpsHandler {
         const auto extCmdOffset = reinterpret_cast<uintptr_t>(mDevice->extCmd) - base;
         const auto downOffset = reinterpret_cast<uintptr_t>(onPointerDown) - base;
         const auto upOffset = reinterpret_cast<uintptr_t>(onPointerUp) - base;
-
-        std::ostringstream offsets;
-        offsets << "initQfpNativePointerApi: offsets ext=0x" << std::hex << extCmdOffset
-                << " down=0x" << downOffset << " up=0x" << upOffset;
-        traceResolver(offsets.str());
 
         // fingerprint.qcom_us.default from haotian OS3.0.302.0 keeps the
         // QfpServiceWrapper shared_ptr in a file-local global. Its legacy HMI
@@ -405,7 +353,6 @@ class SM8750UdfpsHandler : public UdfpsHandler {
                          << " extCmd=0x" << std::hex << extCmdOffset << " down=0x" << downOffset
                          << " up=0x" << upOffset;
             dlclose(handle);
-            traceResolver("initQfpNativePointerApi: layout rejected");
             return;
         }
 
@@ -419,17 +366,15 @@ class SM8750UdfpsHandler : public UdfpsHandler {
             // after this handler's init() has already run. Keep the validated
             // entry points and resolve the object lazily on the first touch.
             LOG(INFO) << __func__ << ": QfpServiceWrapper resolution deferred";
-            traceResolver("initQfpNativePointerApi: wrapper resolution deferred");
             return;
         }
         LOG(INFO) << __func__ << ": enabled QFP native pointer API";
-        traceResolver("initQfpNativePointerApi: enabled");
     }
 
     void refreshQfpServiceWrapper() {
         if (!mQfpServiceWrapper && mQfpServiceWrapperSlot && *mQfpServiceWrapperSlot) {
             mQfpServiceWrapper = *mQfpServiceWrapperSlot;
-            traceResolver("refreshQfpServiceWrapper: enabled");
+            LOG(INFO) << __func__ << ": enabled QFP native pointer API";
         }
     }
 
