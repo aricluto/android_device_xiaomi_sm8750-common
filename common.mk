@@ -315,6 +315,7 @@ PRODUCT_PACKAGES += \
     init.qcom.rc \
     init.target.rc \
     init.xiaomi.rc \
+    system_dlkm_modprobe.sh \
     ueventd.qcom.rc
 
 PRODUCT_COPY_FILES += \
