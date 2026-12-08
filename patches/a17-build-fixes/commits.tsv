@@ -8,8 +8,6 @@ device/xiaomi/haotian-miuicamera	103d98f	haotian-miuicamera: pre-grant runtime p
 external/google-highway	dff4df72	haotian bring-up 2026-11-23: build fixes (include/kernel-UAPI/linkage)
 external/skia	0887089d8e	haotian bring-up 2026-11-23: build fixes (include/kernel-UAPI/linkage)
 external/XMP-Toolkit-SDK	17fa361	haotian bring-up 2026-11-23: build fixes (include/kernel-UAPI/linkage)
-frameworks/av	6433e4210b	haotian bring-up: MiuiCamera IMPLEMENTATION_DEFINED bypass & clientName vendor tag
-frameworks/base	d899eac4a1a6	haotian bring-up: guard null mLineageNotificationLights in updateLightsLocked
 frameworks/libs/binary_translation	5f00e13c	haotian bring-up 2026-11-23: build fixes (include/kernel-UAPI/linkage)
 frameworks/minikin	d3ab877	haotian bring-up 2026-11-23: build fixes (include/kernel-UAPI/linkage)
 frameworks/native	209f5c5c40	haotian bring-up: don't protect client target for protected camera layers
