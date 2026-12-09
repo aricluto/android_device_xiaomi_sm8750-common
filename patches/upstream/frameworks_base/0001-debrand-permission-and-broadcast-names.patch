@@ -1,0 +1,333 @@
+diff --git a/core/res/AndroidManifest.xml b/core/res/AndroidManifest.xml
+index 7c33ce757..cd0c795e0 100644
+--- a/core/res/AndroidManifest.xml
++++ b/core/res/AndroidManifest.xml
+@@ -10622,18 +10622,18 @@
+         android:label="@string/device_policy_manager_service"/>
+ 
+     <!-- LineageHardware -->
+-    <protected-broadcast android:name="lineageos.intent.action.INITIALIZE_LINEAGE_HARDWARE" />
++    <protected-broadcast android:name="com.xiaomi.intent.action.INITIALIZE_HARDWARE" />
+ 
+     <!-- Live display -->
+     <protected-broadcast android:name="lineageos.platform.intent.action.UPDATE_TWILIGHT_STATE" />
+-    <protected-broadcast android:name="lineageos.intent.action.INITIALIZE_LIVEDISPLAY" />
++    <protected-broadcast android:name="com.xiaomi.intent.action.INITIALIZE_LIVEDISPLAY" />
+ 
+     <!-- @hide -->
+-    <permission android:name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS"
++    <permission android:name="com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS"
+                 android:protectionLevel="signature|privileged" />
+ 
+     <!-- @hide  -->
+-    <permission android:name="lineageos.permission.MANAGE_LIVEDISPLAY"
++    <permission android:name="com.xiaomi.permission.MANAGE_LIVEDISPLAY"
+                 android:protectionLevel="signature|privileged" />
+ 
+     <application android:process="system"
+diff --git a/data/etc/com.android.settings.xml b/data/etc/com.android.settings.xml
+index 44412cce3..dcfa29070 100644
+--- a/data/etc/com.android.settings.xml
++++ b/data/etc/com.android.settings.xml
+@@ -75,6 +75,6 @@
+         <permission name="android.permission.SET_BIOMETRIC_DIALOG_ADVANCED" />
+         <permission name="android.permission.MANAGE_SAFETY_CENTER" />
+         <permission name="android.permission.CONTROL_SIM_AUTO_PIN_MANAGEMENT"/>
+-        <permission name="lineageos.permission.MANAGE_LIVEDISPLAY"/>
++        <permission name="com.xiaomi.permission.MANAGE_LIVEDISPLAY"/>
+     </privapp-permissions>
+ </permissions>
+diff --git a/data/etc/com.android.systemui.xml b/data/etc/com.android.systemui.xml
+index 9ee9a9d0c..45fcb1618 100644
+--- a/data/etc/com.android.systemui.xml
++++ b/data/etc/com.android.systemui.xml
+@@ -98,7 +98,7 @@
+         <permission name="android.permission.READ_SEARCH_INDEXABLES" />
+         <permission name="android.permission.ACCESS_AMBIENT_CONTEXT_EVENT"/>
+         <permission name="android.permission.MODIFY_DEFAULT_AUDIO_EFFECTS" />
+-        <permission name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS"/>
++        <permission name="com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS"/>
+         <permission name="android.permission.CONTROL_UI_TRACING" />
+         <permission name="android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
+         <permission name="android.permission.OVERRIDE_SYSTEM_KEY_BEHAVIOR_IN_FOCUSED_WINDOW"/>
+diff --git a/services/core/java/com/android/server/lineage/LineageHardwareService.java b/services/core/java/com/android/server/lineage/LineageHardwareService.java
+index c5e8d03cb..668f5ef40 100644
+--- a/services/core/java/com/android/server/lineage/LineageHardwareService.java
++++ b/services/core/java/com/android/server/lineage/LineageHardwareService.java
+@@ -340,10 +340,10 @@ public class LineageHardwareService extends SystemService {
+     @Override
+     public void onBootPhase(int phase) {
+         if (phase == PHASE_BOOT_COMPLETED) {
+-            Intent intent = new Intent("lineageos.intent.action.INITIALIZE_LINEAGE_HARDWARE");
++            Intent intent = new Intent("com.xiaomi.intent.action.INITIALIZE_HARDWARE");
+             intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
+             mContext.sendBroadcastAsUser(intent, UserHandle.ALL,
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS");
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS");
+         }
+     }
+ 
+@@ -360,14 +360,14 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public int getSupportedFeatures() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             return mLineageHwImpl.getSupportedFeatures();
+         }
+ 
+         @Override
+         public boolean get(int feature) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(feature)) {
+                 Log.e(TAG, "feature " + feature + " is not supported");
+                 return false;
+@@ -378,7 +378,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean set(int feature, boolean enable) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(feature)) {
+                 Log.e(TAG, "feature " + feature + " is not supported");
+                 return false;
+@@ -389,7 +389,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public int[] getDisplayColorCalibration() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION)) {
+                 Log.e(TAG, "Display color calibration is not supported");
+                 return null;
+@@ -400,7 +400,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean setDisplayColorCalibration(int[] rgb) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_COLOR_CALIBRATION)) {
+                 Log.e(TAG, "Display color calibration is not supported");
+                 return false;
+@@ -415,7 +415,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean requireAdaptiveBacklightForSunlightEnhancement() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT)) {
+                 Log.e(TAG, "Sunlight enhancement is not supported");
+                 return false;
+@@ -426,7 +426,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean isSunlightEnhancementSelfManaged() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(LineageHardwareManager.FEATURE_SUNLIGHT_ENHANCEMENT)) {
+                 Log.e(TAG, "Sunlight enhancement is not supported");
+                 return false;
+@@ -437,7 +437,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public DisplayMode[] getDisplayModes() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_MODES)) {
+                 Log.e(TAG, "Display modes are not supported");
+                 return null;
+@@ -448,7 +448,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public DisplayMode getCurrentDisplayMode() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_MODES)) {
+                 Log.e(TAG, "Display modes are not supported");
+                 return null;
+@@ -459,7 +459,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public DisplayMode getDefaultDisplayMode() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_MODES)) {
+                 Log.e(TAG, "Display modes are not supported");
+                 return null;
+@@ -470,7 +470,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean setDisplayMode(DisplayMode mode, boolean makeDefault) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (!isSupported(LineageHardwareManager.FEATURE_DISPLAY_MODES)) {
+                 Log.e(TAG, "Display modes are not supported");
+                 return false;
+@@ -481,7 +481,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public int getColorBalanceMin() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (isSupported(LineageHardwareManager.FEATURE_COLOR_BALANCE)) {
+                 return mLineageHwImpl.getColorBalanceMin();
+             }
+@@ -491,7 +491,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public int getColorBalanceMax() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (isSupported(LineageHardwareManager.FEATURE_COLOR_BALANCE)) {
+                 return mLineageHwImpl.getColorBalanceMax();
+             }
+@@ -501,7 +501,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public int getColorBalance() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (isSupported(LineageHardwareManager.FEATURE_COLOR_BALANCE)) {
+                 return mLineageHwImpl.getColorBalance();
+             }
+@@ -511,7 +511,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean setColorBalance(int value) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (isSupported(LineageHardwareManager.FEATURE_COLOR_BALANCE)) {
+                 return mLineageHwImpl.setColorBalance(value);
+             }
+@@ -521,7 +521,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public HSIC getPictureAdjustment() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (isSupported(LineageHardwareManager.FEATURE_PICTURE_ADJUSTMENT)) {
+                 return mLineageHwImpl.getPictureAdjustment();
+             }
+@@ -531,7 +531,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public HSIC getDefaultPictureAdjustment() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (isSupported(LineageHardwareManager.FEATURE_PICTURE_ADJUSTMENT)) {
+                 return mLineageHwImpl.getDefaultPictureAdjustment();
+             }
+@@ -541,7 +541,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public boolean setPictureAdjustment(HSIC hsic) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (isSupported(LineageHardwareManager.FEATURE_PICTURE_ADJUSTMENT) && hsic != null) {
+                 return mLineageHwImpl.setPictureAdjustment(hsic);
+             }
+@@ -551,7 +551,7 @@ public class LineageHardwareService extends SystemService {
+         @Override
+         public float[] getPictureAdjustmentRanges() {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.HARDWARE_ABSTRACTION_ACCESS", null);
++                    "com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS", null);
+             if (isSupported(LineageHardwareManager.FEATURE_PICTURE_ADJUSTMENT)) {
+                 final List<Range<Float>> r = mLineageHwImpl.getPictureAdjustmentRanges();
+                 return new float[] {
+diff --git a/services/core/java/com/android/server/lineage/display/LiveDisplayService.java b/services/core/java/com/android/server/lineage/display/LiveDisplayService.java
+index 1b611406d..64d836286 100644
+--- a/services/core/java/com/android/server/lineage/display/LiveDisplayService.java
++++ b/services/core/java/com/android/server/lineage/display/LiveDisplayService.java
+@@ -208,7 +208,7 @@ public class LiveDisplayService extends SystemService {
+ 
+             updateFeatures(ALL_CHANGED);
+ 
+-            Intent intent = new Intent("lineageos.intent.action.INITIALIZE_LIVEDISPLAY");
++            Intent intent = new Intent("com.xiaomi.intent.action.INITIALIZE_LIVEDISPLAY");
+             intent.setPackage("com.android.systemui");
+             mContext.sendBroadcastAsUser(intent, UserHandle.SYSTEM);
+         }
+@@ -244,7 +244,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setMode(int mode) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "com.xiaomi.permission.MANAGE_LIVEDISPLAY", null);
+             if (!mConfig.hasModeSupport()) {
+                 return false;
+             }
+@@ -259,7 +259,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setColorAdjustment(float[] adj) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "com.xiaomi.permission.MANAGE_LIVEDISPLAY", null);
+             return mDHC.setColorAdjustment(adj);
+         }
+ 
+@@ -271,7 +271,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public  boolean setAutoContrastEnabled(boolean enabled) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "com.xiaomi.permission.MANAGE_LIVEDISPLAY", null);
+             return mDHC.setAutoContrastEnabled(enabled);
+         }
+ 
+@@ -283,7 +283,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setCABCEnabled(boolean enabled) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "com.xiaomi.permission.MANAGE_LIVEDISPLAY", null);
+             return mDHC.setCABCEnabled(enabled);
+         }
+ 
+@@ -295,7 +295,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setColorEnhancementEnabled(boolean enabled) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "com.xiaomi.permission.MANAGE_LIVEDISPLAY", null);
+             return mDHC.setColorEnhancementEnabled(enabled);
+         }
+ 
+@@ -307,7 +307,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setAutomaticOutdoorModeEnabled(boolean enabled) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "com.xiaomi.permission.MANAGE_LIVEDISPLAY", null);
+             return mOMC.setAutomaticOutdoorModeEnabled(enabled);
+         }
+ 
+@@ -319,7 +319,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setDayColorTemperature(int temperature) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "com.xiaomi.permission.MANAGE_LIVEDISPLAY", null);
+             mCTC.setDayColorTemperature(temperature);
+             return true;
+         }
+@@ -332,7 +332,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setNightColorTemperature(int temperature) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "com.xiaomi.permission.MANAGE_LIVEDISPLAY", null);
+             mCTC.setNightColorTemperature(temperature);
+             return true;
+         }
+@@ -380,7 +380,7 @@ public class LiveDisplayService extends SystemService {
+         @Override
+         public boolean setAntiFlickerEnabled(boolean enabled) {
+             mContext.enforceCallingOrSelfPermission(
+-                    "lineageos.permission.MANAGE_LIVEDISPLAY", null);
++                    "com.xiaomi.permission.MANAGE_LIVEDISPLAY", null);
+             return mDHC.setAntiFlickerEnabled(enabled);
+         }
+     };

@@ -1,0 +1,26 @@
+diff --git a/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt b/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt
+index c6ec317..9d2d87d 100644
+--- a/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt
++++ b/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt
+@@ -51,7 +51,7 @@ class DarkModeBlackThemePreference(context: Context, private val darkModeStorage
+     fun isAvailable(context: Context): Boolean {
+         return try {
+             context.packageManager.getPackageInfo(
+-                "org.lineageos.overlay.customization.blacktheme",
++                "com.xiaomi.overlay.customization.blacktheme",
+                 0,
+             )
+             true
+diff --git a/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java b/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java
+index e41ea52..dfe590f 100644
+--- a/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java
++++ b/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java
+@@ -48,7 +48,7 @@ public class ChargingControlPreferenceController extends BasePreferenceControlle
+ 
+     @Override
+     public int getAvailabilityStatus() {
+-        String rService =  "lineagehealth";
++        String rService =  "xiaomihealth";
+         boolean negated = isNegated(rService);
+         if (negated) {
+            rService = rService.substring(1);

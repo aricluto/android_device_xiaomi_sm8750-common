@@ -1,0 +1,13 @@
+diff --git a/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml b/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml
+index 9d0b75d..f3a9a12 100644
+--- a/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml
++++ b/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml
+@@ -22,7 +22,7 @@
+     <string-array name="config_pluginAllowlist" translatable="false">
+         <item>com.android.systemui</item>
+         <item>com.android.systemui.plugin.globalactions.wallet</item>
+-        <item>org.lineageos.settings.device</item>
++        <item>com.xiaomi.sm8750.parts</item>
+     </string-array>
+ 
+     <!-- Icons that don't show in a collapsed non-keyguard statusbar -->

@@ -1,0 +1,70 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 0f236a1..4408221 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -21,11 +21,11 @@
+     <uses-sdk
+         android:minSdkVersion="27" />
+ 
+-    <permission android:name="lineageos.permission.MANAGE_REMOTE_PREFERENCES"
++    <permission android:name="com.xiaomi.permission.MANAGE_REMOTE_PREFERENCES"
+                 android:protectionLevel="signature|privileged" />
+ 
+-    <protected-broadcast android:name="lineageos.intent.action.UPDATE_PREFERENCE" />
+-    <protected-broadcast android:name="lineageos.intent.action.REFRESH_PREFERENCE" />
++    <protected-broadcast android:name="com.xiaomi.intent.action.UPDATE_PREFERENCE" />
++    <protected-broadcast android:name="com.xiaomi.intent.action.REFRESH_PREFERENCE" />
+ 
+ 
+ </manifest>
+diff --git a/src/com/android/settings/custom/preference/RemotePreference.java b/src/com/android/settings/custom/preference/RemotePreference.java
+index e783681..727f031 100644
+--- a/src/com/android/settings/custom/preference/RemotePreference.java
++++ b/src/com/android/settings/custom/preference/RemotePreference.java
+@@ -65,10 +65,10 @@ public class RemotePreference extends SelfRemovingPreference
+     private static final boolean DEBUG = Log.isLoggable(TAG, Log.VERBOSE);
+ 
+     public static final String ACTION_REFRESH_PREFERENCE =
+-            "lineageos.intent.action.REFRESH_PREFERENCE";
++            "com.xiaomi.intent.action.REFRESH_PREFERENCE";
+ 
+     public static final String ACTION_UPDATE_PREFERENCE =
+-            "lineageos.intent.action.UPDATE_PREFERENCE";
++            "com.xiaomi.intent.action.UPDATE_PREFERENCE";
+ 
+     public static final String META_REMOTE_RECEIVER =
+             "com.android.settings.summary.receiver";
+diff --git a/src/com/android/settings/custom/preference/RemotePreferenceManager.java b/src/com/android/settings/custom/preference/RemotePreferenceManager.java
+index d5a684f..9bb68ff 100644
+--- a/src/com/android/settings/custom/preference/RemotePreferenceManager.java
++++ b/src/com/android/settings/custom/preference/RemotePreferenceManager.java
+@@ -99,7 +99,7 @@ public class RemotePreferenceManager {
+                         mHandler = new Handler(mThread.getLooper());
+                         mContext.registerReceiver(mListener,
+                                 new IntentFilter(ACTION_REFRESH_PREFERENCE),
+-                                "lineageos.permission.MANAGE_REMOTE_PREFERENCES", mHandler);
++                                "com.xiaomi.permission.MANAGE_REMOTE_PREFERENCES", mHandler);
+                     }
+                 }
+                 cbs.add(pref);
+@@ -130,7 +130,7 @@ public class RemotePreferenceManager {
+                 return;
+             }
+             mContext.sendOrderedBroadcastAsUser(i, UserHandle.CURRENT,
+-                    "lineageos.permission.MANAGE_REMOTE_PREFERENCES",
++                    "com.xiaomi.permission.MANAGE_REMOTE_PREFERENCES",
+                     mListener, mHandler, Activity.RESULT_OK, null, null);
+         }
+     }
+diff --git a/src/com/android/settings/custom/preference/RemotePreferenceUpdater.java b/src/com/android/settings/custom/preference/RemotePreferenceUpdater.java
+index f47351f..8e66f65 100644
+--- a/src/com/android/settings/custom/preference/RemotePreferenceUpdater.java
++++ b/src/com/android/settings/custom/preference/RemotePreferenceUpdater.java
+@@ -122,6 +122,6 @@ public class RemotePreferenceUpdater extends BroadcastReceiver {
+         if (DEBUG) Log.d(TAG, "notifyChanged: key=" + key +
+                    " target=" + Objects.toString(getTargetIntent(context, key)));
+         context.sendBroadcastAsUser(getTargetIntent(context, key),
+-                UserHandle.CURRENT, "lineageos.permission.MANAGE_REMOTE_PREFERENCES");
++                UserHandle.CURRENT, "com.xiaomi.permission.MANAGE_REMOTE_PREFERENCES");
+     }
+ }

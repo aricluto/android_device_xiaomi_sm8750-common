@@ -1,0 +1,25 @@
+diff --git a/common/private/seapp_contexts b/common/private/seapp_contexts
+index b97c8ec..70b3aa9 100644
+--- a/common/private/seapp_contexts
++++ b/common/private/seapp_contexts
+@@ -2,5 +2,3 @@
+ user=_app isPrivApp=true seinfo=mediashell domain=mediashell_app name=com.google.android.apps.mediashell type=privapp_data_file levelFrom=all
+ user=_app isPrivApp=true seinfo=mediashell domain=mediashell_app name=com.google.android.apps.mediashell:* type=privapp_data_file levelFrom=all
+ 
+-# Updater
+-user=_app isPrivApp=true seinfo=platform name=org.lineageos.updater domain=updater_app type=app_data_file levelFrom=user
+diff --git a/common/private/service_contexts b/common/private/service_contexts
+index eee1784..cc30237 100644
+--- a/common/private/service_contexts
++++ b/common/private/service_contexts
+@@ -1,7 +1,7 @@
+ lineageglobalactions                      u:object_r:lineage_globalactions_service:s0
+-lineagehardware                           u:object_r:lineage_hardware_service:s0
+-lineagehealth                             u:object_r:lineage_health_interface_service:s0
+-lineagelivedisplay                        u:object_r:lineage_livedisplay_service:s0
++xiaomihardware                            u:object_r:lineage_hardware_service:s0
++xiaomihealth                              u:object_r:lineage_health_interface_service:s0
++xiaomilivedisplay                         u:object_r:lineage_livedisplay_service:s0
+ lineagesensitivephone                     u:object_r:lineage_sensitive_phone_numbers_service:s0
+ lineagetrust                              u:object_r:lineage_trust_service:s0
+ profile                                   u:object_r:lineage_profile_service:s0

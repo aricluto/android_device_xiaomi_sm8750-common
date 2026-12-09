@@ -1,0 +1,55 @@
+diff --git a/core/java/com/android/internal/lineage/app/LineageContextConstants.java b/core/java/com/android/internal/lineage/app/LineageContextConstants.java
+index 13a9d0793..7729d88de 100644
+--- a/core/java/com/android/internal/lineage/app/LineageContextConstants.java
++++ b/core/java/com/android/internal/lineage/app/LineageContextConstants.java
+@@ -41,14 +41,14 @@ public final class LineageContextConstants {
+      *
+      * @hide
+      */
+-    public static final String LINEAGE_HARDWARE_SERVICE = "lineagehardware";
++    public static final String LINEAGE_HARDWARE_SERVICE = "xiaomihardware";
+ 
+     /**
+      * Manages display color adjustments
+      *
+      * @hide
+      */
+-    public static final String LINEAGE_LIVEDISPLAY_SERVICE = "lineagelivedisplay";
++    public static final String LINEAGE_LIVEDISPLAY_SERVICE = "xiaomilivedisplay";
+ 
+     /**
+      * Use with {@link android.content.Context#getSystemService} to retrieve a
+@@ -59,6 +59,6 @@ public final class LineageContextConstants {
+      *
+      * @hide
+      */
+-    public static final String LINEAGE_HEALTH_INTERFACE = "lineagehealth";
++    public static final String LINEAGE_HEALTH_INTERFACE = "xiaomihealth";
+ 
+ }
+diff --git a/packages/SystemUI/CustomManifest.xml b/packages/SystemUI/CustomManifest.xml
+index 463b2ca27..0f7d39463 100644
+--- a/packages/SystemUI/CustomManifest.xml
++++ b/packages/SystemUI/CustomManifest.xml
+@@ -23,7 +23,7 @@
+     <uses-permission android:name="android.permission.MAINLINE_NETWORK_STACK" />
+     <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
+     <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
+-    <uses-permission android:name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS" />
++    <uses-permission android:name="com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS" />
+ 
+     <!-- SystemUI Tuner -->
+     <application>
+diff --git a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java
+index fe928c381..61fd3e9a4 100644
+--- a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java
++++ b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java
+@@ -68,7 +68,7 @@ public class ThemeOverlayApplier implements Dumpable {
+     static final String SYSUI_PACKAGE = "com.android.systemui";
+ 
+     static final String OVERLAY_BLACK_THEME =
+-            "org.lineageos.overlay.customization.blacktheme";
++            "com.xiaomi.overlay.customization.blacktheme";
+ 
+     static final String OVERLAY_CATEGORY_DYNAMIC_COLOR =
+             "android.theme.customization.dynamic_color";

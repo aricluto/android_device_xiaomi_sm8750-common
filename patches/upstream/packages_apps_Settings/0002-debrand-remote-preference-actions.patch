@@ -1,0 +1,46 @@
+diff --git a/res/xml/gestures.xml b/res/xml/gestures.xml
+index 7af9679..281e239 100644
+--- a/res/xml/gestures.xml
++++ b/res/xml/gestures.xml
+@@ -129,7 +129,7 @@
+             android:title="@string/touchscreen_gesture_settings_title"
+             android:summary="@string/touchscreen_gesture_settings_summary"
+             settings:replacesKey="touchscreen_gesture_settings"
+-            settings:requiresAction="org.lineageos.settings.device.GESTURE_SETTINGS">
+-        <intent android:action="org.lineageos.settings.device.GESTURE_SETTINGS" />
++            settings:requiresAction="com.xiaomi.sm8750.parts.GESTURE_SETTINGS">
++        <intent android:action="com.xiaomi.sm8750.parts.GESTURE_SETTINGS" />
+     </com.android.settings.custom.preference.RemotePreference>
+ </PreferenceScreen>
+diff --git a/res/xml/physical_keyboard_settings.xml b/res/xml/physical_keyboard_settings.xml
+index d935eeb..59b8c72 100644
+--- a/res/xml/physical_keyboard_settings.xml
++++ b/res/xml/physical_keyboard_settings.xml
+@@ -83,9 +83,9 @@
+         <com.android.settings.custom.preference.RemotePreference
+             android:key="advanced_keyboard_settings"
+             android:title="@string/advanced_keyboard_settings_title"
+-            settings:requiresAction="org.lineageos.settings.device.ADVANCED_KEYBOARD_SETTINGS">
++            settings:requiresAction="com.xiaomi.sm8750.parts.ADVANCED_KEYBOARD_SETTINGS">
+             <intent
+-                android:action="org.lineageos.settings.device.ADVANCED_KEYBOARD_SETTINGS" />
++                android:action="com.xiaomi.sm8750.parts.ADVANCED_KEYBOARD_SETTINGS" />
+         </com.android.settings.custom.preference.RemotePreference>
+ 
+     </PreferenceCategory>
+diff --git a/res/xml/security_lockscreen_settings.xml b/res/xml/security_lockscreen_settings.xml
+index a68a7b0..81907ff 100644
+--- a/res/xml/security_lockscreen_settings.xml
++++ b/res/xml/security_lockscreen_settings.xml
+@@ -141,9 +141,9 @@
+         <com.android.settings.custom.preference.RemotePreference
+             android:key="doze_device_settings"
+             android:title="@string/ambient_display_screen_title"
+-            settings:requiresAction="org.lineageos.settings.device.DOZE_SETTINGS"
++            settings:requiresAction="com.xiaomi.sm8750.parts.DOZE_SETTINGS"
+             settings:replacesKey="ambient_display_notification">
+-            <intent android:action="org.lineageos.settings.device.DOZE_SETTINGS" />
++            <intent android:action="com.xiaomi.sm8750.parts.DOZE_SETTINGS" />
+         </com.android.settings.custom.preference.RemotePreference>
+ 
+     </PreferenceCategory>
