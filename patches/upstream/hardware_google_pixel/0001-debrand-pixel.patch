@@ -1,0 +1,23 @@
+diff --git a/lineage_health/device.mk b/lineage_health/device.mk
+index 28ca9d0..3cd622b 100644
+--- a/lineage_health/device.mk
++++ b/lineage_health/device.mk
+@@ -1,5 +1,5 @@
+ # Lineage Health
+ PRODUCT_PACKAGES += \
+-    vendor.lineage.health-service.default
++    vendor.xiaomi.hardware.health-service.default
+ 
+ BOARD_SEPOLICY_DIRS += hardware/google/pixel-sepolicy/lineage_health
+diff --git a/powershare/device.mk b/powershare/device.mk
+index e4f8544..6d736f0 100644
+--- a/powershare/device.mk
++++ b/powershare/device.mk
+@@ -2,6 +2,6 @@
+ $(call soong_config_set,lineage_powershare,powershare_path,/sys/class/power_supply/wireless/device/rtx)
+ 
+ PRODUCT_PACKAGES += \
+-    vendor.lineage.powershare-service.default
++    vendor.xiaomi.hardware.powershare-service.default
+ 
+ BOARD_SEPOLICY_DIRS += hardware/google/pixel-sepolicy/powershare

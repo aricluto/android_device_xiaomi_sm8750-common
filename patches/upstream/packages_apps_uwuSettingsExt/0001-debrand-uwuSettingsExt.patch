@@ -1,0 +1,54 @@
+diff --git a/res/values-zh-rCN/strings.xml b/res/values-zh-rCN/strings.xml
+index 07c3e46..96e36ed 100644
+--- a/res/values-zh-rCN/strings.xml
++++ b/res/values-zh-rCN/strings.xml
+@@ -245,7 +245,7 @@
+     <string name="clipboard_rule_error_pattern">请输入匹配正则</string>
+     <string name="clipboard_rule_error_invalid_pattern">正则表达式无效</string>
+     <string name="dialog_no_apps_found">未找到可启动的应用</string>
+-    <string name="default_music_app">org.lineageos.twelve</string>
++    <string name="default_music_app">com.android.music</string>
+     <string name="switch_sms_code_title">短信验证码提取</string>
+     <string name="switch_sms_code_desc">收到短信验证码时，显示可复制和填入的建议弹窗</string>
+     <string name="sms_code_rule_settings_title">验证码规则管理</string>
+diff --git a/res/values/strings.xml b/res/values/strings.xml
+index a544e39..23ea0c1 100644
+--- a/res/values/strings.xml
++++ b/res/values/strings.xml
+@@ -248,7 +248,7 @@
+     <string name="clipboard_rule_error_pattern">Enter a matching regular expression</string>
+     <string name="clipboard_rule_error_invalid_pattern">Invalid regular expression</string>
+     <string name="dialog_no_apps_found">No launchable apps found</string>
+-    <string name="default_music_app">org.lineageos.twelve</string>
++    <string name="default_music_app">com.android.music</string>
+     <string name="switch_sms_code_title">SMS Code Extraction</string>
+     <string name="switch_sms_code_desc">Show a verification code dialog with copy and fill-in actions</string>
+     <string name="sms_code_rule_settings_title">SMS Code Rule Management</string>
+diff --git a/src/org/uwuaosp/settingsext/interfaceui/PuiSystemIconController.kt b/src/org/uwuaosp/settingsext/interfaceui/PuiSystemIconController.kt
+index 472fcc2..c72e3ef 100644
+--- a/src/org/uwuaosp/settingsext/interfaceui/PuiSystemIconController.kt
++++ b/src/org/uwuaosp/settingsext/interfaceui/PuiSystemIconController.kt
+@@ -126,17 +126,17 @@ internal class PuiSystemIconController(context: Context) {
+                 "com.android.systemui.PUIThemeSystemUIScreenRecordeIcon",
+                 "com.android.systemui.PUIThemeSystemUIStatIcon",
+                 "com.android.systemui.PUIThemeVolumePanelIcon",
+-                "com.android.systemui.PUIThemedLineagesBrightIcon",
+-                "com.android.systemui.PUIThemedLineagesQuickPanelIcon",
+-                "com.android.systemui.PUIThemedLineagesRingIcon",
+-                "com.android.settings.PUIThemedLineagesSettingsIcon",
+-                "com.android.PUIThemedLineagesUSBAndroidIcons",
++                "com.android.systemui.PUIThemedSystemBrightIcon",
++                "com.android.systemui.PUIThemedSystemQuickPanelIcon",
++                "com.android.systemui.PUIThemedSystemRingIcon",
++                "com.android.settings.PUIThemedSystemSettingsIcon",
++                "com.android.PUIThemedSystemUSBAndroidIcons",
+                 "com.android.settings.PUIThemedNX1SettingsIcon",
+                 "com.android.systemui.PUIThemedQSIconCrd",
+                 "com.android.settings.PUIThemedSettingsIcon",
+                 "com.android.settings.PUIThemedSettingsIconBaklava",
+                 "com.android.settings.PUIThemedSettingsIconCrd",
+-                "com.android.launcher3.PUIThemedcrDroidHomeIcon",
++                "com.android.launcher3.PUIThemedLauncherIcon",
+                 "com.android.settings.PUIThemeduwuAOSPSettingsIcon",
+                 "org.uwuaosp.settingsext.PUIThemeuwuAOSPExpandSettingsIcon",
+                 "com.android.systemui.PUIThemeuwuAOSPSystemUIIcon",

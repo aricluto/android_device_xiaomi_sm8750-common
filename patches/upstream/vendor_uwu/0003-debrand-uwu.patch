@@ -1,0 +1,473 @@
+diff --git a/build/soong/Android.bp b/build/soong/Android.bp
+index c0b141e..7fe5b7e 100644
+--- a/build/soong/Android.bp
++++ b/build/soong/Android.bp
+@@ -87,10 +87,13 @@ uwu_generator {
+          "    popd; " +
+          "    gzip -d $(genDir)/kernel-uapi-headers.tar.gz; " +
+          "    tar -xf $(genDir)/kernel-uapi-headers.tar -C $(genDir); " +
+-         "else " +
++         "    vendor/uwu/build/tools/clean_headers.sh $(KERNEL_BUILD_OUT_PREFIX)$(genDir); " +
++         "elif [ -n \"$(TARGET_KERNEL_SOURCE)\" ]; then " +
+          "    $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) ARCH=$(KERNEL_ARCH) $(KERNEL_CROSS_COMPILE) headers_install; " +
+-         "fi; " +
+-         "vendor/uwu/build/tools/clean_headers.sh $(KERNEL_BUILD_OUT_PREFIX)$(genDir))",
++         "    vendor/uwu/build/tools/clean_headers.sh $(KERNEL_BUILD_OUT_PREFIX)$(genDir); " +
++         "else " +
++         "    mkdir -p $(genDir)/usr/include; " +
++         "fi)",
+ 
+     export_include_dirs: [
+         "usr/audio/include/uapi",
+diff --git a/config/common.mk b/config/common.mk
+index 9b63fad..e2de4e7 100644
+--- a/config/common.mk
++++ b/config/common.mk
+@@ -166,7 +166,7 @@ endif
+ 
+ # Pixel compatibility resources
+ PRODUCT_COPY_FILES += \
+-    vendor/uwu/config/permissions/privapp-permissions-lineagehw.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-lineagehw.xml \
++    vendor/uwu/config/permissions/privapp-permissions-uwuhw.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-uwuhw.xml \
+     vendor/uwu/prebuilt/common/etc/sysconfig/pixel_2016_exclusive.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/pixel_2016_exclusive.xml
+ 
+ PRODUCT_PACKAGE_OVERLAYS += \
+diff --git a/config/permissions/privapp-permissions-lineagehw.xml b/config/permissions/privapp-permissions-lineagehw.xml
+deleted file mode 100644
+index c944964..0000000
+--- a/config/permissions/privapp-permissions-lineagehw.xml
++++ /dev/null
+@@ -1,12 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<permissions>
+-    <privapp-permissions package="com.android.systemui">
+-        <permission name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS" />
+-        <permission name="lineageos.permission.MANAGE_LIVEDISPLAY" />
+-    </privapp-permissions>
+-
+-    <privapp-permissions package="com.android.settings">
+-        <permission name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS" />
+-        <permission name="lineageos.permission.MANAGE_LIVEDISPLAY" />
+-    </privapp-permissions>
+-</permissions>
+diff --git a/config/permissions/privapp-permissions-uwuhw.xml b/config/permissions/privapp-permissions-uwuhw.xml
+new file mode 100644
+index 0000000..249573b
+--- /dev/null
++++ b/config/permissions/privapp-permissions-uwuhw.xml
+@@ -0,0 +1,12 @@
++<?xml version="1.0" encoding="utf-8"?>
++<permissions>
++    <privapp-permissions package="com.android.systemui">
++        <permission name="com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS" />
++        <permission name="com.xiaomi.permission.MANAGE_LIVEDISPLAY" />
++    </privapp-permissions>
++
++    <privapp-permissions package="com.android.settings">
++        <permission name="com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS" />
++        <permission name="com.xiaomi.permission.MANAGE_LIVEDISPLAY" />
++    </privapp-permissions>
++</permissions>
+diff --git a/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml b/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml
+index 9d0b75d..f3a9a12 100644
+--- a/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml
++++ b/overlay/common/frameworks/base/packages/SystemUI/res/values/config.xml
+@@ -22,7 +22,7 @@
+     <string-array name="config_pluginAllowlist" translatable="false">
+         <item>com.android.systemui</item>
+         <item>com.android.systemui.plugin.globalactions.wallet</item>
+-        <item>org.lineageos.settings.device</item>
++        <item>com.xiaomi.sm8750.parts</item>
+     </string-array>
+ 
+     <!-- Icons that don't show in a collapsed non-keyguard statusbar -->
+diff --git a/overlay/rro_packages/PUI/Android.bp b/overlay/rro_packages/PUI/Android.bp
+index 7cd09e5..20bc04b 100644
+--- a/overlay/rro_packages/PUI/Android.bp
++++ b/overlay/rro_packages/PUI/Android.bp
+@@ -263,41 +263,41 @@ runtime_resource_overlay {
+ }
+ 
+ runtime_resource_overlay {
+-    name: "PuiSystemIcon_PUIThemedLineagesBrightIcon",
+-    manifest: "overlays/PUIThemedLineagesBrightIcon/AndroidManifest.xml",
+-    resource_dirs: ["overlays/PUIThemedLineagesBrightIcon/res"],
++    name: "PuiSystemIcon_PUIThemedSystemBrightIcon",
++    manifest: "overlays/PUIThemedSystemBrightIcon/AndroidManifest.xml",
++    resource_dirs: ["overlays/PUIThemedSystemBrightIcon/res"],
+     certificate: "platform",
+     product_specific: true,
+ }
+ 
+ runtime_resource_overlay {
+-    name: "PuiSystemIcon_PUIThemedLineagesQuickPanelIcon",
+-    manifest: "overlays/PUIThemedLineagesQuickPanelIcon/AndroidManifest.xml",
+-    resource_dirs: ["overlays/PUIThemedLineagesQuickPanelIcon/res"],
++    name: "PuiSystemIcon_PUIThemedSystemQuickPanelIcon",
++    manifest: "overlays/PUIThemedSystemQuickPanelIcon/AndroidManifest.xml",
++    resource_dirs: ["overlays/PUIThemedSystemQuickPanelIcon/res"],
+     certificate: "platform",
+     product_specific: true,
+ }
+ 
+ runtime_resource_overlay {
+-    name: "PuiSystemIcon_PUIThemedLineagesRingIcon",
+-    manifest: "overlays/PUIThemedLineagesRingIcon/AndroidManifest.xml",
+-    resource_dirs: ["overlays/PUIThemedLineagesRingIcon/res"],
++    name: "PuiSystemIcon_PUIThemedSystemRingIcon",
++    manifest: "overlays/PUIThemedSystemRingIcon/AndroidManifest.xml",
++    resource_dirs: ["overlays/PUIThemedSystemRingIcon/res"],
+     certificate: "platform",
+     product_specific: true,
+ }
+ 
+ runtime_resource_overlay {
+-    name: "PuiSystemIcon_PUIThemedLineagesSettingsIcon",
+-    manifest: "overlays/PUIThemedLineagesSettingsIcon/AndroidManifest.xml",
+-    resource_dirs: ["overlays/PUIThemedLineagesSettingsIcon/res"],
++    name: "PuiSystemIcon_PUIThemedSystemSettingsIcon",
++    manifest: "overlays/PUIThemedSystemSettingsIcon/AndroidManifest.xml",
++    resource_dirs: ["overlays/PUIThemedSystemSettingsIcon/res"],
+     certificate: "platform",
+     product_specific: true,
+ }
+ 
+ runtime_resource_overlay {
+-    name: "PuiSystemIcon_PUIThemedLineagesUSBAndroidIcons",
+-    manifest: "overlays/PUIThemedLineagesUSBAndroidIcons/AndroidManifest.xml",
+-    resource_dirs: ["overlays/PUIThemedLineagesUSBAndroidIcons/res"],
++    name: "PuiSystemIcon_PUIThemedSystemUSBAndroidIcons",
++    manifest: "overlays/PUIThemedSystemUSBAndroidIcons/AndroidManifest.xml",
++    resource_dirs: ["overlays/PUIThemedSystemUSBAndroidIcons/res"],
+     certificate: "platform",
+     product_specific: true,
+ }
+@@ -343,9 +343,9 @@ runtime_resource_overlay {
+ }
+ 
+ runtime_resource_overlay {
+-    name: "PuiSystemIcon_PUIThemedcrDroidHomeIcon",
+-    manifest: "overlays/PUIThemedcrDroidHomeIcon/AndroidManifest.xml",
+-    resource_dirs: ["overlays/PUIThemedcrDroidHomeIcon/res"],
++    name: "PuiSystemIcon_PUIThemedLauncherIcon",
++    manifest: "overlays/PUIThemedLauncherIcon/AndroidManifest.xml",
++    resource_dirs: ["overlays/PUIThemedLauncherIcon/res"],
+     certificate: "platform",
+     product_specific: true,
+ }
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/AndroidManifest.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/AndroidManifest.xml
+similarity index 80%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/AndroidManifest.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/AndroidManifest.xml
+index 57b4625..d9c4841 100644
+--- a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/AndroidManifest.xml
++++ b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/AndroidManifest.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.launcher3.PUIThemedcrDroidHomeIcon">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.launcher3.PUIThemedLauncherIcon">
+     <application android:hasCode="false"/>
+     <overlay android:isStatic="false" android:priority="2000" android:targetPackage="com.android.launcher3"/>
+ </manifest>
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_ai_mode_color.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_ai_mode_color.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_ai_mode_color.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_ai_mode_color.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_ai_mode_themed.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_ai_mode_themed.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_ai_mode_themed.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_ai_mode_themed.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_allapps_search.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_allapps_search.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_allapps_search.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_allapps_search.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_clear_all.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_clear_all.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_clear_all.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_clear_all.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_clone_app_badge.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_clone_app_badge.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_clone_app_badge.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_clone_app_badge.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_close_option.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_close_option.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_close_option.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_close_option.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_close_work_edu.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_close_work_edu.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_close_work_edu.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_close_work_edu.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_empty_recents.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_empty_recents.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_empty_recents.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_empty_recents.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_hourglass.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_hourglass.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_hourglass.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_hourglass.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_hourglass_top.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_hourglass_top.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_hourglass_top.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_hourglass_top.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_info_no_shadow.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_info_no_shadow.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_info_no_shadow.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_info_no_shadow.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_kill_app.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_kill_app.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_kill_app.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_kill_app.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_lens.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_lens.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_lens.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_lens.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_lens_color.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_lens_color.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_lens_color.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_lens_color.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_lens_themed.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_lens_themed.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_lens_themed.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_lens_themed.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_mic_color.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_mic_color.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_mic_color.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_mic_color.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_mic_color_revamped.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_mic_color_revamped.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_mic_color_revamped.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_mic_color_revamped.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_mic_themed.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_mic_themed.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_mic_themed.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_mic_themed.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_mic_themed_revamped.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_mic_themed_revamped.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_mic_themed_revamped.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_mic_themed_revamped.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_screenshot.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_screenshot.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_screenshot.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_screenshot.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_split_horizontal.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_split_horizontal.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_split_horizontal.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_split_horizontal.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_split_vertical.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_split_vertical.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_split_vertical.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_split_vertical.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_uninstall_no_shadow.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_uninstall_no_shadow.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/ic_uninstall_no_shadow.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/ic_uninstall_no_shadow.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/settingslib_ic_info_outline_24.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/settingslib_ic_info_outline_24.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/drawable/settingslib_ic_info_outline_24.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/drawable/settingslib_ic_info_outline_24.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/values-night/colors.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/values-night/colors.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/values-night/colors.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/values-night/colors.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/values/colors.xml b/overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/values/colors.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedcrDroidHomeIcon/res/values/colors.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedLauncherIcon/res/values/colors.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesRingIcon/AndroidManifest.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemBrightIcon/AndroidManifest.xml
+similarity index 80%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesRingIcon/AndroidManifest.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemBrightIcon/AndroidManifest.xml
+index bd60eaf..6f49333 100644
+--- a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesRingIcon/AndroidManifest.xml
++++ b/overlay/rro_packages/PUI/overlays/PUIThemedSystemBrightIcon/AndroidManifest.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.systemui.PUIThemedLineagesRingIcon">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.systemui.PUIThemedSystemBrightIcon">
+     <application android:hasCode="false"/>
+     <overlay android:isStatic="false" android:priority="2000" android:targetPackage="com.android.systemui"/>
+ </manifest>
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesBrightIcon/res/drawable/ic_qs_brightness_auto_off.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemBrightIcon/res/drawable/ic_qs_brightness_auto_off.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesBrightIcon/res/drawable/ic_qs_brightness_auto_off.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemBrightIcon/res/drawable/ic_qs_brightness_auto_off.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesBrightIcon/res/drawable/ic_qs_brightness_auto_on.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemBrightIcon/res/drawable/ic_qs_brightness_auto_on.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesBrightIcon/res/drawable/ic_qs_brightness_auto_on.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemBrightIcon/res/drawable/ic_qs_brightness_auto_on.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesBrightIcon/res/drawable/icon.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemBrightIcon/res/drawable/icon.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesBrightIcon/res/drawable/icon.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemBrightIcon/res/drawable/icon.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/AndroidManifest.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/AndroidManifest.xml
+similarity index 79%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/AndroidManifest.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/AndroidManifest.xml
+index 42ddfc2..b7b71cb 100644
+--- a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/AndroidManifest.xml
++++ b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/AndroidManifest.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.systemui.PUIThemedLineagesQuickPanelIcon">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.systemui.PUIThemedSystemQuickPanelIcon">
+     <application android:hasCode="false"/>
+     <overlay android:isStatic="false" android:priority="2000" android:targetPackage="com.android.systemui"/>
+ </manifest>
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_ambient_display.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_ambient_display.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_ambient_display.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_ambient_display.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_aod.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_aod.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_aod.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_aod.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_caffeine.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_caffeine.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_caffeine.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_caffeine.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_heads_up.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_heads_up.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_heads_up.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_heads_up.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_no_sim.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_no_sim.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_no_sim.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_no_sim.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_profiles.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_profiles.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_profiles.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_profiles.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_reader.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_reader.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_reader.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_reader.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_screen_saver.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_screen_saver.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_screen_saver.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_screen_saver.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_screen_saver_undocked.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_screen_saver_undocked.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_screen_saver_undocked.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_screen_saver_undocked.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_sync.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_sync.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_sync.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_sync.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_usb_tether.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_usb_tether.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_usb_tether.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_usb_tether.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_vpn.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_vpn.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/ic_qs_vpn.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/ic_qs_vpn.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/icon.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/icon.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesQuickPanelIcon/res/drawable/icon.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemQuickPanelIcon/res/drawable/icon.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesBrightIcon/AndroidManifest.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemRingIcon/AndroidManifest.xml
+similarity index 80%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesBrightIcon/AndroidManifest.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemRingIcon/AndroidManifest.xml
+index 8f0ec30..1aa65b9 100644
+--- a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesBrightIcon/AndroidManifest.xml
++++ b/overlay/rro_packages/PUI/overlays/PUIThemedSystemRingIcon/AndroidManifest.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.systemui.PUIThemedLineagesBrightIcon">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.systemui.PUIThemedSystemRingIcon">
+     <application android:hasCode="false"/>
+     <overlay android:isStatic="false" android:priority="2000" android:targetPackage="com.android.systemui"/>
+ </manifest>
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesRingIcon/res/drawable/ic_ring_volume.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemRingIcon/res/drawable/ic_ring_volume.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesRingIcon/res/drawable/ic_ring_volume.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemRingIcon/res/drawable/ic_ring_volume.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesRingIcon/res/drawable/ic_ring_volume_off.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemRingIcon/res/drawable/ic_ring_volume_off.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesRingIcon/res/drawable/ic_ring_volume_off.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemRingIcon/res/drawable/ic_ring_volume_off.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesRingIcon/res/drawable/icon.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemRingIcon/res/drawable/icon.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesRingIcon/res/drawable/icon.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemRingIcon/res/drawable/icon.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesSettingsIcon/AndroidManifest.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemSettingsIcon/AndroidManifest.xml
+similarity index 79%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesSettingsIcon/AndroidManifest.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemSettingsIcon/AndroidManifest.xml
+index b072d6a..592a88b 100644
+--- a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesSettingsIcon/AndroidManifest.xml
++++ b/overlay/rro_packages/PUI/overlays/PUIThemedSystemSettingsIcon/AndroidManifest.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.settings.PUIThemedLineagesSettingsIcon">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.settings.PUIThemedSystemSettingsIcon">
+     <application android:hasCode="false"/>
+     <overlay android:isStatic="false" android:priority="1000" android:targetPackage="com.android.settings"/>
+ </manifest>
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesSettingsIcon/res/drawable/ic_settings_private_dns.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemSettingsIcon/res/drawable/ic_settings_private_dns.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesSettingsIcon/res/drawable/ic_settings_private_dns.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemSettingsIcon/res/drawable/ic_settings_private_dns.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesSettingsIcon/res/drawable/icon.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemSettingsIcon/res/drawable/icon.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesSettingsIcon/res/drawable/icon.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemSettingsIcon/res/drawable/icon.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesSettingsIcon/res/values-night/colors.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemSettingsIcon/res/values-night/colors.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesSettingsIcon/res/values-night/colors.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemSettingsIcon/res/values-night/colors.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesSettingsIcon/res/values/colors.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemSettingsIcon/res/values/colors.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesSettingsIcon/res/values/colors.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemSettingsIcon/res/values/colors.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesUSBAndroidIcons/AndroidManifest.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemUSBAndroidIcons/AndroidManifest.xml
+similarity index 80%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesUSBAndroidIcons/AndroidManifest.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemUSBAndroidIcons/AndroidManifest.xml
+index 84df4a0..d6a6e87 100644
+--- a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesUSBAndroidIcons/AndroidManifest.xml
++++ b/overlay/rro_packages/PUI/overlays/PUIThemedSystemUSBAndroidIcons/AndroidManifest.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.PUIThemedLineagesUSBAndroidIcons">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.PUIThemedSystemUSBAndroidIcons">
+     <application android:hasCode="false"/>
+     <overlay android:isStatic="false" android:priority="1000" android:targetPackage="android"/>
+ </manifest>
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesUSBAndroidIcons/res/drawable/icon.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemUSBAndroidIcons/res/drawable/icon.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesUSBAndroidIcons/res/drawable/icon.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemUSBAndroidIcons/res/drawable/icon.xml
+diff --git a/overlay/rro_packages/PUI/overlays/PUIThemedLineagesUSBAndroidIcons/res/drawable/stat_sys_data_usb.xml b/overlay/rro_packages/PUI/overlays/PUIThemedSystemUSBAndroidIcons/res/drawable/stat_sys_data_usb.xml
+similarity index 100%
+rename from overlay/rro_packages/PUI/overlays/PUIThemedLineagesUSBAndroidIcons/res/drawable/stat_sys_data_usb.xml
+rename to overlay/rro_packages/PUI/overlays/PUIThemedSystemUSBAndroidIcons/res/drawable/stat_sys_data_usb.xml
+diff --git a/overlay/rro_packages/PUI/pui_system_icons.mk b/overlay/rro_packages/PUI/pui_system_icons.mk
+index ed20ddf..b9dfef3 100644
+--- a/overlay/rro_packages/PUI/pui_system_icons.mk
++++ b/overlay/rro_packages/PUI/pui_system_icons.mk
+@@ -33,17 +33,17 @@ PRODUCT_PACKAGES += \
+     PuiSystemIcon_PUIThemeSystemUIScreenRecordeIcon \
+     PuiSystemIcon_PUIThemeSystemUIStatIcon \
+     PuiSystemIcon_PUIThemeVolumePanelIcon \
+-    PuiSystemIcon_PUIThemedLineagesBrightIcon \
+-    PuiSystemIcon_PUIThemedLineagesQuickPanelIcon \
+-    PuiSystemIcon_PUIThemedLineagesRingIcon \
+-    PuiSystemIcon_PUIThemedLineagesSettingsIcon \
+-    PuiSystemIcon_PUIThemedLineagesUSBAndroidIcons \
++    PuiSystemIcon_PUIThemedSystemBrightIcon \
++    PuiSystemIcon_PUIThemedSystemQuickPanelIcon \
++    PuiSystemIcon_PUIThemedSystemRingIcon \
++    PuiSystemIcon_PUIThemedSystemSettingsIcon \
++    PuiSystemIcon_PUIThemedSystemUSBAndroidIcons \
+     PuiSystemIcon_PUIThemedNX1SettingsIcon \
+     PuiSystemIcon_PUIThemedQSIconCrd \
+     PuiSystemIcon_PUIThemedSettingsIcon \
+     PuiSystemIcon_PUIThemedSettingsIconBaklava \
+     PuiSystemIcon_PUIThemedSettingsIconCrd \
+-    PuiSystemIcon_PUIThemedcrDroidHomeIcon \
++    PuiSystemIcon_PUIThemedLauncherIcon \
+     PuiSystemIcon_PUIThemeduwuAOSPSettingsIcon \
+     PuiSystemIcon_PUIThemeuwuAOSPExpandSettingsIcon \
+     PuiSystemIcon_PUIThemeuwuAOSPSystemUIIcon \

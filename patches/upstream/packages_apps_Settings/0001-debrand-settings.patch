@@ -1,3 +1,16 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index c1ee35e..dd3de75 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -158,7 +158,7 @@
+     <uses-permission android:name="android.permission.MANAGE_COMPUTER_CONTROL_CONSENT" />
+ 
+     <!-- LiveDisplay -->
+-    <uses-permission android:name="lineageos.permission.MANAGE_LIVEDISPLAY" />
++    <uses-permission android:name="com.xiaomi.permission.MANAGE_LIVEDISPLAY" />
+ 
+     <application
+             android:name=".SettingsApplication"
 diff --git a/res/xml/gestures.xml b/res/xml/gestures.xml
 index 7af9679..281e239 100644
 --- a/res/xml/gestures.xml
@@ -44,3 +57,29 @@ index a68a7b0..81907ff 100644
          </com.android.settings.custom.preference.RemotePreference>
  
      </PreferenceCategory>
+diff --git a/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt b/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt
+index c6ec317..9d2d87d 100644
+--- a/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt
++++ b/src/com/android/settings/display/darkmode/DarkModeBlackThemePreference.kt
+@@ -51,7 +51,7 @@ class DarkModeBlackThemePreference(context: Context, private val darkModeStorage
+     fun isAvailable(context: Context): Boolean {
+         return try {
+             context.packageManager.getPackageInfo(
+-                "org.lineageos.overlay.customization.blacktheme",
++                "com.xiaomi.overlay.customization.blacktheme",
+                 0,
+             )
+             true
+diff --git a/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java b/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java
+index e41ea52..dfe590f 100644
+--- a/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java
++++ b/src/com/android/settings/lineage/health/ChargingControlPreferenceController.java
+@@ -48,7 +48,7 @@ public class ChargingControlPreferenceController extends BasePreferenceControlle
+ 
+     @Override
+     public int getAvailabilityStatus() {
+-        String rService =  "lineagehealth";
++        String rService =  "xiaomihealth";
+         boolean negated = isNegated(rService);
+         if (negated) {
+            rService = rService.substring(1);

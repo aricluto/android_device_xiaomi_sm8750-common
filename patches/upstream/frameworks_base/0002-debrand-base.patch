@@ -1,7 +1,58 @@
+diff --git a/Android.bp b/Android.bp
+index c8fd90503..0e447d3c8 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -257,7 +257,7 @@ java_library {
+         "com.android.sysprop.localization",
+         "PlatformProperties",
+         "vendor.lineage.livedisplay-V1-java",
+-        "vendor.lineage.health-V2-java",
++        "vendor.xiaomi.hardware.health-V2-java",
+         "vendor.lineage.touch-V1-java",
+         "SurfaceFlingerProperties",
+     ],
+diff --git a/core/java/com/android/internal/lineage/app/LineageContextConstants.java b/core/java/com/android/internal/lineage/app/LineageContextConstants.java
+index 13a9d0793..7729d88de 100644
+--- a/core/java/com/android/internal/lineage/app/LineageContextConstants.java
++++ b/core/java/com/android/internal/lineage/app/LineageContextConstants.java
+@@ -41,14 +41,14 @@ public final class LineageContextConstants {
+      *
+      * @hide
+      */
+-    public static final String LINEAGE_HARDWARE_SERVICE = "lineagehardware";
++    public static final String LINEAGE_HARDWARE_SERVICE = "xiaomihardware";
+ 
+     /**
+      * Manages display color adjustments
+      *
+      * @hide
+      */
+-    public static final String LINEAGE_LIVEDISPLAY_SERVICE = "lineagelivedisplay";
++    public static final String LINEAGE_LIVEDISPLAY_SERVICE = "xiaomilivedisplay";
+ 
+     /**
+      * Use with {@link android.content.Context#getSystemService} to retrieve a
+@@ -59,6 +59,6 @@ public final class LineageContextConstants {
+      *
+      * @hide
+      */
+-    public static final String LINEAGE_HEALTH_INTERFACE = "lineagehealth";
++    public static final String LINEAGE_HEALTH_INTERFACE = "xiaomihealth";
+ 
+ }
 diff --git a/core/res/AndroidManifest.xml b/core/res/AndroidManifest.xml
-index 7c33ce757..cd0c795e0 100644
+index 7c33ce757..09fd251e5 100644
 --- a/core/res/AndroidManifest.xml
 +++ b/core/res/AndroidManifest.xml
+@@ -10612,7 +10612,7 @@
+     <attribution android:tag="GnssTimeUpdateService"
+                  android:label="@string/gnss_time_update_service"/>
+     <!-- LineageHealth -->
+-    <protected-broadcast android:name="lineageos.platform.intent.action.CHARGING_CONTROL_CANCEL_ONCE" />
++    <protected-broadcast android:name="com.xiaomi.platform.intent.action.CHARGING_CONTROL_CANCEL_ONCE" />
+     <!-- Attribution for MusicRecognitionManagerService.
+          <p>Not for use by third-party applications.</p> -->
+     <attribution android:tag="MusicRecognitionManagerService"
 @@ -10622,18 +10622,18 @@
          android:label="@string/device_policy_manager_service"/>
  
@@ -10,8 +61,9 @@ index 7c33ce757..cd0c795e0 100644
 +    <protected-broadcast android:name="com.xiaomi.intent.action.INITIALIZE_HARDWARE" />
  
      <!-- Live display -->
-     <protected-broadcast android:name="lineageos.platform.intent.action.UPDATE_TWILIGHT_STATE" />
+-    <protected-broadcast android:name="lineageos.platform.intent.action.UPDATE_TWILIGHT_STATE" />
 -    <protected-broadcast android:name="lineageos.intent.action.INITIALIZE_LIVEDISPLAY" />
++    <protected-broadcast android:name="com.xiaomi.platform.intent.action.UPDATE_TWILIGHT_STATE" />
 +    <protected-broadcast android:name="com.xiaomi.intent.action.INITIALIZE_LIVEDISPLAY" />
  
      <!-- @hide -->
@@ -50,6 +102,80 @@ index 9ee9a9d0c..45fcb1618 100644
          <permission name="android.permission.CONTROL_UI_TRACING" />
          <permission name="android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND" />
          <permission name="android.permission.OVERRIDE_SYSTEM_KEY_BEHAVIOR_IN_FOCUSED_WINDOW"/>
+diff --git a/packages/SystemUI/Android.bp b/packages/SystemUI/Android.bp
+index e1ac76ca2..7fb57ba9c 100644
+--- a/packages/SystemUI/Android.bp
++++ b/packages/SystemUI/Android.bp
+@@ -574,7 +574,7 @@ android_library {
+         "SurfaceEffectsComposeLib",
+         "uilatencystats_flags_core_java_lib",
+         "personalcontext_ace_visualizer",
+-        "vendor.lineage.powershare-V1-java",
++        "vendor.xiaomi.hardware.powershare-V1-java",
+     ],
+     enable_ksp: true,
+     annotation_processor_flags: [
+@@ -785,7 +785,7 @@ android_library {
+         "displaylib",
+         "dynamiccolors",
+         "SurfaceEffectsComposeLib",
+-        "vendor.lineage.powershare-V1-java",
++        "vendor.xiaomi.hardware.powershare-V1-java",
+     ],
+ }
+ 
+diff --git a/packages/SystemUI/CustomManifest.xml b/packages/SystemUI/CustomManifest.xml
+index 463b2ca27..0f7d39463 100644
+--- a/packages/SystemUI/CustomManifest.xml
++++ b/packages/SystemUI/CustomManifest.xml
+@@ -23,7 +23,7 @@
+     <uses-permission android:name="android.permission.MAINLINE_NETWORK_STACK" />
+     <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
+     <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
+-    <uses-permission android:name="lineageos.permission.HARDWARE_ABSTRACTION_ACCESS" />
++    <uses-permission android:name="com.xiaomi.permission.HARDWARE_ABSTRACTION_ACCESS" />
+ 
+     <!-- SystemUI Tuner -->
+     <application>
+diff --git a/packages/SystemUI/src/com/android/systemui/qs/tiles/PowerShareTile.java b/packages/SystemUI/src/com/android/systemui/qs/tiles/PowerShareTile.java
+index 0a74d1e5d..89c8ff454 100644
+--- a/packages/SystemUI/src/com/android/systemui/qs/tiles/PowerShareTile.java
++++ b/packages/SystemUI/src/com/android/systemui/qs/tiles/PowerShareTile.java
+@@ -46,7 +46,7 @@ import com.android.systemui.statusbar.policy.BatteryController;
+ 
+ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
+ 
+-import vendor.lineage.powershare.IPowerShare;
++import vendor.xiaomi.hardware.powershare.IPowerShare;
+ 
+ import javax.inject.Inject;
+ 
+diff --git a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java
+index fe928c381..61fd3e9a4 100644
+--- a/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java
++++ b/packages/SystemUI/src/com/android/systemui/theme/ThemeOverlayApplier.java
+@@ -68,7 +68,7 @@ public class ThemeOverlayApplier implements Dumpable {
+     static final String SYSUI_PACKAGE = "com.android.systemui";
+ 
+     static final String OVERLAY_BLACK_THEME =
+-            "org.lineageos.overlay.customization.blacktheme";
++            "com.xiaomi.overlay.customization.blacktheme";
+ 
+     static final String OVERLAY_CATEGORY_DYNAMIC_COLOR =
+             "android.theme.customization.dynamic_color";
+diff --git a/services/core/Android.bp b/services/core/Android.bp
+index 3cb1b961d..dc2b362d6 100644
+--- a/services/core/Android.bp
++++ b/services/core/Android.bp
+@@ -273,7 +273,7 @@ java_library_static {
+         "android.content.flags-aconfig-java",
+         "trust_token",
+         "ambientcontext_flags_lib",
+-        "vendor.aospa.biometrics.face",
++        "vendor.xiaomi.biometrics.face",
+     ],
+     javac_shard_size: 50,
+     javacflags: [
 diff --git a/services/core/java/com/android/server/lineage/LineageHardwareService.java b/services/core/java/com/android/server/lineage/LineageHardwareService.java
 index c5e8d03cb..668f5ef40 100644
 --- a/services/core/java/com/android/server/lineage/LineageHardwareService.java
@@ -331,3 +457,139 @@ index 1b611406d..64d836286 100644
              return mDHC.setAntiFlickerEnabled(enabled);
          }
      };
+diff --git a/services/core/java/com/android/server/lineage/display/TwilightTracker.java b/services/core/java/com/android/server/lineage/display/TwilightTracker.java
+index e710ccd3d..572322893 100644
+--- a/services/core/java/com/android/server/lineage/display/TwilightTracker.java
++++ b/services/core/java/com/android/server/lineage/display/TwilightTracker.java
+@@ -50,7 +50,7 @@ public final class TwilightTracker {
+     private static final String TAG = "TwilightTracker";
+     private static final boolean DEBUG = false;
+     private static final String ACTION_UPDATE_TWILIGHT_STATE =
+-            "lineageos.platform.intent.action.UPDATE_TWILIGHT_STATE";
++            "com.xiaomi.platform.intent.action.UPDATE_TWILIGHT_STATE";
+ 
+     private final Object mLock = new Object();
+ 
+diff --git a/services/core/java/com/android/server/lineage/health/ChargingControlController.java b/services/core/java/com/android/server/lineage/health/ChargingControlController.java
+index bb198beab..b3b89193c 100644
+--- a/services/core/java/com/android/server/lineage/health/ChargingControlController.java
++++ b/services/core/java/com/android/server/lineage/health/ChargingControlController.java
+@@ -32,7 +32,7 @@ import java.io.PrintWriter;
+ 
+ import android.provider.Settings;
+ 
+-import vendor.lineage.health.IChargingControl;
++import vendor.xiaomi.hardware.health.IChargingControl;
+ 
+ import static com.android.internal.lineage.health.HealthInterface.MODE_NONE;
+ import static com.android.internal.lineage.health.HealthInterface.MODE_AUTO;
+diff --git a/services/core/java/com/android/server/lineage/health/ChargingControlNotification.java b/services/core/java/com/android/server/lineage/health/ChargingControlNotification.java
+index 19dd1f0d5..d9e3e82a7 100644
+--- a/services/core/java/com/android/server/lineage/health/ChargingControlNotification.java
++++ b/services/core/java/com/android/server/lineage/health/ChargingControlNotification.java
+@@ -27,7 +27,7 @@ public class ChargingControlNotification {
+             "com.android.settings.lineage.health.CHARGING_CONTROL_SETTINGS";
+     private static final int CHARGING_CONTROL_NOTIFICATION_ID = 1000;
+     private static final String ACTION_CHARGING_CONTROL_CANCEL_ONCE =
+-            "lineageos.platform.intent.action.CHARGING_CONTROL_CANCEL_ONCE";
++            "com.xiaomi.platform.intent.action.CHARGING_CONTROL_CANCEL_ONCE";
+     private static final String CHARGING_CONTROL_CHANNEL_ID = "LineageHealthChargingControl";
+ 
+     private final ChargingControlController mChargingControlController;
+diff --git a/services/core/java/com/android/server/lineage/health/FastChargeController.java b/services/core/java/com/android/server/lineage/health/FastChargeController.java
+index ff0b3a007..966ac4702 100644
+--- a/services/core/java/com/android/server/lineage/health/FastChargeController.java
++++ b/services/core/java/com/android/server/lineage/health/FastChargeController.java
+@@ -20,8 +20,8 @@ import com.android.internal.R;
+ 
+ import com.android.server.lineage.health.LineageHealthFeature;
+ 
+-import vendor.lineage.health.FastChargeMode;
+-import vendor.lineage.health.IFastCharge;
++import vendor.xiaomi.hardware.health.FastChargeMode;
++import vendor.xiaomi.hardware.health.IFastCharge;
+ 
+ import java.io.PrintWriter;
+ import java.util.stream.IntStream;
+diff --git a/services/core/java/com/android/server/lineage/health/HealthInterfaceService.java b/services/core/java/com/android/server/lineage/health/HealthInterfaceService.java
+index 6289b5c61..2ae651911 100644
+--- a/services/core/java/com/android/server/lineage/health/HealthInterfaceService.java
++++ b/services/core/java/com/android/server/lineage/health/HealthInterfaceService.java
+@@ -18,7 +18,7 @@ import com.android.server.SystemService;
+ 
+ import com.android.internal.lineage.app.LineageContextConstants;
+ import com.android.internal.lineage.health.IHealthInterface;
+-import vendor.lineage.health.ChargingControlSupportedMode;
++import vendor.xiaomi.hardware.health.ChargingControlSupportedMode;
+ 
+ import java.io.FileDescriptor;
+ import java.io.PrintWriter;
+diff --git a/services/core/java/com/android/server/lineage/health/ccprovider/ChargingControlProvider.java b/services/core/java/com/android/server/lineage/health/ccprovider/ChargingControlProvider.java
+index 5f9cde944..22fb74486 100644
+--- a/services/core/java/com/android/server/lineage/health/ccprovider/ChargingControlProvider.java
++++ b/services/core/java/com/android/server/lineage/health/ccprovider/ChargingControlProvider.java
+@@ -9,7 +9,7 @@ import android.content.Context;
+ import android.os.RemoteException;
+ import android.util.Log;
+ 
+-import vendor.lineage.health.IChargingControl;
++import vendor.xiaomi.hardware.health.IChargingControl;
+ 
+ import java.io.PrintWriter;
+ 
+@@ -151,7 +151,7 @@ public abstract class ChargingControlProvider {
+     /**
+      * Whether the HAL supports the mode or modes
+      *
+-     * @param mode One or more {@link vendor.lineage.health.ChargingControlSupportedMode}
++     * @param mode One or more {@link vendor.xiaomi.hardware.health.ChargingControlSupportedMode}
+      * @return Whether the provider supports the modes
+      */
+     public final boolean isHALModeSupported(int mode) {
+diff --git a/services/core/java/com/android/server/lineage/health/ccprovider/Deadline.java b/services/core/java/com/android/server/lineage/health/ccprovider/Deadline.java
+index b6c076ccd..23a0401c4 100644
+--- a/services/core/java/com/android/server/lineage/health/ccprovider/Deadline.java
++++ b/services/core/java/com/android/server/lineage/health/ccprovider/Deadline.java
+@@ -13,8 +13,8 @@ import static com.android.server.lineage.health.Util.msToString;
+ import android.content.Context;
+ import android.util.Log;
+ 
+-import vendor.lineage.health.ChargingControlSupportedMode;
+-import vendor.lineage.health.IChargingControl;
++import vendor.xiaomi.hardware.health.ChargingControlSupportedMode;
++import vendor.xiaomi.hardware.health.IChargingControl;
+ 
+ import java.io.PrintWriter;
+ 
+diff --git a/services/core/java/com/android/server/lineage/health/ccprovider/Limit.java b/services/core/java/com/android/server/lineage/health/ccprovider/Limit.java
+index 964f2dc86..a2d67a8dc 100644
+--- a/services/core/java/com/android/server/lineage/health/ccprovider/Limit.java
++++ b/services/core/java/com/android/server/lineage/health/ccprovider/Limit.java
+@@ -14,9 +14,9 @@ import android.util.Log;
+ 
+ import com.android.internal.R;
+ 
+-import vendor.lineage.health.ChargingControlSupportedMode;
+-import vendor.lineage.health.ChargingLimitInfo;
+-import vendor.lineage.health.IChargingControl;
++import vendor.xiaomi.hardware.health.ChargingControlSupportedMode;
++import vendor.xiaomi.hardware.health.ChargingLimitInfo;
++import vendor.xiaomi.hardware.health.IChargingControl;
+ 
+ import java.io.PrintWriter;
+ 
+diff --git a/services/core/java/com/android/server/lineage/health/ccprovider/Toggle.java b/services/core/java/com/android/server/lineage/health/ccprovider/Toggle.java
+index a1bd36be9..4a721103f 100644
+--- a/services/core/java/com/android/server/lineage/health/ccprovider/Toggle.java
++++ b/services/core/java/com/android/server/lineage/health/ccprovider/Toggle.java
+@@ -22,8 +22,8 @@ import android.util.Log;
+ 
+ import com.android.internal.R;
+ 
+-import vendor.lineage.health.ChargingControlSupportedMode;
+-import vendor.lineage.health.IChargingControl;
++import vendor.xiaomi.hardware.health.ChargingControlSupportedMode;
++import vendor.xiaomi.hardware.health.IChargingControl;
+ 
+ import java.io.PrintWriter;
+ import java.util.Objects;

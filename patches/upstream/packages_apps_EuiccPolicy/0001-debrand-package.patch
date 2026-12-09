@@ -41,321 +41,97 @@ index a815661..6a055ad 100644
  
      <queries>
          <package android:name="com.google.android.gms" />
-diff --git a/com.xiaomi.euicc.xml b/com.xiaomi.euicc.xml
-new file mode 100644
-index 0000000..d842f51
---- /dev/null
-+++ b/com.xiaomi.euicc.xml
-@@ -0,0 +1,11 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<!--
-+     SPDX-FileCopyrightText: The LineageOS Project
-+     SPDX-License-Identifier: Apache-2.0
-+-->
-+<permissions>
-+    <privapp-permissions package="com.xiaomi.euicc">
-+        <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"/>
-+        <permission name="android.permission.WRITE_EMBEDDED_SUBSCRIPTIONS"/>
-+    </privapp-permissions>
-+</permissions>
-diff --git a/hidden-api-whitelist-com.xiaomi.euicc.xml b/hidden-api-whitelist-com.xiaomi.euicc.xml
-new file mode 100644
-index 0000000..d5c4d62
---- /dev/null
-+++ b/hidden-api-whitelist-com.xiaomi.euicc.xml
-@@ -0,0 +1,8 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<!--
-+     SPDX-FileCopyrightText: The LineageOS Project
-+     SPDX-License-Identifier: Apache-2.0
-+-->
-+<config>
-+  <hidden-api-whitelisted-app package="com.xiaomi.euicc" />
-+</config>
-diff --git a/hidden-api-whitelist-org.lineageos.euicc.xml b/hidden-api-whitelist-org.lineageos.euicc.xml
-deleted file mode 100644
-index a9e84c3..0000000
---- a/hidden-api-whitelist-org.lineageos.euicc.xml
-+++ /dev/null
-@@ -1,8 +0,0 @@
--<?xml version="1.0" encoding="utf-8"?>
--<!--
--     SPDX-FileCopyrightText: The LineageOS Project
--     SPDX-License-Identifier: Apache-2.0
---->
--<config>
--  <hidden-api-whitelisted-app package="org.lineageos.euicc" />
--</config>
-diff --git a/org.lineageos.euicc.xml b/org.lineageos.euicc.xml
-deleted file mode 100644
-index 0dba481..0000000
+diff --git a/org.lineageos.euicc.xml b/com.xiaomi.euicc.xml
+similarity index 86%
+rename from org.lineageos.euicc.xml
+rename to com.xiaomi.euicc.xml
+index 0dba481..d842f51 100644
 --- a/org.lineageos.euicc.xml
-+++ /dev/null
-@@ -1,11 +0,0 @@
--<?xml version="1.0" encoding="utf-8"?>
--<!--
--     SPDX-FileCopyrightText: The LineageOS Project
--     SPDX-License-Identifier: Apache-2.0
---->
--<permissions>
++++ b/com.xiaomi.euicc.xml
+@@ -4,7 +4,7 @@
+      SPDX-License-Identifier: Apache-2.0
+ -->
+ <permissions>
 -    <privapp-permissions package="org.lineageos.euicc">
--        <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"/>
--        <permission name="android.permission.WRITE_EMBEDDED_SUBSCRIPTIONS"/>
--    </privapp-permissions>
--</permissions>
-diff --git a/src/com/xiaomi/euicc/BootCompletedReceiver.kt b/src/com/xiaomi/euicc/BootCompletedReceiver.kt
-new file mode 100644
-index 0000000..36a1285
---- /dev/null
-+++ b/src/com/xiaomi/euicc/BootCompletedReceiver.kt
-@@ -0,0 +1,22 @@
-+/*
-+ * SPDX-FileCopyrightText: The LineageOS Project
-+ * SPDX-License-Identifier: Apache-2.0
-+ */
-+
-+package com.xiaomi.euicc
-+
-+import android.content.BroadcastReceiver
-+import android.content.Context
-+import android.content.Intent
-+import android.util.Log
-+
-+class BootCompletedReceiver : BroadcastReceiver() {
-+    override fun onReceive(context: Context, intent: Intent) {
-+        Log.d(TAG, "Received boot completed intent")
-+        EuiccDisabler.enableOrDisableEuicc(context)
-+    }
-+
-+    companion object {
-+        private const val TAG = "BootCompletedReceiver"
-+    }
-+}
-diff --git a/src/com/xiaomi/euicc/EuiccDisabler.kt b/src/com/xiaomi/euicc/EuiccDisabler.kt
-new file mode 100644
-index 0000000..13c625b
---- /dev/null
-+++ b/src/com/xiaomi/euicc/EuiccDisabler.kt
-@@ -0,0 +1,39 @@
-+/*
-+ * SPDX-FileCopyrightText: The LineageOS Project
-+ * SPDX-License-Identifier: Apache-2.0
-+ */
-+
-+package com.xiaomi.euicc
-+
-+import android.content.Context
-+import android.content.pm.ApplicationInfo
-+import android.content.pm.PackageManager
-+import android.content.pm.PackageManager.ApplicationInfoFlags
-+
-+object EuiccDisabler {
-+    private val EUICC_PACKAGES = listOf("com.google.android.euicc")
-+
-+    private fun isInstalled(pm: PackageManager, pkgName: String) =
-+        runCatching {
-+                val info = pm.getApplicationInfo(pkgName, ApplicationInfoFlags.of(0))
-+                info.flags and ApplicationInfo.FLAG_INSTALLED != 0
-+            }
-+            .getOrDefault(false)
-+
-+    fun enableOrDisableEuicc(context: Context) {
-+        val pm = context.packageManager
-+        val supportsEuicc = pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY_EUICC)
-+        val flag =
-+            if (!supportsEuicc) {
-+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-+            } else {
-+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-+            }
-+
-+        for (pkg in EUICC_PACKAGES) {
-+            if (isInstalled(pm, pkg)) {
-+                pm.setApplicationEnabledSetting(pkg, flag, 0)
-+            }
-+        }
-+    }
-+}
-diff --git a/src/com/xiaomi/euicc/EuiccReceiver.kt b/src/com/xiaomi/euicc/EuiccReceiver.kt
-new file mode 100644
-index 0000000..cd05840
---- /dev/null
-+++ b/src/com/xiaomi/euicc/EuiccReceiver.kt
-@@ -0,0 +1,21 @@
-+/*
-+ * SPDX-FileCopyrightText: The LineageOS Project
-+ * SPDX-License-Identifier: Apache-2.0
-+ */
-+
-+package com.xiaomi.euicc
-+
-+import android.content.BroadcastReceiver
-+import android.content.Context
-+import android.content.Intent
-+import android.util.Log
-+
-+class EuiccReceiver : BroadcastReceiver() {
-+    override fun onReceive(context: Context, intent: Intent) {
-+        Log.d(TAG, "Received PARTNER_CUSTOMIZATION intent")
-+    }
-+
-+    companion object {
-+        private const val TAG = "EuiccReceiver"
-+    }
-+}
-diff --git a/src/com/xiaomi/euicc/PackageChangedReceiver.kt b/src/com/xiaomi/euicc/PackageChangedReceiver.kt
-new file mode 100644
-index 0000000..cb44ec5
---- /dev/null
-+++ b/src/com/xiaomi/euicc/PackageChangedReceiver.kt
-@@ -0,0 +1,22 @@
-+/*
-+ * SPDX-FileCopyrightText: The LineageOS Project
-+ * SPDX-License-Identifier: Apache-2.0
-+ */
-+
-+package com.xiaomi.euicc
-+
-+import android.content.BroadcastReceiver
-+import android.content.Context
-+import android.content.Intent
-+import android.util.Log
-+
-+class PackageChangedReceiver : BroadcastReceiver() {
-+    override fun onReceive(context: Context, intent: Intent) {
-+        Log.d(TAG, "Received package changed intent")
-+        EuiccDisabler.enableOrDisableEuicc(context)
-+    }
-+
-+    companion object {
-+        private const val TAG = "EuiccPackageChangedReceiver"
-+    }
-+}
-diff --git a/src/org/lineageos/euicc/BootCompletedReceiver.kt b/src/org/lineageos/euicc/BootCompletedReceiver.kt
-deleted file mode 100644
-index cb316fa..0000000
++    <privapp-permissions package="com.xiaomi.euicc">
+         <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"/>
+         <permission name="android.permission.WRITE_EMBEDDED_SUBSCRIPTIONS"/>
+     </privapp-permissions>
+diff --git a/hidden-api-whitelist-org.lineageos.euicc.xml b/hidden-api-whitelist-com.xiaomi.euicc.xml
+similarity index 71%
+rename from hidden-api-whitelist-org.lineageos.euicc.xml
+rename to hidden-api-whitelist-com.xiaomi.euicc.xml
+index a9e84c3..d5c4d62 100644
+--- a/hidden-api-whitelist-org.lineageos.euicc.xml
++++ b/hidden-api-whitelist-com.xiaomi.euicc.xml
+@@ -4,5 +4,5 @@
+      SPDX-License-Identifier: Apache-2.0
+ -->
+ <config>
+-  <hidden-api-whitelisted-app package="org.lineageos.euicc" />
++  <hidden-api-whitelisted-app package="com.xiaomi.euicc" />
+ </config>
+diff --git a/src/org/lineageos/euicc/BootCompletedReceiver.kt b/src/com/xiaomi/euicc/BootCompletedReceiver.kt
+similarity index 95%
+rename from src/org/lineageos/euicc/BootCompletedReceiver.kt
+rename to src/com/xiaomi/euicc/BootCompletedReceiver.kt
+index cb316fa..36a1285 100644
 --- a/src/org/lineageos/euicc/BootCompletedReceiver.kt
-+++ /dev/null
-@@ -1,22 +0,0 @@
--/*
-- * SPDX-FileCopyrightText: The LineageOS Project
-- * SPDX-License-Identifier: Apache-2.0
-- */
--
++++ b/src/com/xiaomi/euicc/BootCompletedReceiver.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
 -package org.lineageos.euicc
--
--import android.content.BroadcastReceiver
--import android.content.Context
--import android.content.Intent
--import android.util.Log
--
--class BootCompletedReceiver : BroadcastReceiver() {
--    override fun onReceive(context: Context, intent: Intent) {
--        Log.d(TAG, "Received boot completed intent")
--        EuiccDisabler.enableOrDisableEuicc(context)
--    }
--
--    companion object {
--        private const val TAG = "BootCompletedReceiver"
--    }
--}
-diff --git a/src/org/lineageos/euicc/EuiccDisabler.kt b/src/org/lineageos/euicc/EuiccDisabler.kt
-deleted file mode 100644
-index baaafce..0000000
++package com.xiaomi.euicc
+ 
+ import android.content.BroadcastReceiver
+ import android.content.Context
+diff --git a/src/org/lineageos/euicc/EuiccDisabler.kt b/src/com/xiaomi/euicc/EuiccDisabler.kt
+similarity index 97%
+rename from src/org/lineageos/euicc/EuiccDisabler.kt
+rename to src/com/xiaomi/euicc/EuiccDisabler.kt
+index baaafce..13c625b 100644
 --- a/src/org/lineageos/euicc/EuiccDisabler.kt
-+++ /dev/null
-@@ -1,39 +0,0 @@
--/*
-- * SPDX-FileCopyrightText: The LineageOS Project
-- * SPDX-License-Identifier: Apache-2.0
-- */
--
++++ b/src/com/xiaomi/euicc/EuiccDisabler.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
 -package org.lineageos.euicc
--
--import android.content.Context
--import android.content.pm.ApplicationInfo
--import android.content.pm.PackageManager
--import android.content.pm.PackageManager.ApplicationInfoFlags
--
--object EuiccDisabler {
--    private val EUICC_PACKAGES = listOf("com.google.android.euicc")
--
--    private fun isInstalled(pm: PackageManager, pkgName: String) =
--        runCatching {
--                val info = pm.getApplicationInfo(pkgName, ApplicationInfoFlags.of(0))
--                info.flags and ApplicationInfo.FLAG_INSTALLED != 0
--            }
--            .getOrDefault(false)
--
--    fun enableOrDisableEuicc(context: Context) {
--        val pm = context.packageManager
--        val supportsEuicc = pm.hasSystemFeature(PackageManager.FEATURE_TELEPHONY_EUICC)
--        val flag =
--            if (!supportsEuicc) {
--                PackageManager.COMPONENT_ENABLED_STATE_DISABLED
--            } else {
--                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
--            }
--
--        for (pkg in EUICC_PACKAGES) {
--            if (isInstalled(pm, pkg)) {
--                pm.setApplicationEnabledSetting(pkg, flag, 0)
--            }
--        }
--    }
--}
-diff --git a/src/org/lineageos/euicc/EuiccReceiver.kt b/src/org/lineageos/euicc/EuiccReceiver.kt
-deleted file mode 100644
-index d2e76b5..0000000
++package com.xiaomi.euicc
+ 
+ import android.content.Context
+ import android.content.pm.ApplicationInfo
+diff --git a/src/org/lineageos/euicc/EuiccReceiver.kt b/src/com/xiaomi/euicc/EuiccReceiver.kt
+similarity index 94%
+rename from src/org/lineageos/euicc/EuiccReceiver.kt
+rename to src/com/xiaomi/euicc/EuiccReceiver.kt
+index d2e76b5..cd05840 100644
 --- a/src/org/lineageos/euicc/EuiccReceiver.kt
-+++ /dev/null
-@@ -1,21 +0,0 @@
--/*
-- * SPDX-FileCopyrightText: The LineageOS Project
-- * SPDX-License-Identifier: Apache-2.0
-- */
--
++++ b/src/com/xiaomi/euicc/EuiccReceiver.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
 -package org.lineageos.euicc
--
--import android.content.BroadcastReceiver
--import android.content.Context
--import android.content.Intent
--import android.util.Log
--
--class EuiccReceiver : BroadcastReceiver() {
--    override fun onReceive(context: Context, intent: Intent) {
--        Log.d(TAG, "Received PARTNER_CUSTOMIZATION intent")
--    }
--
--    companion object {
--        private const val TAG = "EuiccReceiver"
--    }
--}
-diff --git a/src/org/lineageos/euicc/PackageChangedReceiver.kt b/src/org/lineageos/euicc/PackageChangedReceiver.kt
-deleted file mode 100644
-index 12bf4a6..0000000
++package com.xiaomi.euicc
+ 
+ import android.content.BroadcastReceiver
+ import android.content.Context
+diff --git a/src/org/lineageos/euicc/PackageChangedReceiver.kt b/src/com/xiaomi/euicc/PackageChangedReceiver.kt
+similarity index 95%
+rename from src/org/lineageos/euicc/PackageChangedReceiver.kt
+rename to src/com/xiaomi/euicc/PackageChangedReceiver.kt
+index 12bf4a6..cb44ec5 100644
 --- a/src/org/lineageos/euicc/PackageChangedReceiver.kt
-+++ /dev/null
-@@ -1,22 +0,0 @@
--/*
-- * SPDX-FileCopyrightText: The LineageOS Project
-- * SPDX-License-Identifier: Apache-2.0
-- */
--
++++ b/src/com/xiaomi/euicc/PackageChangedReceiver.kt
+@@ -3,7 +3,7 @@
+  * SPDX-License-Identifier: Apache-2.0
+  */
+ 
 -package org.lineageos.euicc
--
--import android.content.BroadcastReceiver
--import android.content.Context
--import android.content.Intent
--import android.util.Log
--
--class PackageChangedReceiver : BroadcastReceiver() {
--    override fun onReceive(context: Context, intent: Intent) {
--        Log.d(TAG, "Received package changed intent")
--        EuiccDisabler.enableOrDisableEuicc(context)
--    }
--
--    companion object {
--        private const val TAG = "EuiccPackageChangedReceiver"
--    }
--}
++package com.xiaomi.euicc
+ 
+ import android.content.BroadcastReceiver
+ import android.content.Context
