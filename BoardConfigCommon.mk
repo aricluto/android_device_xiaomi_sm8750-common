@@ -230,6 +230,10 @@ DEVICE_MANIFEST_SUN_FILES := \
     hardware/qcom-caf/sm8750/audio/primary-hal/hal/effects/audioeffectservice_qti.xml \
     vendor/xiaomi/haotian/proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox-thales.xml \
     vendor/xiaomi/haotian/proprietary/vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox-thales.xml
+# StrongBox VINTF restored (installed via PRODUCT_COPY_FILES)
+# was-disabled: 404/405 blobs conflict with platform
+# lib_android_keymaster_keymint_utils (keymint V3 vs V4). Re-enable with a
+# private-SONAME fixup if StrongBox is required.
 
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn
