@@ -459,9 +459,9 @@ $(call soong_config_set,qtipower,tap_to_wake_node,/sys/class/touch/touch_dev/ges
 PRODUCT_PACKAGES += \
     QtiNrConfig
 
-# XiaomiParts (DC Dimming, Thermal Profiles, Touch, Refresh Rate, FPS, Saturation, Clear Speaker)
+# Sm8750Parts (DC Dimming, Thermal Profiles, Touch, Refresh Rate, FPS, Saturation, Clear Speaker)
 PRODUCT_PACKAGES += \
-    XiaomiParts
+    Sm8750Parts
 
 # NFC: match the stock device-owner provisioning and card-emulation options
 PRODUCT_PACKAGES += \

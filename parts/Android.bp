@@ -5,7 +5,7 @@
 //
 
 android_app {
-    name: "XiaomiParts",
+    name: "Sm8750Parts",
 
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],
@@ -22,13 +22,13 @@ android_app {
     ],
 
     required: [
-        "privapp-permissions-org.lineageos.settings",
+        "privapp-permissions-com.xiaomi.sm8750.parts",
     ],
 }
 
 prebuilt_etc {
-    name: "privapp-permissions-org.lineageos.settings",
-    src: "privapp-permissions-org.lineageos.settings.xml",
+    name: "privapp-permissions-com.xiaomi.sm8750.parts",
+    src: "privapp-permissions-com.xiaomi.sm8750.parts.xml",
     relative_install_path: "permissions",
     system_ext_specific: true,
 }

@@ -1,2 +1,2 @@
 # XiaomiParts
-user=system seinfo=platform name=org.lineageos.settings domain=devicesettings_app type=system_app_data_file
+user=system seinfo=platform name=com.xiaomi.sm8750.parts domain=devicesettings_app type=system_app_data_file
