@@ -467,3 +467,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     NfcOverlayCommon \
     SecureElementOverlayCommon
+
+# Sensors ODP blobs (missing from the generated vendor makefiles)
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/sensors/javalibs/odpmanagerlib-aar:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/javalibs/odpmanagerlib-aar \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/sensors/sns_odp_config:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/sns_odp_config
