@@ -1,0 +1,16 @@
+# Qualcomm's init-qcom-sensors-sh.te grants only create_dir_perms on
+# /data/vendor/sensors, which lacks "search"; the init script's cp/chmod
+# therefore fails and calibration files never land.
+allow vendor_init-qcom-sensors-sh vendor_sensors_vendor_data_file:dir { search getattr open read };
+
+# Audio HAL flips spatializer/misound switches at boot.
+allow hal_audio_default vendor_audio_prop:property_service set;
+
+# Remaining boot-time denials (2nd pass, from the DSU runtime):
+# debug/locater props are read by radio, audio and GNSS HALs.
+allow rild vendor_pd_locater_dbg_prop:file read;
+allow hal_audio_default vendor_pd_locater_dbg_prop:file read;
+allow vendor_hal_gnss_qti vendor_pd_locater_dbg_prop:file read;
+allow hal_wifi_default persist_vendor_debug_wifi_prop:file read;
+
+# NOTE: vold -> vendor_qmcs_file is protected by a QCOM neverallow; left denied.
