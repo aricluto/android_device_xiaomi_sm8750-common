@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Apply the haotian uwuAOSP patches on top of a fresh repo sync.
 #
-#   bash apply-patches.sh [all|upstream|bulk] [-C <tree>]
+#   bash apply-patches.sh [all|upstream|bulk|debrand|debrand-revert] [-C <tree>]
 #
 # Idempotent: a patch whose Subject is already in the project history is skipped,
 # and git's own "already applied" detection covers plain diffs.
@@ -54,35 +54,63 @@ apply_plain_patch() {    # <project> <patch>   (git diff, not a commit)
 
 echo "== tree: $TREE   mode: $MODE"
 
-if [ "$MODE" = "all" ] || [ "$MODE" = "upstream" ]; then
-    echo "== upstream/ (our own changes in third-party projects)"
-    for d in "$HERE"/upstream/*/; do
+project_of() {   # <dir-name> -> <project path>
+    local name="$1"
+    case "$name" in
+        hardware_qcom-caf_sm8750_audio_pal) echo "hardware/qcom-caf/sm8750/audio/pal" ;;
+        hardware_qcom-caf_sm8750_display_hal) echo "hardware/qcom-caf/sm8750/display/hal" ;;
+        hardware_qcom-caf_sm8750_display_intf) echo "hardware/qcom-caf/sm8750/display/intf" ;;
+        hardware_qcom-caf_sm8750_audio_graphservices) echo "hardware/qcom-caf/sm8750/audio/graphservices" ;;
+        hardware_qcom-caf_sm8750_audio_agm) echo "hardware/qcom-caf/sm8750/audio/agm" ;;
+        hardware_qcom-caf_sm8750_audio_primary-hal) echo "hardware/qcom-caf/sm8750/audio/primary-hal" ;;
+        hardware_qcom-caf_sm8750_dataipa) echo "hardware/qcom-caf/sm8750/dataipa" ;;
+        hardware_qcom-caf_sm8750_data-ipa-cfg-mgr) echo "hardware/qcom-caf/sm8750/data-ipa-cfg-mgr" ;;
+        vendor_pixel_gms) echo "vendor/pixel/gms" ;;
+        vendor_uwu) echo "vendor/uwu" ;;
+        *) printf '%s' "$name" | sed 's|_|/|g' ;;
+    esac
+}
+
+apply_tree() {   # <tree-dir> [reverse]
+    local dir="$1" rev="${2:-}"
+    for d in "$HERE/$dir"/*/; do
         [ -d "$d" ] || continue
+        local name proj
         name="$(basename "$d")"
-        # directory name encodes the project path: '_' -> '/', except sm8750_audio_pal
-        case "$name" in
-            hardware_qcom-caf_sm8750_audio_pal) proj="hardware/qcom-caf/sm8750/audio/pal" ;;
-            hardware_qcom-caf_sm8750_display_hal) proj="hardware/qcom-caf/sm8750/display/hal" ;;
-            hardware_qcom-caf_sm8750_display_intf) proj="hardware/qcom-caf/sm8750/display/intf" ;;
-            hardware_qcom-caf_sm8750_audio_graphservices) proj="hardware/qcom-caf/sm8750/audio/graphservices" ;;
-            hardware_qcom-caf_sm8750_audio_agm) proj="hardware/qcom-caf/sm8750/audio/agm" ;;
-            hardware_qcom-caf_sm8750_audio_primary-hal) proj="hardware/qcom-caf/sm8750/audio/primary-hal" ;;
-            hardware_qcom-caf_sm8750_dataipa) proj="hardware/qcom-caf/sm8750/dataipa" ;;
-            hardware_qcom-caf_sm8750_data-ipa-cfg-mgr) proj="hardware/qcom-caf/sm8750/data-ipa-cfg-mgr" ;;
-            vendor_pixel_gms) proj="vendor/pixel/gms" ;;
-            vendor_uwu) proj="vendor/uwu" ;;
-            *) proj="$(printf '%s' "$name" | sed 's|_|/|')" ;;
-        esac
+        proj="$(project_of "$name")"
         [ -d "$TREE/$proj/.git" ] || { echo "   SKIP  $proj (no repo)"; skip=$((skip+1)); continue; }
-        for p in "$d"*.patch; do
-            [ -e "$p" ] || continue
-            if grep -q '^From [0-9a-f]\{40\} ' "$p"; then
+        local files=("$d"*.patch)
+        [ -e "${files[0]}" ] || continue
+        [ -n "$rev" ] && { local tmp=(); for ((i=${#files[@]}-1;i>=0;i--)); do tmp+=("${files[i]}"); done; files=("${tmp[@]}"); }
+        for p in "${files[@]}"; do
+            if [ -n "$rev" ]; then
+                if git -C "$TREE/$proj" apply --reverse --check "$p" >/dev/null 2>&1; then
+                    git -C "$TREE/$proj" apply --reverse "$p" && { echo "   REV   $proj <- $(basename "$p")"; ok=$((ok+1)); }
+                else
+                    echo "   SKIP  $proj <- $(basename "$p")"; skip=$((skip+1))
+                fi
+            elif grep -q '^From [0-9a-f]\{40\} ' "$p"; then
                 apply_commit_patch "$proj" "$p"
             else
                 apply_plain_patch "$proj" "$p"
             fi
         done
     done
+}
+
+if [ "$MODE" = "all" ] || [ "$MODE" = "upstream" ]; then
+    echo "== upstream/ (我们的功能改动，非去品牌)"
+    apply_tree upstream
+fi
+
+if [ "$MODE" = "debrand" ]; then
+    echo "== debrand/ (去品牌补丁集)"
+    apply_tree debrand
+fi
+
+if [ "$MODE" = "debrand-revert" ]; then
+    echo "== debrand/ (回退去品牌补丁)"
+    apply_tree debrand reverse
 fi
 
 if [ "$MODE" = "all" ] || [ "$MODE" = "bulk" ]; then
