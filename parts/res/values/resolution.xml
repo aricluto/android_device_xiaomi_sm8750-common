@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="resolution_title">Screen resolution</string>
+    <string name="resolution_summary">Choose 2K or 1080p</string>
+    <string name="resolution_footer">1080p lowers the rendering resolution while the panel stays at its native resolution. Interface size is preserved. Some apps may restart when switching.</string>
+    <string name="resolution_error">Could not change screen resolution</string>
+    <string-array name="resolution_entries">
+        <item>2K (1440 × 3200)</item>
+        <item>1080p (1080 × 2400)</item>
+    </string-array>
+    <string-array name="resolution_values" translatable="false">
+        <item>1440</item>
+        <item>1080</item>
+    </string-array>
+</resources>

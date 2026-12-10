@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="resolution_title">屏幕分辨率</string>
+    <string name="resolution_summary">选择 2K 或 1080p</string>
+    <string name="resolution_footer">1080p 会降低渲染分辨率，屏幕面板保持原生分辨率。界面大小保持一致，切换时部分应用可能重新启动。</string>
+    <string name="resolution_error">无法切换屏幕分辨率</string>
+</resources>
