@@ -8,6 +8,8 @@
 # separate soong namespace, so the audio package names resolve to the vendor blob
 # modules while the caf helper libraries are pulled in as dependencies.
 PRODUCT_SOONG_NAMESPACES += \
+    vendor/qcom/opensource/data-ipa-cfg-mgr \
+    vendor/qcom/opensource/data-ipa-cfg-mgr-legacy \
     hardware/qcom/wlan/qcwcn \
     hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib \
     vendor/xiaomi/sm8750-common \
@@ -31,9 +33,15 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 # The stock kernel advertises protected VM support as disabled, and enabling the
 # full AVF product package pulls in cuttlefish-only bootloader prebuilts.
 
-# Add common definitions for Qualcomm
-# device/qcom/common/common.mk is already inherited through neoteric-target.
-# $(call inherit-product, hardware/qcom-caf/common/common.mk)
+# The modem (mpss) RFS "readonly/firmware" link must point at the modem_firmware
+# partition on this platform; the device/qcom/common default is firmware_mnt, which
+# makes the modem read the wrong mcfg_hw and report NO_RF_CALIBRATION_INFO.
+$(call soong_config_set,rfs,mpss_firmware_symlink_target,modem_firmware)
+
+# Add common definitions for Qualcomm (linker config + rfs symlink set), as the
+# working reference tree does. The duplicate dexpreopt rules we hit earlier came from a
+# duplicated telephony-ext entry, not from this include.
+$(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 # SHIPPING API
 BOARD_SHIPPING_API_LEVEL := 202404
@@ -374,9 +382,7 @@ PRODUCT_PACKAGES += \
     qti-telephony-utils \
     qti-telephony-utils-prd \
     qti_telephony_utils.xml \
-    qti_telephony_utils_prd.xml \
-    telephony-ext \
-    xiaomi-telephony-stub
+    qti_telephony_utils_prd.xml
 
 PRODUCT_BOOT_JARS += \
     xiaomi-telephony-stub

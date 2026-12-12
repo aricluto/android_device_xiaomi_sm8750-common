@@ -112,6 +112,11 @@ on late-fs
     mount_all /vendor/etc/fstab.qcom --late
 
 on post-fs-data
+    # Modem MBN/MCFG staging: init.qcom.sh copies the carrier configs from
+    # /vendor/modem_firmware and sets ro.vendor.ril.mbn_copy_completed. Without it the
+    # modem reports NO_RF_CALIBRATION_INFO and the radio never powers on.
+    mkdir /data/vendor/modem_config 0770 radio radio
+    exec_start qcom-sh
     chmod 0666 /dev/migt
     restorecon /dev/migt
     chmod 0777 /sys/module/migt/parameters/migt_freq

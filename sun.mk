@@ -575,13 +575,6 @@ PRODUCT_PACKAGES += \
 BOARD_SHIPPING_API_LEVEL := 202404
 PRODUCT_SHIPPING_API_LEVEL := 35
 
-# Telephony
-PRODUCT_PACKAGES += \
-    xiaomi-telephony-stub
-
-PRODUCT_BOOT_JARS += \
-    xiaomi-telephony-stub
-
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
@@ -746,7 +739,6 @@ PRODUCT_PACKAGES += \
     qtiaudiohalvendorextn \
     sensors.xiaomi.sm8750.udfps \
     system_dlkm_modprobe.sh \
-    telephony-ext \
     usb_compositions.conf \
     vendor.xiaomi.hardware.health-service.default \
     vendor.xiaomi.hardware.misys.common-V3-ndk.vendor \
