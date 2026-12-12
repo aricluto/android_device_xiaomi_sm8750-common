@@ -43,6 +43,32 @@ $(call soong_config_set,rfs,mpss_firmware_symlink_target,modem_firmware)
 # duplicated telephony-ext entry, not from this include.
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
+# Camera: the vendor camera HAL is a prebuilt blob stack, but it links against the
+# AOSP AIDL/HIDL interfaces and the cameraservice/libcamera_* vendor variants below.
+# These used to live in the orphan sun.mk and were never packaged.
+PRODUCT_PACKAGES += \
+    android.hardware.camera.common-V1-ndk.vendor \
+    android.hardware.camera.device-V1-ndk.vendor \
+    android.hardware.camera.device-V2-ndk.vendor \
+    android.hardware.camera.metadata-V1-ndk.vendor \
+    android.hardware.camera.metadata-V2-ndk.vendor \
+    android.hardware.camera.provider-V1-ndk.vendor \
+    android.hardware.camera.provider-V2-ndk.vendor \
+    vendor.qti.hardware.camera.aon-V1-ndk.vendor \
+    vendor.qti.hardware.camera.aon-V2-ndk.vendor \
+    vendor.qti.hardware.camera.offlinecamera-V1-ndk.vendor \
+    vendor.qti.hardware.camera.offlinecamera-V2-ndk.vendor \
+    vendor.qti.hardware.camera.postproc@1.0.vendor \
+    camera.device@1.0-impl \
+    libcamera2ndk_vendor \
+    libcamera_metadata.vendor \
+    libcameraservice
+
+# Graphics AIDL needed by the vendor camera HAL (the stock camx links allocator V1).
+# It used to be declared in sun.mk, which was never inherited by the haotian product.
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.allocator-V1-ndk.vendor
+
 # SHIPPING API
 BOARD_SHIPPING_API_LEVEL := 202404
 PRODUCT_SHIPPING_API_LEVEL := 35

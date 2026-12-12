@@ -231,11 +231,6 @@ DEVICE_MATRIX_FILE := \
 # FqInstance and the whole device manifest fails to parse.
 # HAL manifests the vendor blob makefile no longer installs
 DEVICE_MANIFEST_FILE += \
-    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/snapdragon_services.xml \
-    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml \
-    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.power.powermodule.xml \
-    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.servicetrackeraidl-service.xml \
-    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/vendor.qti.qspmhal-service.xml \
     vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor.xml \
     vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml
 
@@ -276,6 +271,17 @@ SELINUX_IGNORE_NEVERALLOWS := true
 # Kernel module partitions (needed with the prebuilt kernel)
 BOARD_USES_VENDOR_DLKMIMAGE := true
 BOARD_USES_SYSTEM_DLKMIMAGE := true
+
+# QTI common components (device/qcom/common/components.mk). Without this the
+# platform never pulls in the perf/telephony/av/... component makefiles.
+TARGET_COMMON_QTI_COMPONENTS := \
+    av \
+    bt \
+    perf \
+    telephony \
+    usb \
+    wfd \
+    wlan
 
 # Display: the kernel is prebuilt, so the synx/AiQE kernel UAPI headers are absent.
 # Building with the neo variable skips those kernel interfaces.
