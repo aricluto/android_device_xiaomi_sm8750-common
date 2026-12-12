@@ -31,11 +31,6 @@ install_symlink {
     symlink_target: "/vendor/etc/wifi/peach_v2/WCNSS_qcom_cfg.ini",
 }
 
-mkdir {
-    name: "vendor_modem_firmware_mountpoint",
-    dir: "modem_firmware",
-    vendor: true,
-}
 
 mkdir {
     name: "product_vm-system_mountpoint",

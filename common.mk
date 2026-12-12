@@ -4,6 +4,15 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# hardware/qcom-caf/sm8750 is intentionally not listed here: its modules live in a
+# separate soong namespace, so the audio package names resolve to the vendor blob
+# modules while the caf helper libraries are pulled in as dependencies.
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/qcom/wlan/qcwcn \
+    hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib \
+    vendor/xiaomi/sm8750-common \
+    vendor/xiaomi/haotian
+
 # Call the proprietary setup.
 $(call inherit-product, vendor/xiaomi/sm8750-common/sm8750-common-vendor.mk)
 
@@ -23,7 +32,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 # full AVF product package pulls in cuttlefish-only bootloader prebuilts.
 
 # Add common definitions for Qualcomm
-$(call inherit-product, hardware/qcom-caf/common/common.mk)
+# device/qcom/common/common.mk is already inherited through neoteric-target.
+# $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 # SHIPPING API
 BOARD_SHIPPING_API_LEVEL := 202404
@@ -97,6 +107,12 @@ PRODUCT_PACKAGES += \
     libpaleventnotifier \
     libpalipcservice \
     libtinyalsav2.vendor
+
+# The audio HAL makefiles from the 8750 tree expect these three AOSP variables,
+# which the Neoteric base does not define.
+LATEST_ANDROID_HARDWARE_AUDIO_EFFECT := android.hardware.audio.effect-V4-ndk
+LATEST_ANDROID_HARDWARE_COMMON := android.hardware.common-V2-ndk
+LATEST_ANDROID_HARDWARE_COMMON_FMQ := android.hardware.common.fmq-V2-ndk
 
 AUDIO_HAL_DIR := hardware/qcom-caf/sm8750/audio/primary-hal
 
@@ -212,13 +228,8 @@ PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
 
 # Lineage Health
 ifneq ($(filter haotian,$(TARGET_DEVICE)),)
-$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/xm_power/charger/smart_charge/smart_night)
 else
-$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/qcom-battery/night_charging)
 endif
-$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
-$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 
 PRODUCT_PACKAGES += \
     vendor.xiaomi.hardware.health-service.default
@@ -233,8 +244,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.memtrack-service
 
-# Mountpoint
-$(call soong_config_set,rfs,mpss_firmware_symlink_target,modem_firmware)
 
 PRODUCT_PACKAGES += \
     product_vm-system_mountpoint \
@@ -281,9 +290,7 @@ PRODUCT_COPY_FILES += \
 
 # PowerShare
 ifneq ($(filter %_haotian,$(TARGET_PRODUCT)),)
-$(call soong_config_set,lineage_powershare,powershare_path,/sys/class/xm_power/charger/wls_rev_charge/reverse_chg_mode)
 else ifneq ($(filter %_miro %_piano,$(TARGET_PRODUCT)),)
-$(call soong_config_set,lineage_powershare,powershare_path,/sys/class/qcom-battery/reverse_chg_mode)
 endif
 
 ifneq ($(filter %_haotian %_miro %_piano,$(TARGET_PRODUCT)),)
@@ -304,8 +311,6 @@ PRODUCT_PACKAGES += \
     vendor.qti.qspa-service
 
 ifeq ($(filter piano,$(TARGET_DEVICE)),)
-# Recovery
-$(call soong_config_set_bool,recovery,target_recovery_uses_qti_drm,true)
 endif
 
 # Rootdir
@@ -344,7 +349,11 @@ PRODUCT_COPY_FILES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    hardware/xiaomi
+    hardware/xiaomi \
+    vendor/qcom/opensource/arpal-lx \
+    vendor/qcom/opensource/agm \
+    vendor/qcom/opensource/audioreach-graphservices \
+    vendor/qcom/opensource/audio-hal/st-hal
 
 # Vndservice manager
 PRODUCT_PACKAGES += \
@@ -370,7 +379,6 @@ PRODUCT_PACKAGES += \
     xiaomi-telephony-stub
 
 PRODUCT_BOOT_JARS += \
-    telephony-ext \
     xiaomi-telephony-stub
 
 PRODUCT_COPY_FILES += \
@@ -452,8 +460,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES -= \
     audio.bluetooth.default
 
-# Double tap to wake
-$(call soong_config_set,qtipower,tap_to_wake_node,/sys/class/touch/touch_dev/gesture_double_tap_enabled)
 
 # 5G NR config (explicit SA+NSA via IQtiRadio)
 PRODUCT_PACKAGES += \

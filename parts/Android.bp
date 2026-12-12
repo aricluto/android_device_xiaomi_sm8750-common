@@ -16,7 +16,6 @@ android_app {
 
     static_libs: [
         "androidx.preference_preference",
-        "org.lineageos.settings.resources",
         "SettingsLib",
         "vendor.xiaomi.hw.touchfeature-V1-java",
     ],

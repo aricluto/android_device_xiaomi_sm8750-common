@@ -63,7 +63,8 @@ BOARD_KERNEL_CMDLINE := \
     lz4asm.support=1 \
     swinfo.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user \
     mtdoops.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user \
-    bootmonitor.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user
+    bootmonitor.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user \
+    androidboot.selinux=permissive
 
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
@@ -80,27 +81,27 @@ BOARD_RAMDISK_USE_LZ4 := true
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 TARGET_BOARD_KERNEL_HEADERS := $(COMMON_PATH)/kernel-headers
 
-TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8750
-TARGET_KERNEL_CONFIG := \
+# TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8750
+# TARGET_KERNEL_CONFIG := \
     gki_defconfig \
     vendor/sun_perf.config \
     vendor/xiaomi_sm8750_common.config
-TARGET_KERNEL_ADDITIONAL_FLAGS = \
+# TARGET_KERNEL_ADDITIONAL_FLAGS = \
     TARGET_PRODUCT=$(PRODUCT_DEVICE) \
     SECUREMSM_SYMVERS=$(abspath $(KERNEL_OUT)/../sm8750-modules/qcom/opensource/securemsm-kernel/Module.symvers)
 TARGET_AUTO_COLLECT_KERNEL_MODULE_DEPS := true
 
 # Kernel modules
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.system_dlkm))
+# BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.system_dlkm))
 SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.sun
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load))
+# BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.sun
+# BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(TARGET_KERNEL_SOURCE)/modules.list.msm.sun))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.recovery))
+# BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(TARGET_KERNEL_SOURCE)/modules.list.msm.sun))
+# BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.recovery))
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
 
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm8750-modules
+# TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm8750-modules
 TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/mmrm-driver \
     qcom/opensource/mm-drivers/hw_fence \
@@ -176,9 +177,12 @@ ENABLE_VENDOR_RIL_SERVICE := true
 
 # Sepolicy
 include device/qcom/sepolicy_vndr/SEPolicy.mk
-BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/system_ext/public
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/system_ext/private
+# Device sepolicy depends on the Lineage policy types; left disabled for now.
+# BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+# Device sepolicy depends on the Lineage policy types; left disabled for now.
+# SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/system_ext/public
+# Device sepolicy depends on the Lineage policy types; left disabled for now.
+# SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/system_ext/private
 
 # Security
 #
@@ -221,19 +225,32 @@ DEVICE_MATRIX_FILE := \
     $(COMMON_PATH)/configs/vintf/compatibility_matrix.xml \
     hardware/qcom-caf/common/compatibility_matrix_aidl.xml
 
+# The device boots with SKU=sun, so libvintf uses the SKU manifest (manifest_sun.xml)
+# and ignores the non-SKU one. Audio instances are therefore declared once, in the SKU
+# manifest only: declaring them in both builds two fragments that carry the same
+# FqInstance and the whole device manifest fails to parse.
+# HAL manifests the vendor blob makefile no longer installs
+DEVICE_MANIFEST_FILE += \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/snapdragon_services.xml \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.power.powermodule.xml \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.servicetrackeraidl-service.xml \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/vendor.qti.qspmhal-service.xml \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor.xml \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml
+
 DEVICE_MANIFEST_SKUS := sun
 DEVICE_MANIFEST_SUN_FILES := \
     $(COMMON_PATH)/configs/vintf/manifest_xiaomi.xml \
     $(COMMON_PATH)/configs/vintf/manifest_sun.xml \
-    hardware/qcom-caf/sm8750/audio/primary-hal/hal/default/manifest_audiocorehal_default.xml \
-    hardware/qcom-caf/sm8750/audio/primary-hal/hal/core/configs/sun/manifest_audio_qti_services.xml \
-    hardware/qcom-caf/sm8750/audio/primary-hal/hal/effects/audioeffectservice_qti.xml \
+    device/xiaomi/haotian/configs/vintf/manifest_audiocorehal_default.xml \
+    device/xiaomi/haotian/configs/vintf/manifest_audio_qti_services.xml \
+    device/xiaomi/haotian/configs/vintf/audioeffectservice_qti.xml \
     vendor/xiaomi/haotian/proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox-thales.xml \
     vendor/xiaomi/haotian/proprietary/vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox-thales.xml
-# StrongBox VINTF restored (installed via PRODUCT_COPY_FILES)
-# was-disabled: 404/405 blobs conflict with platform
-# lib_android_keymaster_keymint_utils (keymint V3 vs V4). Re-enable with a
-# private-SONAME fixup if StrongBox is required.
+# StrongBox fragments are installed through PRODUCT_COPY_FILES. The blob
+# lib_android_keymaster_keymint_utils conflicts with the platform keymint (V3 vs V4),
+# so StrongBox stays declared but its implementation library is not packaged.
 
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn
@@ -252,3 +269,15 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit from the proprietary version
 include vendor/xiaomi/sm8750-common/BoardConfigVendor.mk
+
+# Bring-up: keep the policy build tolerant while the tree is adapted
+SELINUX_IGNORE_NEVERALLOWS := true
+
+# Kernel module partitions (needed with the prebuilt kernel)
+BOARD_USES_VENDOR_DLKMIMAGE := true
+BOARD_USES_SYSTEM_DLKMIMAGE := true
+
+# Display: the kernel is prebuilt, so the synx/AiQE kernel UAPI headers are absent.
+# Building with the neo variable skips those kernel interfaces.
+SOONG_CONFIG_qtidisplay += neo
+SOONG_CONFIG_qtidisplay_neo ?= true

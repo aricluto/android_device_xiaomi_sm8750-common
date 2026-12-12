@@ -1,21 +1,24 @@
-# debrand/ — 去品牌补丁集
+# debrand/ — removal of the LineageOS surface
 
-把 LineageOS/第三方 ROM 的命名痕迹从构建产物里去掉（包名、权限、服务、HAL、广播、SELinux 类型、资源）。
+Removes the LineageOS / third-party ROM naming left in the build output: package names,
+permissions, services, HAL names, broadcasts, SELinux types and resources.
 
-## 用法
+## Usage
 
 ```bash
-# 在一棵干净的 repo sync 上应用（幂等，已应用的会跳过）
+# apply on a clean repo sync (idempotent; already applied patches are skipped)
 bash apply-patches.sh debrand
 
-# 回退（本地想用回 lineage 原名调试时）
+# revert, e.g. to test locally with the original names
 bash apply-patches.sh debrand-revert
 ```
 
-## 注意
+## Notes
 
-- `packages_apps_ParanoidSense` 的补丁带 **二进制**（`lib/vendorImplPrebuilt.jar` 的常量池被重写过），
-  必须用 `git diff --binary` 导出，否则 apply 会失败。
-- 改名前请确认对应仓的 `git status` 是干净的，回退时按补丁逆序应用。
-- 与 `upstream/` 分开：`upstream/` 放功能性改动（MiuiCamera、telephony、pixel_gms 等），
-  与本开关无关。
+- The `packages_apps_ParanoidSense` patch contains binary data (the constant pool of
+  `lib/vendorImplPrebuilt.jar` is rewritten), so it must be exported with
+  `git diff --binary`; otherwise applying it fails.
+- Make sure `git status` is clean in the affected repositories before applying, and
+  revert in reverse patch order.
+- Kept separate from `upstream/`, which carries functional changes (MiuiCamera,
+  telephony, pixel_gms, ...) and is unrelated to this switch.
