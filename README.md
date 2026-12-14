@@ -1,6 +1,8 @@
-# Common Device Configuration for Xiaomi SM8750 Devices (`lineage-24.0`)
+# Common Device Configuration for Xiaomi SM8750 Devices (`neoteric-cnb`)
 
-Common device tree for building **LineageOS 24.0 (Android 17)** for Qualcomm SM8750 (`sun`) Xiaomi flagship devices.
+Common device tree for building **Neoteric OS (CLO QSSI 17, Android 17)** for Qualcomm SM8750 (`sun`) Xiaomi flagship devices.
+
+> **Branch layout**: this branch (`neoteric-cnb`) carries the Neoteric CLO bring-up. The LineageOS 24.0 variant lives on `lineage-24.0` and keeps its own README.
 
 ## Supported Devices
 
