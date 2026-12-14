@@ -95,4 +95,111 @@
     <string name="color_adjust_contrast_summary">Applied around the mid grey point</string>
     <string name="color_adjust_reset_title">Reset to defaults</string>
     <string name="color_adjust_reset_summary">Restore all color adjustment sliders to 100</string>
+
+    <!-- Dolby Atmos -->
+    <string name="dolby_title">Dolby Atmos</string>
+    <string name="dolby_summary">Audio profiles, equalizer and surround enhancements</string>
+    <string name="dolby_unavailable_summary">Dolby audio effect is unavailable right now.</string>
+    <string name="dolby_enable_title">Use Dolby Atmos</string>
+    <string name="dolby_profile_title">Profile</string>
+    <string name="dolby_profile_dynamic">Dynamic</string>
+    <string name="dolby_profile_movie">Movie</string>
+    <string name="dolby_profile_music">Music</string>
+    <string name="dolby_profile_custom">Custom</string>
+    <string name="dolby_category_presets">Equalizer &amp; presets</string>
+    <string name="dolby_ieq_title">Intelligent equalizer</string>
+    <string name="dolby_ieq_off">Off</string>
+    <string name="dolby_ieq_detailed">Detailed</string>
+    <string name="dolby_ieq_balanced">Balanced</string>
+    <string name="dolby_ieq_warm">Warm</string>
+    <string name="dolby_geq_title">Graphic equalizer</string>
+    <string name="dolby_geq_off_summary">Off</string>
+    <string name="dolby_geq_enable_title">Use graphic equalizer</string>
+    <string name="dolby_geq_preset_title">Preset</string>
+    <string name="dolby_geq_bands_title">Frequency bands (-12 to +12 dB)</string>
+    <string name="dolby_geq_preset_flat">Flat</string>
+    <string name="dolby_geq_preset_bass">Bass boost</string>
+    <string name="dolby_geq_preset_vocal">Vocal</string>
+    <string name="dolby_geq_preset_pop">Pop</string>
+    <string name="dolby_geq_preset_rock">Rock</string>
+    <string name="dolby_geq_preset_jazz">Jazz</string>
+    <string name="dolby_geq_preset_classical">Classical</string>
+    <string name="dolby_geq_preset_custom">Custom</string>
+    <string name="dolby_geq_reset_title">Reset bands</string>
+    <string name="dolby_geq_reset_summary">Set all 10 frequency bands back to 0 dB</string>
+    <string name="dolby_geq_reset_done">Equalizer bands reset</string>
+    <string name="dolby_category_enhancements">Sound enhancements</string>
+    <string name="dolby_bass_enhancer_title">Bass enhancer</string>
+    <string name="dolby_bass_enhancer_summary">Boost low-frequency response</string>
+    <string name="dolby_virtual_bass_title">Virtual bass</string>
+    <string name="dolby_virtual_bass_summary">Extend perceived bass on compact speakers</string>
+    <string name="dolby_volume_leveler_title">Volume leveler</string>
+    <string name="dolby_volume_leveler_summary">Keep playback volume consistent across content</string>
+    <string name="dolby_volume_leveler_amount_title">Volume leveler intensity</string>
+    <string name="dolby_dialogue_enhancer_title">Dialogue enhancer</string>
+    <string name="dolby_dialogue_enhancer_summary">Make speech clearer in movies and videos</string>
+    <string name="dolby_dialogue_enhancer_amount_title">Dialogue boost level</string>
+    <string name="dolby_headphone_virtualizer_title">Headphone surround virtualizer</string>
+    <string name="dolby_headphone_virtualizer_summary">Spatialize multichannel audio on headphones</string>
+    <string name="dolby_speaker_virtualizer_title">Speaker surround virtualizer</string>
+    <string name="dolby_speaker_virtualizer_summary">Widen soundstage on built-in stereo speakers</string>
+    <string name="dolby_ieq_amount_title">Intelligent equalizer intensity</string>
+    <string name="dolby_reverb_suppression_title">Reverb suppression</string>
+    <string name="dolby_reverb_suppression_summary">Reduce room echo and excessive reverberation</string>
+    <string name="dolby_reverb_suppression_amount_title">Reverb suppression strength</string>
+    <string name="dolby_level_summary">%1$d / %2$d</string>
+    <string name="dolby_reset_title">Reset current profile</string>
+    <string name="dolby_reset_summary">Restore stock tuning defaults for the selected profile</string>
+    <string name="dolby_reset_done">Current profile reset to defaults</string>
+    <string name="dolby_apply_failed">Failed to apply Dolby setting</string>
+    <string name="dolby_tile_on">On</string>
+    <string name="dolby_tile_off">Off</string>
+    <string name="dolby_tile_unavailable">Unavailable</string>
+
+    <string-array name="dolby_profile_entries">
+        <item>@string/dolby_profile_dynamic</item>
+        <item>@string/dolby_profile_movie</item>
+        <item>@string/dolby_profile_music</item>
+        <item>@string/dolby_profile_custom</item>
+    </string-array>
+    <string-array name="dolby_profile_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="dolby_ieq_entries">
+        <item>@string/dolby_ieq_off</item>
+        <item>@string/dolby_ieq_detailed</item>
+        <item>@string/dolby_ieq_balanced</item>
+        <item>@string/dolby_ieq_warm</item>
+    </string-array>
+    <string-array name="dolby_ieq_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="dolby_geq_preset_entries">
+        <item>@string/dolby_geq_preset_flat</item>
+        <item>@string/dolby_geq_preset_bass</item>
+        <item>@string/dolby_geq_preset_vocal</item>
+        <item>@string/dolby_geq_preset_pop</item>
+        <item>@string/dolby_geq_preset_rock</item>
+        <item>@string/dolby_geq_preset_jazz</item>
+        <item>@string/dolby_geq_preset_classical</item>
+        <item>@string/dolby_geq_preset_custom</item>
+    </string-array>
+    <string-array name="dolby_geq_preset_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
 </resources>
