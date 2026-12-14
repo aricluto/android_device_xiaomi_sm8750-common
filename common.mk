@@ -385,9 +385,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/xiaomi \
-    vendor/qcom/opensource/arpal-lx \
-    vendor/qcom/opensource/agm \
-    vendor/qcom/opensource/audioreach-graphservices \
     vendor/qcom/opensource/audio-hal/st-hal
 
 # Vndservice manager
