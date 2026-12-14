@@ -66,6 +66,7 @@ final class DolbyEffectClient {
 
     private final Object mLock = new Object();
     private AudioEffect mEffect;
+    private boolean mSyncedEnabled;
 
     static boolean isEffectPresent() {
         try {
@@ -105,6 +106,7 @@ final class DolbyEffectClient {
                         effect.setEnabled(false);
                     }
                     if (status == AudioEffect.SUCCESS) {
+                        mSyncedEnabled = true;
                         return true;
                     }
                     Log.w(TAG, "setDsOn(" + enabled + ") status=" + status);
@@ -126,7 +128,31 @@ final class DolbyEffectClient {
         if (out == null) {
             return null;
         }
-        return out[0] != 0;
+        final boolean dsOn = out[0] != 0;
+        syncEffectEnabledIfNeeded(dsOn);
+        return dsOn;
+    }
+
+    void syncEffectEnabledIfNeeded(boolean enabled) {
+        synchronized (mLock) {
+            if (mSyncedEnabled) {
+                return;
+            }
+            final AudioEffect effect = ensureEffectLocked();
+            if (effect == null) {
+                return;
+            }
+            try {
+                final int status = effect.setEnabled(enabled);
+                if (status == AudioEffect.SUCCESS || status == AudioEffect.ALREADY_EXISTS) {
+                    mSyncedEnabled = true;
+                } else {
+                    Log.w(TAG, "syncEffectEnabled(" + enabled + ") status=" + status);
+                }
+            } catch (RuntimeException e) {
+                Log.w(TAG, "syncEffectEnabled failed", e);
+            }
+        }
     }
 
     boolean setSelectedProfile(int profile) {
@@ -281,6 +307,7 @@ final class DolbyEffectClient {
     }
 
     private void releaseEffectLocked() {
+        mSyncedEnabled = false;
         if (mEffect != null) {
             try {
                 mEffect.release();

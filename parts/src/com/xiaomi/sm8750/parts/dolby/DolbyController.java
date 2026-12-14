@@ -106,6 +106,13 @@ public final class DolbyController {
         }
         if (controller.mPrefs.getBoolean(KEY_CONFIGURED, false)) {
             controller.applySavedState();
+        } else {
+            // First boot: sync AudioEffect enable state with DMS default (OP_DS_ON)
+            // so HW DAP (QdspDriver::setEnabled) is actually activated.
+            final Boolean live = controller.mClient.getDsOn();
+            if (Boolean.TRUE.equals(live)) {
+                controller.mClient.setDsOn(true);
+            }
         }
     }
 
@@ -118,7 +125,11 @@ public final class DolbyController {
 
     public synchronized boolean isEnabled() {
         if (mPrefs.contains(KEY_ENABLED)) {
-            return mPrefs.getBoolean(KEY_ENABLED, true);
+            final boolean enabled = mPrefs.getBoolean(KEY_ENABLED, true);
+            if (isAvailable()) {
+                mClient.syncEffectEnabledIfNeeded(enabled);
+            }
+            return enabled;
         }
         final Boolean live = isAvailable() ? mClient.getDsOn() : null;
         return live != null ? live : true;
