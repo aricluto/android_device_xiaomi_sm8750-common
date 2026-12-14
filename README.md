@@ -2,6 +2,8 @@
 
 Common device tree for building **LineageOS 24.0 (Android 17)** for Qualcomm SM8750 (`sun`) Xiaomi flagship devices.
 
+> **Branch layout**: this branch (`lineage-24.0`) is the LineageOS 24.0 variant. The Neoteric CLO bring-up lives on `neoteric-cnb`, which carries its own README and manifest.
+
 ## Supported Devices
 
 - **Xiaomi 15 Pro (`haotian`)** — HyperOS 4 (`OS4.0.4.0.XOBCNXM`) baseline
