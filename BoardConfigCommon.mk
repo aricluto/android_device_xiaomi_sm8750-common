@@ -286,4 +286,8 @@ TARGET_COMMON_QTI_COMPONENTS := \
 # Display: the kernel is prebuilt, so the synx/AiQE kernel UAPI headers are absent.
 # Building with the neo variable skips those kernel interfaces.
 SOONG_CONFIG_qtidisplay += neo
+# Match the CLO display-core (08900) handshake: the composer must be built
+# for HWC 3.3, otherwise Prepare()/Commit() fall out of step.
+SOONG_CONFIG_qtidisplay += composer_version
+SOONG_CONFIG_qtidisplay_composer_version := v3_3
 SOONG_CONFIG_qtidisplay_neo ?= true
