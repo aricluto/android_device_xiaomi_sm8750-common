@@ -63,8 +63,7 @@ BOARD_KERNEL_CMDLINE := \
     lz4asm.support=1 \
     swinfo.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user \
     mtdoops.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user \
-    bootmonitor.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user \
-    androidboot.selinux=permissive
+    bootmonitor.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user
 
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
@@ -177,12 +176,9 @@ ENABLE_VENDOR_RIL_SERVICE := true
 
 # Sepolicy
 include device/qcom/sepolicy_vndr/SEPolicy.mk
-# Device sepolicy depends on the Lineage policy types; left disabled for now.
-# BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
-# Device sepolicy depends on the Lineage policy types; left disabled for now.
-# SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/system_ext/public
-# Device sepolicy depends on the Lineage policy types; left disabled for now.
-# SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/system_ext/private
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/system_ext/public
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/system_ext/private
 
 # Security
 #
