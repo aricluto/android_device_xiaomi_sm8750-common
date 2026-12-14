@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/dolby_title">
+
+    <Preference
+        android:key="dolby_unavailable"
+        android:summary="@string/dolby_unavailable_summary"
+        android:selectable="false"
+        app:isPreferenceVisible="false" />
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="dolby_enabled"
+        android:title="@string/dolby_enable_title"
+        android:persistent="false" />
+
+    <ListPreference
+        android:key="dolby_profile"
+        android:title="@string/dolby_profile_title"
+        android:entries="@array/dolby_profile_entries"
+        android:entryValues="@array/dolby_profile_values"
+        android:persistent="false" />
+
+    <PreferenceCategory
+        android:key="dolby_category_presets"
+        android:title="@string/dolby_category_presets">
+
+        <ListPreference
+            android:key="dolby_ieq"
+            android:title="@string/dolby_ieq_title"
+            android:entries="@array/dolby_ieq_entries"
+            android:entryValues="@array/dolby_ieq_values"
+            android:persistent="false" />
+
+        <SeekBarPreference
+            android:key="dolby_ieq_amount"
+            android:title="@string/dolby_ieq_amount_title"
+            android:max="16"
+            android:defaultValue="6"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="false"
+            android:persistent="false" />
+
+        <Preference
+            android:key="dolby_geq"
+            android:title="@string/dolby_geq_title"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="dolby_category_enhancements"
+        android:title="@string/dolby_category_enhancements">
+
+        <SwitchPreferenceCompat
+            android:key="dolby_bass_enhancer"
+            android:title="@string/dolby_bass_enhancer_title"
+            android:summary="@string/dolby_bass_enhancer_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_virtual_bass"
+            android:title="@string/dolby_virtual_bass_title"
+            android:summary="@string/dolby_virtual_bass_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_volume_leveler"
+            android:title="@string/dolby_volume_leveler_title"
+            android:summary="@string/dolby_volume_leveler_summary"
+            android:persistent="false" />
+
+        <SeekBarPreference
+            android:key="dolby_volume_leveler_amount"
+            android:title="@string/dolby_volume_leveler_amount_title"
+            android:max="10"
+            android:defaultValue="4"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="false"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_dialogue_enhancer"
+            android:title="@string/dolby_dialogue_enhancer_title"
+            android:summary="@string/dolby_dialogue_enhancer_summary"
+            android:persistent="false" />
+
+        <SeekBarPreference
+            android:key="dolby_dialogue_enhancer_amount"
+            android:title="@string/dolby_dialogue_enhancer_amount_title"
+            android:max="12"
+            android:defaultValue="6"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="false"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_headphone_virtualizer"
+            android:title="@string/dolby_headphone_virtualizer_title"
+            android:summary="@string/dolby_headphone_virtualizer_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_speaker_virtualizer"
+            android:title="@string/dolby_speaker_virtualizer_title"
+            android:summary="@string/dolby_speaker_virtualizer_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="dolby_reverb_suppression"
+            android:title="@string/dolby_reverb_suppression_title"
+            android:summary="@string/dolby_reverb_suppression_summary"
+            android:persistent="false" />
+
+        <SeekBarPreference
+            android:key="dolby_reverb_suppression_amount"
+            android:title="@string/dolby_reverb_suppression_amount_title"
+            android:max="9"
+            android:defaultValue="9"
+            app:min="0"
+            app:seekBarIncrement="1"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="false"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <Preference
+        android:key="dolby_reset"
+        android:title="@string/dolby_reset_title"
+        android:summary="@string/dolby_reset_summary"
+        android:persistent="false" />
+
+</PreferenceScreen>

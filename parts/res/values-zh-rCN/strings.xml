@@ -73,4 +73,89 @@
     <string name="color_adjust_contrast_summary">以中灰点为中心调整对比度</string>
     <string name="color_adjust_reset_title">恢复默认</string>
     <string name="color_adjust_reset_summary">将所有色彩调整滑块重置为 100</string>
+
+    <!-- Dolby Atmos -->
+    <string name="dolby_title">杜比全景声</string>
+    <string name="dolby_summary">场景模式、均衡器与环绕音效增强</string>
+    <string name="dolby_unavailable_summary">杜比音效服务当前不可用。</string>
+    <string name="dolby_enable_title">开启杜比全景声</string>
+    <string name="dolby_profile_title">场景模式</string>
+    <string name="dolby_profile_dynamic">智能动态</string>
+    <string name="dolby_profile_movie">视频</string>
+    <string name="dolby_profile_music">音乐</string>
+    <string name="dolby_profile_custom">自定义</string>
+    <string name="dolby_category_presets">均衡器与预设</string>
+    <string name="dolby_ieq_title">智能均衡器</string>
+    <string name="dolby_ieq_off">关闭</string>
+    <string name="dolby_ieq_detailed">清晰</string>
+    <string name="dolby_ieq_balanced">均衡</string>
+    <string name="dolby_ieq_warm">温暖</string>
+    <string name="dolby_geq_title">图形均衡器</string>
+    <string name="dolby_geq_off_summary">已关闭</string>
+    <string name="dolby_geq_enable_title">开启图形均衡器</string>
+    <string name="dolby_geq_preset_title">均衡器预设</string>
+    <string name="dolby_geq_bands_title">频段增益（-12 至 +12 dB）</string>
+    <string name="dolby_geq_preset_flat">平坦</string>
+    <string name="dolby_geq_preset_bass">重低音</string>
+    <string name="dolby_geq_preset_vocal">人声</string>
+    <string name="dolby_geq_preset_pop">流行</string>
+    <string name="dolby_geq_preset_rock">摇滚</string>
+    <string name="dolby_geq_preset_jazz">爵士</string>
+    <string name="dolby_geq_preset_classical">古典</string>
+    <string name="dolby_geq_preset_custom">自定义</string>
+    <string name="dolby_geq_reset_title">重置频段</string>
+    <string name="dolby_geq_reset_summary">将全部 10 个频段归零至 0 dB</string>
+    <string name="dolby_geq_reset_done">均衡器频段已归零</string>
+    <string name="dolby_category_enhancements">声学增强</string>
+    <string name="dolby_bass_enhancer_title">低音增强</string>
+    <string name="dolby_bass_enhancer_summary">提升低频量感与下潜</string>
+    <string name="dolby_virtual_bass_title">虚拟低音</string>
+    <string name="dolby_virtual_bass_summary">在手机扬声器上延伸低频听感</string>
+    <string name="dolby_volume_leveler_title">音量平衡</string>
+    <string name="dolby_volume_leveler_summary">使不同内容的回放响度保持平稳</string>
+    <string name="dolby_volume_leveler_amount_title">音量平衡强度</string>
+    <string name="dolby_dialogue_enhancer_title">人声增强</string>
+    <string name="dolby_dialogue_enhancer_summary">在影视和视频中突出人声对白</string>
+    <string name="dolby_dialogue_enhancer_amount_title">人声增强强度</string>
+    <string name="dolby_headphone_virtualizer_title">耳机环绕声</string>
+    <string name="dolby_headphone_virtualizer_summary">在耳机输出中启用空间环绕效果</string>
+    <string name="dolby_speaker_virtualizer_title">扬声器环绕声</string>
+    <string name="dolby_speaker_virtualizer_summary">展宽内置双扬声器声场</string>
+    <string name="dolby_ieq_amount_title">智能均衡器强度</string>
+    <string name="dolby_reverb_suppression_title">混响抑制</string>
+    <string name="dolby_reverb_suppression_summary">降低房间回声与过多混响</string>
+    <string name="dolby_reverb_suppression_amount_title">混响抑制强度</string>
+    <string name="dolby_level_summary">%1$d / %2$d</string>
+    <string name="dolby_reset_title">重置当前场景</string>
+    <string name="dolby_reset_summary">将当前场景恢复为原厂默认调音参数</string>
+    <string name="dolby_reset_done">已重置当前场景参数</string>
+    <string name="dolby_apply_failed">应用杜比设置失败</string>
+    <string name="dolby_tile_on">已开启</string>
+    <string name="dolby_tile_off">已关闭</string>
+    <string name="dolby_tile_unavailable">不可用</string>
+
+    <string-array name="dolby_profile_entries">
+        <item>@string/dolby_profile_dynamic</item>
+        <item>@string/dolby_profile_movie</item>
+        <item>@string/dolby_profile_music</item>
+        <item>@string/dolby_profile_custom</item>
+    </string-array>
+
+    <string-array name="dolby_ieq_entries">
+        <item>@string/dolby_ieq_off</item>
+        <item>@string/dolby_ieq_detailed</item>
+        <item>@string/dolby_ieq_balanced</item>
+        <item>@string/dolby_ieq_warm</item>
+    </string-array>
+
+    <string-array name="dolby_geq_preset_entries">
+        <item>@string/dolby_geq_preset_flat</item>
+        <item>@string/dolby_geq_preset_bass</item>
+        <item>@string/dolby_geq_preset_vocal</item>
+        <item>@string/dolby_geq_preset_pop</item>
+        <item>@string/dolby_geq_preset_rock</item>
+        <item>@string/dolby_geq_preset_jazz</item>
+        <item>@string/dolby_geq_preset_classical</item>
+        <item>@string/dolby_geq_preset_custom</item>
+    </string-array>
 </resources>

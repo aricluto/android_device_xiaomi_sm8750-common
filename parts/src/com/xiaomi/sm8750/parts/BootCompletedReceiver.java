@@ -23,6 +23,7 @@ import android.content.Intent;
 import android.util.Log;
 
 import com.xiaomi.sm8750.parts.coloradjust.ColorAdjustUtils;
+import com.xiaomi.sm8750.parts.dolby.DolbyController;
 import com.xiaomi.sm8750.parts.fpsinfo.FpsInfoUtils;
 import com.xiaomi.sm8750.parts.refreshrate.RefreshRateUtils;
 import com.xiaomi.sm8750.parts.saturation.SaturationUtils;
@@ -43,5 +44,6 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         ColorAdjustUtils.onBootCompleted(context);
         RefreshRateUtils.onBootCompleted(context);
         FpsInfoUtils.onBootCompleted(context);
+        DolbyController.onBootCompleted(context);
     }
 }
