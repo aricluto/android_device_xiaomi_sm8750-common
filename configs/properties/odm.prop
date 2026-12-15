@@ -113,9 +113,10 @@ sys.displayfeature.entry.enable=true
 vendor.wv.oemcrypto.debug.enable_prov40=true
 
 # Graphics
-# Stock uses 110 ms for HyperOS' own LTPO state machine; AOSP has none, so
-# use the platform default and let the panel idle less aggressively.
-debug.sf.set_idle_timer_ms=300
+# Balanced discrete-LTPO idle timer (800 ms): avoids rapid 120 <-> 24 Hz
+# ping-pong during pauses while still letting static content drop promptly.
+# Keep ro.surface_flinger.* so debug.sf.set_idle_timer_ms remains runtime-overridable.
+ro.surface_flinger.set_idle_timer_ms=800
 persist.vendor.dc_backlight.enable=false
 persist.vendor.dc_backlight.threshold=0
 
