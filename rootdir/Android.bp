@@ -32,6 +32,13 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "init.sm8750.perf.rc",
+    src: "etc/init.sm8750.perf.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
     name: "init.xiaomi.rc",
     src: "etc/init.xiaomi.rc",
     sub_dir: "init/hw",
@@ -42,6 +49,12 @@ prebuilt_etc {
     name: "ueventd.qcom.rc",
     filename: "ueventd.rc",
     src: "etc/ueventd.qcom.rc",
+    vendor: true,
+}
+
+sh_binary {
+    name: "init.sm8750.perf.sh",
+    src: "bin/init.sm8750.perf.sh",
     vendor: true,
 }
 
