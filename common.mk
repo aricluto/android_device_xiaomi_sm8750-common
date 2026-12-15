@@ -37,11 +37,6 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 # makes the modem read the wrong mcfg_hw and report NO_RF_CALIBRATION_INFO.
 $(call soong_config_set,rfs,mpss_firmware_symlink_target,modem_firmware)
 
-# Add common definitions for Qualcomm (linker config + rfs symlink set), as the
-# working reference tree does. The duplicate dexpreopt rules we hit earlier came from a
-# duplicated telephony-ext entry, not from this include.
-$(call inherit-product, hardware/qcom-caf/common/common.mk)
-
 # Camera: the vendor camera HAL is a prebuilt blob stack, but it links against the
 # AOSP AIDL/HIDL interfaces and the cameraservice/libcamera_* vendor variants below.
 # These used to live in the orphan sun.mk and were never packaged.
@@ -311,12 +306,7 @@ PRODUCT_PACKAGES += \
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# Power
-PRODUCT_PACKAGES += \
-    android.hardware.power-service-qti
-
-PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/power/config/sun/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
+# PowerHAL & powerhint.xml are provided by device/qcom/common -> vendor/qcom/opensource/power.
 
 # PowerShare
 ifneq ($(filter %_haotian %_miro %_piano,$(TARGET_PRODUCT)),)
@@ -377,27 +367,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/xiaomi \
     vendor/qcom/opensource/audio-hal/st-hal
 
-# Vndservice manager
-PRODUCT_PACKAGES += \
-    vndservicemanager
-
-# Telephony
-PRODUCT_PACKAGES += \
-    extphonelib \
-    extphonelib-product \
-    extphonelib.xml \
-    extphonelib_product.xml \
-    ims-ext-common \
-    ims_ext_common.xml \
-    qti-telephony-hidl-wrapper \
-    qti-telephony-hidl-wrapper-prd \
-    qti_telephony_hidl_wrapper.xml \
-    qti_telephony_hidl_wrapper_prd.xml \
-    qti-telephony-utils \
-    qti-telephony-utils-prd \
-    qti_telephony_utils.xml \
-    qti_telephony_utils_prd.xml
-
+# Telephony (CLO telephony packages are inherited from neoteric-target.mk)
 PRODUCT_BOOT_JARS += \
     xiaomi-telephony-stub
 
@@ -455,7 +425,6 @@ PRODUCT_PACKAGES += \
     hostapd \
     hostapd_cli \
     libwifi-hal-qcom \
-    libwpa_client \
     wpa_cli \
     wpa_supplicant \
     libpasn \
@@ -472,10 +441,6 @@ PRODUCT_PACKAGES += \
     firmware_wlanmdsp.otaupdate_symlink \
     firmware_wlan_mac.bin_symlink \
     firmware_WCNSS_qcom_cfg.ini_symlink
-
-# WiFi Display
-PRODUCT_PACKAGES += \
-    libwfdaac_vendor
 
 # Bluetooth audio is provided by stock QTI/Xiaomi AIDL v4 prebuilts. The
 # AOSP legacy audio.bluetooth.default module is unused by the stock AIDL audio

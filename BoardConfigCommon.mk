@@ -80,60 +80,6 @@ BOARD_RAMDISK_USE_LZ4 := true
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 TARGET_BOARD_KERNEL_HEADERS := $(COMMON_PATH)/kernel-headers
 
-# TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8750
-# TARGET_KERNEL_CONFIG := \
-    gki_defconfig \
-    vendor/sun_perf.config \
-    vendor/xiaomi_sm8750_common.config
-# TARGET_KERNEL_ADDITIONAL_FLAGS = \
-    TARGET_PRODUCT=$(PRODUCT_DEVICE) \
-    SECUREMSM_SYMVERS=$(abspath $(KERNEL_OUT)/../sm8750-modules/qcom/opensource/securemsm-kernel/Module.symvers)
-TARGET_AUTO_COLLECT_KERNEL_MODULE_DEPS := true
-
-# Kernel modules
-# BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.system_dlkm))
-SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
-# BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.sun
-# BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
-# BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(TARGET_KERNEL_SOURCE)/modules.list.msm.sun))
-# BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.recovery))
-BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
-
-# TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/sm8750-modules
-TARGET_KERNEL_EXT_MODULES := \
-    qcom/opensource/mmrm-driver \
-    qcom/opensource/mm-drivers/hw_fence \
-    qcom/opensource/mm-drivers/msm_ext_display \
-    qcom/opensource/mm-drivers/sync_fence \
-    qcom/opensource/audio-kernel \
-    qcom/opensource/securemsm-kernel \
-    qcom/opensource/synx-kernel \
-    qcom/opensource/camera-kernel \
-    qcom/opensource/data-kernel/drivers/smem-mailbox \
-    qcom/opensource/datarmnet-ext/mem \
-    qcom/opensource/dataipa/drivers/platform/msm \
-    qcom/opensource/datarmnet/core \
-    qcom/opensource/datarmnet-ext/aps \
-    qcom/opensource/datarmnet-ext/offload \
-    qcom/opensource/datarmnet-ext/perf \
-    qcom/opensource/datarmnet-ext/perf_tether \
-    qcom/opensource/datarmnet-ext/sch \
-    qcom/opensource/datarmnet-ext/shs \
-    qcom/opensource/datarmnet-ext/wlan \
-    qcom/opensource/display-drivers/msm \
-    qcom/opensource/dsp-kernel \
-    qcom/opensource/eva-kernel \
-    qcom/opensource/graphics-kernel \
-    qcom/opensource/spu-kernel \
-    qcom/opensource/video-driver \
-    qcom/opensource/wlan/platform \
-    qcom/opensource/wlan/qcacld-3.0/.peach_v2 \
-    qcom/opensource/bt-kernel \
-    st/opensource/driver \
-    st/opensource/eSE-driver \
-    qcom/opensource/touch-drivers
-
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
 
@@ -268,16 +214,8 @@ SELINUX_IGNORE_NEVERALLOWS := true
 BOARD_USES_VENDOR_DLKMIMAGE := true
 BOARD_USES_SYSTEM_DLKMIMAGE := true
 
-# QTI common components (device/qcom/common/components.mk). Without this the
-# platform never pulls in the perf/telephony/av/... component makefiles.
-TARGET_COMMON_QTI_COMPONENTS := \
-    av \
-    bt \
-    perf \
-    telephony \
-    usb \
-    wfd \
-    wlan
+# QTI common components (device/qcom/common/components.mk) are evaluated
+# before BoardConfig during product config parsing, and are set in haotian.mk.
 
 # Display: the kernel is prebuilt, so the synx/AiQE kernel UAPI headers are absent.
 # Building with the neo variable skips those kernel interfaces.
