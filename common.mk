@@ -9,7 +9,6 @@
 # modules while the caf helper libraries are pulled in as dependencies.
 PRODUCT_SOONG_NAMESPACES += \
     vendor/qcom/opensource/data-ipa-cfg-mgr \
-    vendor/qcom/opensource/data-ipa-cfg-mgr-legacy \
     hardware/qcom/wlan/qcwcn \
     hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib \
     vendor/xiaomi/sm8750-common \
@@ -244,7 +243,7 @@ PRODUCT_PACKAGES += \
 
 # IR Blaster
 PRODUCT_PACKAGES += \
-    android.hardware.ir-service.example
+    android.hardware.ir-service.xiaomi
 
 PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.consumerir.xml
@@ -261,11 +260,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
     $(LOCAL_PATH)/configs/linker.config.json
 
-# Lineage Health
-ifneq ($(filter haotian,$(TARGET_DEVICE)),)
-else
-endif
-
+# Xiaomi Health
 PRODUCT_PACKAGES += \
     vendor.xiaomi.hardware.health-service.default
 
@@ -324,10 +319,6 @@ PRODUCT_COPY_FILES += \
     vendor/qcom/opensource/power/config/sun/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml
 
 # PowerShare
-ifneq ($(filter %_haotian,$(TARGET_PRODUCT)),)
-else ifneq ($(filter %_miro %_piano,$(TARGET_PRODUCT)),)
-endif
-
 ifneq ($(filter %_haotian %_miro %_piano,$(TARGET_PRODUCT)),)
 PRODUCT_PACKAGES += \
     vendor.xiaomi.hardware.powershare-service.default
@@ -345,14 +336,13 @@ PRODUCT_PACKAGES += \
     qspa_vendor.rc \
     vendor.qti.qspa-service
 
-ifeq ($(filter piano,$(TARGET_DEVICE)),)
-endif
-
 # Rootdir
 PRODUCT_PACKAGES += \
     fstab.qcom \
     init.recovery.qcom.rc \
     init.qcom.rc \
+    init.sm8750.perf.rc \
+    init.sm8750.perf.sh \
     init.target.rc \
     init.xiaomi.rc \
     system_dlkm_modprobe.sh \
