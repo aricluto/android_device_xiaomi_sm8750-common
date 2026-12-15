@@ -313,6 +313,8 @@ PRODUCT_PACKAGES += \
     fstab.qcom \
     init.recovery.qcom.rc \
     init.qcom.rc \
+    init.sm8750.perf.rc \
+    init.sm8750.perf.sh \
     init.target.rc \
     init.xiaomi.rc \
     system_dlkm_modprobe.sh \
