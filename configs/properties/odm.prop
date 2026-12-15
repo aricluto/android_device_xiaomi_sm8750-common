@@ -140,7 +140,6 @@ ro.telephony.default_network=33,33
 persist.vendor.ssr.restart_level=ALL_ENABLE
 
 # Sensors
-persist.vendor.debug.collision.dfx=true
 persist.vendor.sensor.mischeck=true
 
 # Thermal
