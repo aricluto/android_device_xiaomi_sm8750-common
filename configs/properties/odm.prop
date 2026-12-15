@@ -112,10 +112,6 @@ sys.displayfeature.entry.enable=true
 # DRM
 vendor.wv.oemcrypto.debug.enable_prov40=true
 
-# FW Detect
-# bring-up: CLO already sets ro.vendor.qti.va_odm.support
-# ro.vendor.qti.va_odm.support=1
-
 # Graphics
 # Stock uses 110 ms for HyperOS' own LTPO state machine; AOSP has none, so
 # use the platform default and let the panel idle less aggressively.
@@ -142,12 +138,7 @@ ro.telephony.default_network=33,33
 persist.vendor.ssr.restart_level=ALL_ENABLE
 
 # Sensors
-persist.vendor.debug.collision.dfx=true
 persist.vendor.sensor.mischeck=true
 
 # Thermal
 persist.vendor.tracking.dfs=true
-
-# Partition
-# bring-up: CLO already sets ro.product.property_source_order
-# ro.product.property_source_order=odm,vendor,product,system_ext,system
