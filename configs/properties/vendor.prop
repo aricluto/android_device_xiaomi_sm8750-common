@@ -236,6 +236,3 @@ ro.config.vc_call_vol_steps=7
 # WLAN
 wifi.aware.interface=wifi-aware0
 persist.vendor.performance.disable.wlan_logs=1
-
-# bring-up: expose adb from the very first boot
-persist.sys.usb.config=adb
