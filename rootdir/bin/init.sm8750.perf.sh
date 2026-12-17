@@ -3,14 +3,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Wait for memory-post-boot so our VM and read_ahead_kb overrides are not overwritten.
-i=0
-while [ "$i" -lt 50 ]; do
-    [ "$(getprop init.svc.memory-post-boot)" != "running" ] && break
-    sleep 0.2
-    i=$((i + 1))
-done
-
 # Block I/O & UFS 4.0 random IOPS
 for ra in /sys/block/dm-*/queue/read_ahead_kb /sys/block/sd*/queue/read_ahead_kb; do
     [ -w "$ra" ] || continue
