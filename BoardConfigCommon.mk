@@ -171,15 +171,14 @@ DEVICE_MATRIX_FILE := \
 # and ignores the non-SKU one. Audio instances are therefore declared once, in the SKU
 # manifest only: declaring them in both builds two fragments that carry the same
 # FqInstance and the whole device manifest fails to parse.
-# HAL manifests the vendor blob makefile no longer installs
-DEVICE_MANIFEST_FILE += \
-    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor.xml \
-    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml
-
+# These vendor c2 fragments are merged into the SKU manifest only; they are not
+# installed as separate fragments (the vendor blob makefile no longer installs them).
 DEVICE_MANIFEST_SKUS := sun
 DEVICE_MANIFEST_SUN_FILES := \
     $(COMMON_PATH)/configs/vintf/manifest_xiaomi.xml \
     $(COMMON_PATH)/configs/vintf/manifest_sun.xml \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor.xml \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml \
     device/xiaomi/haotian/configs/vintf/manifest_audiocorehal_default.xml \
     device/xiaomi/haotian/configs/vintf/manifest_audio_qti_services.xml \
     device/xiaomi/haotian/configs/vintf/audioeffectservice_qti.xml \
