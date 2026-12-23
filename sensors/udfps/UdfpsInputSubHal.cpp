@@ -177,7 +177,7 @@ UdfpsInputSubHal::UdfpsInputSubHal() {
     // Keep the Lineage sensor string used by SystemUI's doze UDFPS trigger,
     // while the numeric type remains Xiaomi's DEVICE_PRIVATE_BASE for the
     // stock FodSensorMonitor. Both consumers must resolve the same bridge.
-    mSensorInfo.typeAsString = "org.lineageos.sensor.udfps";
+    mSensorInfo.typeAsString = "com.xiaomi.sensor.udfps";
     mSensorInfo.maxRange = 2048.0f;
     mSensorInfo.resolution = 1.0f;
     mSensorInfo.power = 0.001f;
