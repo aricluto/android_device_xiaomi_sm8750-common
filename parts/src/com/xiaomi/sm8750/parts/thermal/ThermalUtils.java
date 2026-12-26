@@ -20,6 +20,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.UserHandle;
+import android.util.ArrayMap;
 
 import androidx.preference.PreferenceManager;
 
@@ -50,12 +51,68 @@ public final class ThermalUtils {
     private static final String THERMAL_GAMING = "thermal.gaming=";
     private static final String THERMAL_STREAMING = "thermal.streaming=";
 
+    private static final String[] MODE_PREFIXES = {
+            THERMAL_BENCHMARK,
+            THERMAL_BROWSER,
+            THERMAL_CAMERA,
+            THERMAL_DIALER,
+            THERMAL_GAMING,
+            THERMAL_STREAMING,
+    };
+
+    private static final int[] MODE_STATES = {
+            STATE_BENCHMARK,
+            STATE_BROWSER,
+            STATE_CAMERA,
+            STATE_DIALER,
+            STATE_GAMING,
+            STATE_STREAMING,
+    };
+
+    private static final String[] MODE_SCONFIGS = {
+            THERMAL_STATE_BENCHMARK,
+            THERMAL_STATE_BROWSER,
+            THERMAL_STATE_CAMERA,
+            THERMAL_STATE_DIALER,
+            THERMAL_STATE_GAMING,
+            THERMAL_STATE_STREAMING,
+    };
+
     private static final String THERMAL_SCONFIG = "/sys/class/thermal/thermal_message/sconfig";
 
-    private SharedPreferences mSharedPrefs;
+    private final SharedPreferences mSharedPrefs;
+    private final Runnable mOnProfilesChanged;
+    private final ArrayMap<String, Integer> mPackageStateMap = new ArrayMap<>();
+    private final ArrayMap<String, String> mPackageSconfigMap = new ArrayMap<>();
+    private final SharedPreferences.OnSharedPreferenceChangeListener mPrefsListener =
+            (prefs, key) -> {
+                if (THERMAL_CONTROL.equals(key)) {
+                    reloadCache();
+                    if (mOnProfilesChanged != null) {
+                        mOnProfilesChanged.run();
+                    }
+                }
+            };
+
+    private String mLastAppliedState;
 
     protected ThermalUtils(Context context) {
+        this(context, null);
+    }
+
+    ThermalUtils(Context context, Runnable onProfilesChanged) {
         mSharedPrefs = PreferenceManager.getDefaultSharedPreferences(context);
+        mOnProfilesChanged = onProfilesChanged;
+        reloadCache();
+        mSharedPrefs.registerOnSharedPreferenceChangeListener(mPrefsListener);
+    }
+
+    void resetLastAppliedState() {
+        mLastAppliedState = null;
+    }
+
+    void release() {
+        mSharedPrefs.unregisterOnSharedPreferenceChangeListener(mPrefsListener);
     }
 
     public static void startService(Context context) {
@@ -74,7 +131,7 @@ public final class ThermalUtils {
 
         if (value != null) {
              String[] modes = value.split(":");
-             if (modes.length < 5) value = null;
+             if (modes.length < MODE_PREFIXES.length) value = null;
          }
 
         if (value == null || value.isEmpty()) {
@@ -83,6 +140,32 @@ public final class ThermalUtils {
             writeValue(value);
         }
         return value;
+    }
+
+    private void reloadCache() {
+        mPackageStateMap.clear();
+        mPackageSconfigMap.clear();
+        final String value = getValue();
+        final String[] modes = value.split(":");
+        for (int i = 0; i < MODE_PREFIXES.length && i < modes.length; i++) {
+            String segment = modes[i];
+            if (segment.startsWith(MODE_PREFIXES[i])) {
+                segment = segment.substring(MODE_PREFIXES[i].length());
+            }
+            if (segment.isEmpty()) {
+                continue;
+            }
+            for (String pkg : segment.split(",")) {
+                if (!pkg.isEmpty()) {
+                    mPackageStateMap.put(pkg, MODE_STATES[i]);
+                    mPackageSconfigMap.put(pkg, MODE_SCONFIGS[i]);
+                }
+            }
+        }
+    }
+
+    boolean hasConfiguredProfiles() {
+        return !mPackageStateMap.isEmpty();
     }
 
     protected void writePackage(String packageName, int mode) {
@@ -116,55 +199,35 @@ public final class ThermalUtils {
                 modes[4] + ":" + modes[5];
 
         writeValue(finalString);
+        if (mode >= STATE_BENCHMARK && mode <= STATE_STREAMING) {
+            final int idx = mode - STATE_BENCHMARK;
+            mPackageStateMap.put(packageName, MODE_STATES[idx]);
+            mPackageSconfigMap.put(packageName, MODE_SCONFIGS[idx]);
+        } else {
+            mPackageStateMap.remove(packageName);
+            mPackageSconfigMap.remove(packageName);
+        }
     }
 
     protected int getStateForPackage(String packageName) {
-        String value = getValue();
-        String[] modes = value.split(":");
-        int state = STATE_DEFAULT;
-        if (modes[0].contains(packageName + ",")) {
-            state = STATE_BENCHMARK;
-        } else if (modes[1].contains(packageName + ",")) {
-            state = STATE_BROWSER;
-        } else if (modes[2].contains(packageName + ",")) {
-            state = STATE_CAMERA;
-        } else if (modes[3].contains(packageName + ",")) {
-            state = STATE_DIALER;
-        } else if (modes[4].contains(packageName + ",")) {
-            state = STATE_GAMING;
-        } else if (modes[5].contains(packageName + ",")) {
-            state = STATE_STREAMING;
-        }
-
-        return state;
+        return mPackageStateMap.getOrDefault(packageName, STATE_DEFAULT);
     }
 
     protected void setDefaultThermalProfile() {
-        FileUtils.writeLine(THERMAL_SCONFIG, THERMAL_STATE_DEFAULT);
+        applyState(THERMAL_STATE_DEFAULT);
     }
 
     protected void setThermalProfile(String packageName) {
-        String value = getValue();
-        String modes[];
-        String state = THERMAL_STATE_DEFAULT;
+        final String state = mPackageSconfigMap.getOrDefault(packageName, THERMAL_STATE_DEFAULT);
+        applyState(state);
+    }
 
-        if (value != null) {
-            modes = value.split(":");
-
-            if (modes[0].contains(packageName + ",")) {
-                state = THERMAL_STATE_BENCHMARK;
-            } else if (modes[1].contains(packageName + ",")) {
-                state = THERMAL_STATE_BROWSER;
-            } else if (modes[2].contains(packageName + ",")) {
-                state = THERMAL_STATE_CAMERA;
-            } else if (modes[3].contains(packageName + ",")) {
-                state = THERMAL_STATE_DIALER;
-            } else if (modes[4].contains(packageName + ",")) {
-                state = THERMAL_STATE_GAMING;
-            } else if (modes[5].contains(packageName + ",")) {
-                state = THERMAL_STATE_STREAMING;
-            }
+    private void applyState(String state) {
+        if (state.equals(mLastAppliedState)) {
+            return;
         }
-        FileUtils.writeLine(THERMAL_SCONFIG, state);
+        if (FileUtils.writeLine(THERMAL_SCONFIG, state)) {
+            mLastAppliedState = state;
+        }
     }
 }

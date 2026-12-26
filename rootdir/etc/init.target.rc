@@ -340,5 +340,5 @@ on property:persist.vendor.lp.fcs.enable=false
 
 #for online boot cpu
 on property:sys.boot_completed=1
-    wait /sys/class/thermal/thermal_message/boot_complete
+    wait /sys/class/thermal/thermal_message/boot_complete 2
     write /sys/class/thermal/thermal_message/boot_complete 2

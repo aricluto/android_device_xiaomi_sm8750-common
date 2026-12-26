@@ -71,6 +71,17 @@ public final class RefreshRateUtils {
         }
     }
 
+    /** Returns true if any package has a non-default refresh rate configured. */
+    static boolean hasConfiguredPackages(Context context) {
+        for (Object value : context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .getAll().values()) {
+            if (value instanceof String && !REFRESH_RATE_DEFAULT.equals(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     static void applyRefreshRate(Context context, int refreshRate) {
         final ContentResolver resolver = context.getContentResolver();
         final SharedPreferences state = getStatePrefs(context);
@@ -82,7 +93,7 @@ public final class RefreshRateUtils {
                             getSetting(resolver, Settings.System.PEAK_REFRESH_RATE))
                     .putString(KEY_SAVED_MIN_REFRESH_RATE,
                             getSetting(resolver, Settings.System.MIN_REFRESH_RATE))
-                    .commit();
+                    .apply();
         }
         putSetting(resolver, Settings.System.PEAK_REFRESH_RATE, Float.toString(refreshRate));
         putSetting(resolver, Settings.System.MIN_REFRESH_RATE, Float.toString(refreshRate));
@@ -98,7 +109,7 @@ public final class RefreshRateUtils {
                 state.getString(KEY_SAVED_PEAK_REFRESH_RATE, null));
         putSetting(resolver, Settings.System.MIN_REFRESH_RATE,
                 state.getString(KEY_SAVED_MIN_REFRESH_RATE, null));
-        state.edit().clear().commit();
+        state.edit().clear().apply();
     }
 
     private static SharedPreferences getStatePrefs(Context context) {
