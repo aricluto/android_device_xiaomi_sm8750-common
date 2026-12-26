@@ -4,15 +4,13 @@
 #
 
 # Block I/O & UFS 4.0 random IOPS
-for ra in /sys/block/dm-*/queue/read_ahead_kb /sys/block/sd*/queue/read_ahead_kb; do
-    [ -w "$ra" ] || continue
-    if [ "$(cat "$(dirname "$ra")/../removable" 2>/dev/null)" = "0" ]; then
-        echo 128 > "$ra"
-    fi
-done
-
-for d in sda sdb sdc sdd sde sdf; do
-    [ -w "/sys/block/$d/queue/iostats" ] && echo 0 > "/sys/block/$d/queue/iostats"
+for blk in /sys/block/dm-* /sys/block/sd*; do
+    [ -e "$blk/removable" ] || continue
+    read -r rem < "$blk/removable" 2>/dev/null || continue
+    [ "$rem" = "0" ] || continue
+    [ -w "$blk/queue/read_ahead_kb" ] && echo 128 > "$blk/queue/read_ahead_kb"
+    [ -w "$blk/queue/iostats" ] && echo 0 > "$blk/queue/iostats"
+    [ -w "$blk/queue/add_random" ] && echo 0 > "$blk/queue/add_random"
 done
 
 # VM & zRAM latency

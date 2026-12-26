@@ -60,10 +60,7 @@ BOARD_KERNEL_IMAGE_NAME := Image
 
 BOARD_KERNEL_CMDLINE := \
     video=vfb:640x400,bpp=32,memsize=3072000 \
-    lz4asm.support=1 \
-    swinfo.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user \
-    mtdoops.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user \
-    bootmonitor.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user
+    lz4asm.support=1
 
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
@@ -178,15 +175,7 @@ DEVICE_MANIFEST_SUN_FILES := \
     $(COMMON_PATH)/configs/vintf/manifest_xiaomi.xml \
     $(COMMON_PATH)/configs/vintf/manifest_sun.xml \
     vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor.xml \
-    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml \
-    device/xiaomi/haotian/configs/vintf/manifest_audiocorehal_default.xml \
-    device/xiaomi/haotian/configs/vintf/manifest_audio_qti_services.xml \
-    device/xiaomi/haotian/configs/vintf/audioeffectservice_qti.xml \
-    vendor/xiaomi/haotian/proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox-thales.xml \
-    vendor/xiaomi/haotian/proprietary/vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox-thales.xml
-# StrongBox fragments are installed through PRODUCT_COPY_FILES. The blob
-# lib_android_keymaster_keymint_utils conflicts with the platform keymint (V3 vs V4),
-# so StrongBox stays declared but its implementation library is not packaged.
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml
 
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn
