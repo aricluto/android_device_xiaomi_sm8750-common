@@ -81,7 +81,7 @@ public final class ThermalUtils {
     private static final String THERMAL_SCONFIG = "/sys/class/thermal/thermal_message/sconfig";
 
     private final SharedPreferences mSharedPrefs;
-    private final Runnable mOnProfilesChanged;
+    private Runnable mOnProfilesChanged;
     private final ArrayMap<String, Integer> mPackageStateMap = new ArrayMap<>();
     private final ArrayMap<String, String> mPackageSconfigMap = new ArrayMap<>();
     private final SharedPreferences.OnSharedPreferenceChangeListener mPrefsListener =
