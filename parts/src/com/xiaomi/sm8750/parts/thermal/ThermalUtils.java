@@ -35,7 +35,7 @@ public final class ThermalUtils {
     protected static final int STATE_DIALER = 4;
     protected static final int STATE_GAMING = 5;
     protected static final int STATE_STREAMING = 6;
-    static final String THERMAL_CONTROL = "thermal_control";
+    private static final String THERMAL_CONTROL = "thermal_control";
     private static final String THERMAL_STATE_DEFAULT = "0";
     private static final String THERMAL_STATE_BENCHMARK = "6";
     private static final String THERMAL_STATE_BROWSER = "7";
@@ -81,21 +81,34 @@ public final class ThermalUtils {
     private static final String THERMAL_SCONFIG = "/sys/class/thermal/thermal_message/sconfig";
 
     private final SharedPreferences mSharedPrefs;
+    private final Runnable mOnProfilesChanged;
     private final ArrayMap<String, Integer> mPackageStateMap = new ArrayMap<>();
     private final ArrayMap<String, String> mPackageSconfigMap = new ArrayMap<>();
     private final SharedPreferences.OnSharedPreferenceChangeListener mPrefsListener =
             (prefs, key) -> {
                 if (THERMAL_CONTROL.equals(key)) {
                     reloadCache();
+                    if (mOnProfilesChanged != null) {
+                        mOnProfilesChanged.run();
+                    }
                 }
             };
 
     private String mLastAppliedState;
 
     protected ThermalUtils(Context context) {
+        this(context, null);
+    }
+
+    ThermalUtils(Context context, Runnable onProfilesChanged) {
         mSharedPrefs = PreferenceManager.getDefaultSharedPreferences(context);
-        mSharedPrefs.registerOnSharedPreferenceChangeListener(mPrefsListener);
+        mOnProfilesChanged = onProfilesChanged;
         reloadCache();
+        mSharedPrefs.registerOnSharedPreferenceChangeListener(mPrefsListener);
+    }
+
+    void resetLastAppliedState() {
+        mLastAppliedState = null;
     }
 
     void release() {
@@ -201,20 +214,16 @@ public final class ThermalUtils {
     }
 
     protected void setDefaultThermalProfile() {
-        applyState(THERMAL_STATE_DEFAULT, false);
+        applyState(THERMAL_STATE_DEFAULT);
     }
 
     protected void setThermalProfile(String packageName) {
-        setThermalProfile(packageName, false);
-    }
-
-    protected void setThermalProfile(String packageName, boolean force) {
         final String state = mPackageSconfigMap.getOrDefault(packageName, THERMAL_STATE_DEFAULT);
-        applyState(state, force);
+        applyState(state);
     }
 
-    private void applyState(String state, boolean force) {
-        if (!force && state.equals(mLastAppliedState)) {
+    private void applyState(String state) {
+        if (state.equals(mLastAppliedState)) {
             return;
         }
         if (FileUtils.writeLine(THERMAL_SCONFIG, state)) {

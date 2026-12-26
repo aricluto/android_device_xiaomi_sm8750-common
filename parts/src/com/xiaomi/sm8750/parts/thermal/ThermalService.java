@@ -21,12 +21,9 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.SharedPreferences;
 import android.os.IBinder;
 import android.os.PowerManager;
 import android.util.Log;
-
-import androidx.preference.PreferenceManager;
 
 import com.xiaomi.sm8750.parts.utils.ForegroundAppTracker;
 
@@ -36,17 +33,9 @@ public class ThermalService extends Service implements ForegroundAppTracker.List
     private static final boolean DEBUG = false;
 
     private ThermalUtils mThermalUtils;
-    private SharedPreferences mSharedPrefs;
     private PowerManager mPowerManager;
     private boolean mScreenOn = true;
     private boolean mTracking;
-
-    private final SharedPreferences.OnSharedPreferenceChangeListener mPrefsListener =
-            (prefs, key) -> {
-                if (ThermalUtils.THERMAL_CONTROL.equals(key)) {
-                    updateTracking();
-                }
-            };
 
     private final BroadcastReceiver mIntentReceiver = new BroadcastReceiver() {
         @Override
@@ -54,16 +43,17 @@ public class ThermalService extends Service implements ForegroundAppTracker.List
             if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
                 mScreenOn = false;
                 updateTracking();
-                mThermalUtils.setDefaultThermalProfile();
                 return;
             }
             mScreenOn = true;
-            updateTracking();
-            final String foregroundApp = ForegroundAppTracker.getInstance().getForegroundApp();
-            if (foregroundApp != null) {
-                mThermalUtils.setThermalProfile(foregroundApp, true);
+            if (mThermalUtils.hasConfiguredProfiles()) {
+                mThermalUtils.resetLastAppliedState();
+                updateTracking();
+                if (ForegroundAppTracker.getInstance().getForegroundApp() == null) {
+                    mThermalUtils.setDefaultThermalProfile();
+                }
             } else {
-                mThermalUtils.setDefaultThermalProfile();
+                updateTracking();
             }
         }
     };
@@ -72,9 +62,7 @@ public class ThermalService extends Service implements ForegroundAppTracker.List
     public void onCreate() {
         if (DEBUG) Log.d(TAG, "Creating service");
         super.onCreate();
-        mThermalUtils = new ThermalUtils(this);
-        mSharedPrefs = PreferenceManager.getDefaultSharedPreferences(this);
-        mSharedPrefs.registerOnSharedPreferenceChangeListener(mPrefsListener);
+        mThermalUtils = new ThermalUtils(this, this::updateTracking);
         mPowerManager = getSystemService(PowerManager.class);
         mScreenOn = mPowerManager == null || mPowerManager.isInteractive();
         registerReceiver();
@@ -89,7 +77,6 @@ public class ThermalService extends Service implements ForegroundAppTracker.List
 
     @Override
     public void onDestroy() {
-        mSharedPrefs.unregisterOnSharedPreferenceChangeListener(mPrefsListener);
         setTracking(false);
         unregisterReceiver(mIntentReceiver);
         mThermalUtils.release();
@@ -108,9 +95,15 @@ public class ThermalService extends Service implements ForegroundAppTracker.List
 
     private void updateTracking() {
         final boolean shouldTrack = mScreenOn && mThermalUtils.hasConfiguredProfiles();
+        final boolean wasTracking = mTracking;
         setTracking(shouldTrack);
         if (!shouldTrack) {
             mThermalUtils.setDefaultThermalProfile();
+        } else if (wasTracking) {
+            final String foregroundApp = ForegroundAppTracker.getInstance().getForegroundApp();
+            if (foregroundApp != null) {
+                mThermalUtils.setThermalProfile(foregroundApp);
+            }
         }
     }
 
