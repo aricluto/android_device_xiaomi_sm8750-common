@@ -19,7 +19,13 @@ done
 [ -w /proc/sys/vm/dirty_ratio ] && echo 15 > /proc/sys/vm/dirty_ratio
 [ -w /proc/sys/vm/dirty_background_ratio ] && echo 5 > /proc/sys/vm/dirty_background_ratio
 
-mem_total_kb=$(awk '/^MemTotal:/ {print $2; exit}' /proc/meminfo 2>/dev/null)
+mem_total_kb=
+while read -r key val _; do
+    if [ "$key" = "MemTotal:" ]; then
+        mem_total_kb="$val"
+        break
+    fi
+done < /proc/meminfo
 if [ -n "$mem_total_kb" ] && [ "$mem_total_kb" -ge 10485760 ] && [ -w /proc/sys/vm/swappiness ]; then
     echo 60 > /proc/sys/vm/swappiness
 fi
@@ -48,7 +54,7 @@ fi
 write_irq_affinity() {
     for p in /proc/irq/*/"$1"; do
         [ -e "$p" ] || continue
-        aff="$(dirname "$p")/smp_affinity_list"
+        aff="${p%/*}/smp_affinity_list"
         [ -w "$aff" ] && echo "$2" > "$aff"
     done
 }
