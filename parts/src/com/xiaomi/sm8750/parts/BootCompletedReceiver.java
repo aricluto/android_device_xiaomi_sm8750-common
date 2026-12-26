@@ -46,6 +46,17 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         RefreshRateUtils.onBootCompleted(context);
         FpsInfoUtils.onBootCompleted(context);
         ResolutionUtils.onBootCompleted(context);
-        DolbyController.onBootCompleted(context);
+
+        final Context appContext = context.getApplicationContext();
+        final PendingResult pendingResult = goAsync();
+        final Thread bootThread = new Thread(() -> {
+            try {
+                DolbyController.onBootCompleted(appContext);
+            } finally {
+                pendingResult.finish();
+            }
+        }, "Sm8750PartsBoot");
+        bootThread.setDaemon(true);
+        bootThread.start();
     }
 }
