@@ -58,6 +58,7 @@ constexpr int32_t kTouchModeFodEnable = 10;
 constexpr int32_t kGetModeValueTransaction = FIRST_CALL_TRANSACTION;
 constexpr int32_t kSetModeValueTransaction = FIRST_CALL_TRANSACTION + 8;
 constexpr int32_t kTouchModeWatchdogMs = 2000;
+constexpr int32_t kTouchModePostAuthVerifyMs = 500;
 constexpr int32_t kUdfpsBoundsMargin = 24;
 constexpr float kSyntheticUdfpsMajorMinor = 20.0f;
 constexpr char kInputDeviceName[] = "Xiaomi_Touch_Input";
@@ -127,6 +128,8 @@ class UdfpsInputSubHal : public ISensorsSubHal {
     const std::string getName() override { return "XiaomiSm8750UdfpsInputSubHal"; }
 
   private:
+    static void onTouchFeatureBinderDied(void* cookie);
+    void handleTouchFeatureBinderDied();
     bool getTouchFeatureMode(int32_t mode, int32_t* value);
     bool setTouchFeatureMode(int32_t mode, int32_t value);
     bool setUdfpsTouchMode(bool enabled);
@@ -137,8 +140,9 @@ class UdfpsInputSubHal : public ISensorsSubHal {
     bool isInUdfpsBounds(float x, float y) const;
     void loop();
     void interruptPoll();
+    void drainInputEvents();
     void retryTouchModeStateIfNeeded();
-    void handleInputEvent(const input_event& inputEvent);
+    void handleInputEvents(const input_event* events, size_t count);
     void postUdfpsEvent(float x, float y);
 
     SensorInfo mSensorInfo = {};
@@ -148,6 +152,8 @@ class UdfpsInputSubHal : public ISensorsSubHal {
     bool mTriggered = false;
     bool mTouchModeEnabled = false;
     bool mTouchModeDisablePending = false;
+    bool mTouchModeVerifyPending = true;
+    bool mDrainInputPending = false;
     bool mTouchDown = false;
     bool mHaveX = false;
     bool mHaveY = false;
@@ -162,6 +168,7 @@ class UdfpsInputSubHal : public ISensorsSubHal {
     std::mutex mLock;
     std::thread mThread;
     ndk::SpAIBinder mTouchFeatureBinder;
+    AIBinder_DeathRecipient* mTouchFeatureDeathRecipient = nullptr;
 };
 
 UdfpsInputSubHal::UdfpsInputSubHal() {
@@ -194,6 +201,7 @@ UdfpsInputSubHal::UdfpsInputSubHal() {
         return;
     }
 
+    mTouchFeatureDeathRecipient = AIBinder_DeathRecipient_new(onTouchFeatureBinderDied);
     mAvailable = loadUdfpsBounds(&mBounds) && openInputDevice();
     if (!mAvailable) {
         ALOGW("UDFPS input sensor is unavailable");
@@ -204,6 +212,7 @@ UdfpsInputSubHal::UdfpsInputSubHal() {
 
 UdfpsInputSubHal::~UdfpsInputSubHal() {
     bool shouldDisableTouchMode = false;
+    ndk::SpAIBinder binderToUnlink;
     {
         std::lock_guard<std::mutex> lock(mLock);
         shouldDisableTouchMode = mTouchModeEnabled || mTouchModeDisablePending;
@@ -211,13 +220,22 @@ UdfpsInputSubHal::~UdfpsInputSubHal() {
         mAvailable = false;
         mTouchModeEnabled = false;
         mTouchModeDisablePending = false;
+        mTouchModeVerifyPending = false;
+        binderToUnlink = mTouchFeatureBinder;
     }
     if (shouldDisableTouchMode) {
         setUdfpsTouchMode(false);
     }
+    if (binderToUnlink.get() != nullptr && mTouchFeatureDeathRecipient != nullptr) {
+        AIBinder_unlinkToDeath(binderToUnlink.get(), mTouchFeatureDeathRecipient, this);
+    }
     interruptPoll();
     if (mThread.joinable()) {
         mThread.join();
+    }
+    if (mTouchFeatureDeathRecipient != nullptr) {
+        AIBinder_DeathRecipient_delete(mTouchFeatureDeathRecipient);
+        mTouchFeatureDeathRecipient = nullptr;
     }
     if (mInputFd >= 0) {
         close(mInputFd);
@@ -272,6 +290,10 @@ Return<Result> UdfpsInputSubHal::activate(int32_t sensorHandle, bool enabled) {
         mTouchDown = false;
         mHaveX = false;
         mHaveY = false;
+        if (enabled) {
+            mDrainInputPending = true;
+            mTouchModeVerifyPending = false;
+        }
     }
 
     bool touchModeEnabled = true;
@@ -283,11 +305,15 @@ Return<Result> UdfpsInputSubHal::activate(int32_t sensorHandle, bool enabled) {
         std::lock_guard<std::mutex> lock(mLock);
         if (enabled) {
             mTouchModeEnabled = touchModeEnabled;
+            if (!touchModeEnabled) {
+                mTouchModeVerifyPending = true;
+            }
         } else {
             // Mode 10 must remain enabled between operations. Xiaomi's touch
             // stack may clear it after an auth cycle, and a later pointer-down
             // then never reaches the ultrasonic fingerprint driver.
             mTouchModeDisablePending = false;
+            mTouchModeVerifyPending = true;
         }
     }
     interruptPoll();
@@ -347,9 +373,29 @@ Return<void> UdfpsInputSubHal::debug(const hidl_handle& fd, const hidl_vec<hidl_
     return Void();
 }
 
+void UdfpsInputSubHal::onTouchFeatureBinderDied(void* cookie) {
+    if (cookie != nullptr) {
+        static_cast<UdfpsInputSubHal*>(cookie)->handleTouchFeatureBinderDied();
+    }
+}
+
+void UdfpsInputSubHal::handleTouchFeatureBinderDied() {
+    {
+        std::lock_guard<std::mutex> lock(mLock);
+        mTouchFeatureBinder = nullptr;
+        mTouchModeEnabled = false;
+        mTouchModeVerifyPending = true;
+    }
+    ALOGW("touchfeature binder died; scheduling mode 10 restore");
+    interruptPoll();
+}
+
 bool UdfpsInputSubHal::ensureTouchFeatureBinderLocked() {
     if (mTouchFeatureBinder.get() != nullptr) {
-        return true;
+        if (AIBinder_isAlive(mTouchFeatureBinder.get())) {
+            return true;
+        }
+        mTouchFeatureBinder = nullptr;
     }
 
     AIBinder_Class* clazz = getTouchFeatureClass();
@@ -370,6 +416,9 @@ bool UdfpsInputSubHal::ensureTouchFeatureBinderLocked() {
         return false;
     }
 
+    if (mTouchFeatureDeathRecipient != nullptr) {
+        AIBinder_linkToDeath(binder, mTouchFeatureDeathRecipient, this);
+    }
     mTouchFeatureBinder = ndk::SpAIBinder(binder);
     return true;
 }
@@ -560,22 +609,53 @@ bool UdfpsInputSubHal::isInUdfpsBounds(float x, float y) const {
     return x > 0.0f && y > 0.0f && dx * dx + dy * dy <= radius * radius;
 }
 
+void UdfpsInputSubHal::drainInputEvents() {
+    if (mInputFd < 0) {
+        return;
+    }
+    input_event discard[32];
+    while (read(mInputFd, discard, sizeof(discard)) > 0) {
+    }
+}
+
 void UdfpsInputSubHal::loop() {
     while (true) {
-        int pollTimeoutMs = kTouchModeWatchdogMs;
+        bool active = false;
+        bool needDrain = false;
+        bool touchModeEnabled = false;
+        bool verifyPending = false;
         {
             std::lock_guard<std::mutex> lock(mLock);
             if (!mAvailable) {
                 return;
             }
+            active = mActive;
+            needDrain = active && mDrainInputPending;
+            if (needDrain) {
+                mDrainInputPending = false;
+            }
+            touchModeEnabled = mTouchModeEnabled;
+            verifyPending = mTouchModeVerifyPending;
         }
 
-        pollfd fds[] = {
+        if (needDrain) {
+            drainInputEvents();
+        }
+
+        int pollTimeoutMs = -1;
+        if (!touchModeEnabled) {
+            pollTimeoutMs = kTouchModeWatchdogMs;
+        } else if (!active && verifyPending) {
+            pollTimeoutMs = kTouchModePostAuthVerifyMs;
+        }
+
+        pollfd fds[2] = {
                 {.fd = mWaitPipeFd[0], .events = POLLIN, .revents = 0},
                 {.fd = mInputFd, .events = POLLIN, .revents = 0},
         };
+        const nfds_t nfds = active ? 2 : 1;
 
-        const int rc = poll(fds, sizeof(fds) / sizeof(fds[0]), pollTimeoutMs);
+        const int rc = poll(fds, nfds, pollTimeoutMs);
         if (rc < 0) {
             if (errno == EINTR) {
                 continue;
@@ -592,13 +672,25 @@ void UdfpsInputSubHal::loop() {
             char buffer[16];
             while (read(mWaitPipeFd[0], buffer, sizeof(buffer)) > 0) {
             }
-            retryTouchModeStateIfNeeded();
+            bool shouldRestoreNow = false;
+            {
+                std::lock_guard<std::mutex> lock(mLock);
+                shouldRestoreNow = !mTouchModeEnabled;
+            }
+            if (shouldRestoreNow) {
+                retryTouchModeStateIfNeeded();
+            }
         }
 
-        if (fds[1].revents & POLLIN) {
-            input_event inputEvent = {};
-            while (read(mInputFd, &inputEvent, sizeof(inputEvent)) == sizeof(inputEvent)) {
-                handleInputEvent(inputEvent);
+        if (nfds == 2 && (fds[1].revents & POLLIN)) {
+            input_event events[32];
+            while (true) {
+                const ssize_t bytes = read(mInputFd, events, sizeof(events));
+                if (bytes < static_cast<ssize_t>(sizeof(input_event))) {
+                    break;
+                }
+                const size_t count = static_cast<size_t>(bytes) / sizeof(input_event);
+                handleInputEvents(events, count);
             }
         }
     }
@@ -620,6 +712,7 @@ void UdfpsInputSubHal::retryTouchModeStateIfNeeded() {
         std::lock_guard<std::mutex> lock(mLock);
         mTouchModeEnabled = true;
         mTouchModeDisablePending = false;
+        mTouchModeVerifyPending = false;
         return;
     }
 
@@ -628,13 +721,14 @@ void UdfpsInputSubHal::retryTouchModeStateIfNeeded() {
         std::lock_guard<std::mutex> lock(mLock);
         mTouchModeEnabled = enabled;
         mTouchModeDisablePending = false;
+        mTouchModeVerifyPending = !enabled;
         if (enabled) {
             ALOGI("Restored Xiaomi UDFPS touch mode 10");
         }
     }
 }
 
-void UdfpsInputSubHal::handleInputEvent(const input_event& inputEvent) {
+void UdfpsInputSubHal::handleInputEvents(const input_event* events, size_t count) {
     bool shouldPost = false;
     float x = 0.0f;
     float y = 0.0f;
@@ -646,33 +740,38 @@ void UdfpsInputSubHal::handleInputEvent(const input_event& inputEvent) {
             return;
         }
 
-        if (inputEvent.type == EV_ABS) {
-            if (inputEvent.code == ABS_MT_TRACKING_ID) {
-                mTouchDown = inputEvent.value >= 0;
+        for (size_t i = 0; i < count; ++i) {
+            const input_event& inputEvent = events[i];
+            if (inputEvent.type == EV_ABS) {
+                if (inputEvent.code == ABS_MT_TRACKING_ID) {
+                    mTouchDown = inputEvent.value >= 0;
+                    if (!mTouchDown) {
+                        mHaveX = false;
+                        mHaveY = false;
+                    }
+                } else if (inputEvent.code == ABS_MT_POSITION_X) {
+                    mRawX = inputEvent.value;
+                    mHaveX = true;
+                } else if (inputEvent.code == ABS_MT_POSITION_Y) {
+                    mRawY = inputEvent.value;
+                    mHaveY = true;
+                }
+            } else if (inputEvent.type == EV_KEY && inputEvent.code == BTN_TOUCH) {
+                mTouchDown = inputEvent.value != 0;
                 if (!mTouchDown) {
                     mHaveX = false;
                     mHaveY = false;
                 }
-            } else if (inputEvent.code == ABS_MT_POSITION_X) {
-                mRawX = inputEvent.value;
-                mHaveX = true;
-            } else if (inputEvent.code == ABS_MT_POSITION_Y) {
-                mRawY = inputEvent.value;
-                mHaveY = true;
-            }
-        } else if (inputEvent.type == EV_KEY && inputEvent.code == BTN_TOUCH) {
-            mTouchDown = inputEvent.value != 0;
-            if (!mTouchDown) {
-                mHaveX = false;
-                mHaveY = false;
-            }
-        } else if (inputEvent.type == EV_SYN && inputEvent.code == SYN_REPORT) {
-            x = static_cast<float>(mRawX) / mScaleX;
-            y = static_cast<float>(mRawY) / mScaleY;
-            if (mTouchDown && mHaveX && mHaveY && isInUdfpsBounds(x, y)) {
-                mTriggered = true;
-                mActive = false;
-                shouldPost = true;
+            } else if (inputEvent.type == EV_SYN && inputEvent.code == SYN_REPORT) {
+                x = static_cast<float>(mRawX) / mScaleX;
+                y = static_cast<float>(mRawY) / mScaleY;
+                if (mTouchDown && mHaveX && mHaveY && isInUdfpsBounds(x, y)) {
+                    mTriggered = true;
+                    mActive = false;
+                    mTouchModeVerifyPending = true;
+                    shouldPost = true;
+                    break;
+                }
             }
         }
     }
