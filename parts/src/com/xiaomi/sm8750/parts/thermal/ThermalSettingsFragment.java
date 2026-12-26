@@ -110,6 +110,9 @@ public class ThermalSettingsFragment extends SettingsBasePreferenceFragment
     public void onDestroy() {
         super.onDestroy();
 
+        if (mThermalUtils != null) {
+            mThermalUtils.release();
+        }
         mSession.onPause();
         mSession.onDestroy();
     }
