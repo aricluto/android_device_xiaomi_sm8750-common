@@ -24,6 +24,8 @@ final class StatsReader {
     // e.g. "fps: 120.0 duration:1000000 frame_count:120"
     private static final Pattern FPS_PATTERN = Pattern.compile("fps:\\s*(\\d+(?:\\.\\d+)?)");
     private static final Pattern LEADING_NUMBER_PATTERN = Pattern.compile("^\\s*(\\d+)");
+    private static final IntentFilter BATTERY_FILTER =
+            new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
 
     private long mLastCpuTotal;
     private long mLastCpuIdle;
@@ -82,8 +84,7 @@ final class StatsReader {
 
     /** Battery temperature in tenths of a degree Celsius. */
     int readBatteryTemp(Context context) {
-        final Intent intent = context.registerReceiver(null,
-                new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        final Intent intent = context.registerReceiver(null, BATTERY_FILTER);
         return intent != null
                 ? intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE)
                 : Integer.MIN_VALUE;

@@ -61,7 +61,6 @@ vendor.audio.use.sw.ape.decoder=true
 vendor.audio.use.sw.mpegh.decoder=true
 vendor.audio.volume.headset.gain.depcal=true
 ro.audio.stereo_spatialization_enabled=true
-vendor.display.comp_mask=0
 vendor.qc2audio.per_frame.flac.dec.enabled=true
 vendor.qc2audio.suspend.enabled=true
 
@@ -96,6 +95,7 @@ ro.vendor.bluetooth.btconfigstore=false
 ro.camera.enableCamera1MaxZsl=1
 
 # Display
+vendor.display.comp_mask=0
 vendor.gralloc.disable_ubwc=0
 vendor.gralloc.enable_logs=0
 vendor.display.disable_scaler=0
@@ -135,7 +135,6 @@ vendor.wv.oemcrypto.debug.enable_hlos_data_path=true
 
 # Fingerprint
 persist.vendor.fingerprint.type=udfps
-ro.vendor.extension_library=libqti-perfd-client.so
 
 # FUSE
 persist.sys.fuse.passthrough.enable=true
@@ -204,6 +203,7 @@ vendor.media.omx=0
 
 # QCOM
 ro.soc.manufacturer=QTI
+ro.vendor.extension_library=libqti-perfd-client.so
 
 # QCOM Fingerprint
 persist.vendor.qfp=true

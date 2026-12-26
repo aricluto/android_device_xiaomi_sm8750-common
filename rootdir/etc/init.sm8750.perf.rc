@@ -13,6 +13,12 @@ on post-fs-data
     write /sys/block/dm-7/queue/read_ahead_kb 2048
     write /sys/block/dm-8/queue/read_ahead_kb 2048
     write /sys/block/dm-9/queue/read_ahead_kb 2048
+    write /sys/block/dm-10/queue/read_ahead_kb 2048
+    write /sys/block/dm-11/queue/read_ahead_kb 2048
+    write /sys/block/dm-12/queue/read_ahead_kb 2048
+    write /sys/block/dm-13/queue/read_ahead_kb 2048
+    write /sys/block/dm-14/queue/read_ahead_kb 2048
+    write /sys/block/dm-15/queue/read_ahead_kb 2048
     write /sys/block/sda/queue/read_ahead_kb 2048
     write /sys/block/sdb/queue/read_ahead_kb 2048
     write /sys/block/sdc/queue/read_ahead_kb 2048
@@ -20,5 +26,13 @@ on post-fs-data
     write /sys/block/sde/queue/read_ahead_kb 2048
     write /sys/block/sdf/queue/read_ahead_kb 2048
 
+service vendor.sm8750_perf /vendor/bin/init.sm8750.perf.sh
+    class late_start
+    user root
+    group root
+    seclabel u:r:vendor_qti_init_shell:s0
+    disabled
+    oneshot
+
 on property:vendor.post_boot.parsed=1
-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.sm8750.perf.sh
+    start vendor.sm8750_perf

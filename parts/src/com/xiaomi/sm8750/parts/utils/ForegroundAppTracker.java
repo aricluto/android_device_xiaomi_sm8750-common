@@ -38,10 +38,13 @@ public final class ForegroundAppTracker {
 
     private String mForegroundApp;
 
+    private final Runnable mUpdateRunnable = this::update;
+
     private final TaskStackListener mTaskStackListener = new TaskStackListener() {
         @Override
         public void onTaskStackChanged() {
-            mHandler.post(ForegroundAppTracker.this::update);
+            mHandler.removeCallbacks(mUpdateRunnable);
+            mHandler.post(mUpdateRunnable);
         }
     };
 
@@ -78,6 +81,7 @@ public final class ForegroundAppTracker {
         if (!mListeners.remove(listener) || !mListeners.isEmpty()) {
             return;
         }
+        mHandler.removeCallbacks(mUpdateRunnable);
         try {
             mActivityTaskManager.unregisterTaskStackListener(mTaskStackListener);
         } catch (RemoteException e) {

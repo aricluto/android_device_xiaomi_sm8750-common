@@ -98,9 +98,6 @@ on late-fs
     mount_all /vendor/etc/fstab.qcom --late
 
 on post-fs-data
-on post-fs-data
-
-    mkdir /vendor/data/tombstones 0771 system system
 
     mkdir /vendor/data/tombstones 0771 system system
 
@@ -338,5 +335,5 @@ on property:persist.vendor.lp.fcs.enable=false
 
 #for online boot cpu
 on property:sys.boot_completed=1
-    wait /sys/class/thermal/thermal_message/boot_complete
+    wait /sys/class/thermal/thermal_message/boot_complete 2
     write /sys/class/thermal/thermal_message/boot_complete 2
