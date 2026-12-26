@@ -47,9 +47,16 @@ public class FpsInfoService extends Service {
     private HandlerThread mStatsThread;
     private Handler mStatsHandler;
     private SharedPreferences mPrefs;
+    private volatile boolean mShowCpuUsage;
+    private volatile boolean mShowGpuBusy;
+    private volatile boolean mShowGpuClock;
+    private volatile boolean mShowBatteryTemp;
     private WindowManager mWindowManager;
     private WindowManager.LayoutParams mLayoutParams;
     private TextView mOverlay;
+
+    private final SharedPreferences.OnSharedPreferenceChangeListener mPrefsListener =
+            (prefs, key) -> refreshPrefsCache();
 
     private final Runnable mUpdateRunnable = new Runnable() {
         @Override
@@ -83,6 +90,8 @@ public class FpsInfoService extends Service {
         super.onCreate();
         sRunning = true;
         mPrefs = PreferenceManager.getDefaultSharedPreferences(this);
+        refreshPrefsCache();
+        mPrefs.registerOnSharedPreferenceChangeListener(mPrefsListener);
         mWindowManager = getSystemService(WindowManager.class);
 
         startForeground(NOTIFICATION_ID, buildNotification(),
@@ -97,7 +106,7 @@ public class FpsInfoService extends Service {
         final IntentFilter filter = new IntentFilter();
         filter.addAction(Intent.ACTION_SCREEN_ON);
         filter.addAction(Intent.ACTION_SCREEN_OFF);
-        registerReceiver(mScreenReceiver, filter);
+        registerReceiver(mScreenReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
 
         FpsInfoUtils.requestTileUpdate(this);
     }
@@ -113,6 +122,7 @@ public class FpsInfoService extends Service {
     @Override
     public void onDestroy() {
         sRunning = false;
+        mPrefs.unregisterOnSharedPreferenceChangeListener(mPrefsListener);
         unregisterReceiver(mScreenReceiver);
         mStatsHandler.removeCallbacks(mUpdateRunnable);
         mStatsThread.quitSafely();
@@ -179,31 +189,38 @@ public class FpsInfoService extends Service {
         text.append(fps >= 0 ? getString(R.string.fps_info_fps, fps)
                 : getString(R.string.fps_info_fps_unknown));
 
-        if (mPrefs.getBoolean(FpsInfoUtils.KEY_SHOW_CPU_USAGE, false)) {
+        if (mShowCpuUsage) {
             final int usage = mStatsReader.readCpuUsage();
             if (usage >= 0) {
                 text.append('\n').append(getString(R.string.fps_info_cpu_usage, usage));
             }
         }
-        if (mPrefs.getBoolean(FpsInfoUtils.KEY_SHOW_GPU_BUSY, false)) {
+        if (mShowGpuBusy) {
             final int busy = mStatsReader.readGpuBusy();
             if (busy >= 0) {
                 text.append('\n').append(getString(R.string.fps_info_gpu_busy, busy));
             }
         }
-        if (mPrefs.getBoolean(FpsInfoUtils.KEY_SHOW_GPU_CLOCK, false)) {
+        if (mShowGpuClock) {
             final int clock = mStatsReader.readGpuClockMhz();
             if (clock >= 0) {
                 text.append('\n').append(getString(R.string.fps_info_gpu_clock, clock));
             }
         }
-        if (mPrefs.getBoolean(FpsInfoUtils.KEY_SHOW_BATTERY_TEMP, false)) {
+        if (mShowBatteryTemp) {
             final int temp = mStatsReader.readBatteryTemp(this);
             if (temp != Integer.MIN_VALUE) {
                 text.append('\n').append(getString(R.string.fps_info_battery_temp, temp / 10f));
             }
         }
         return text.toString();
+    }
+
+    private void refreshPrefsCache() {
+        mShowCpuUsage = mPrefs.getBoolean(FpsInfoUtils.KEY_SHOW_CPU_USAGE, false);
+        mShowGpuBusy = mPrefs.getBoolean(FpsInfoUtils.KEY_SHOW_GPU_BUSY, false);
+        mShowGpuClock = mPrefs.getBoolean(FpsInfoUtils.KEY_SHOW_GPU_CLOCK, false);
+        mShowBatteryTemp = mPrefs.getBoolean(FpsInfoUtils.KEY_SHOW_BATTERY_TEMP, false);
     }
 
     private class DragListener implements View.OnTouchListener {

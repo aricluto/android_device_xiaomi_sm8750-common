@@ -60,10 +60,7 @@ BOARD_KERNEL_IMAGE_NAME := Image
 
 BOARD_KERNEL_CMDLINE := \
     video=vfb:640x400,bpp=32,memsize=3072000 \
-    lz4asm.support=1 \
-    swinfo.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user \
-    mtdoops.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user \
-    bootmonitor.fingerprint=haotian:15/OS4.0.5.0.XOBCN:user
+    lz4asm.support=1
 
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
@@ -227,13 +224,7 @@ DEVICE_MANIFEST_SUN_FILES := \
     $(COMMON_PATH)/configs/vintf/manifest_sun.xml \
     hardware/qcom-caf/sm8750/audio/primary-hal/hal/default/manifest_audiocorehal_default.xml \
     hardware/qcom-caf/sm8750/audio/primary-hal/hal/core/configs/sun/manifest_audio_qti_services.xml \
-    hardware/qcom-caf/sm8750/audio/primary-hal/hal/effects/audioeffectservice_qti.xml \
-    vendor/xiaomi/haotian/proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox-thales.xml \
-    vendor/xiaomi/haotian/proprietary/vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox-thales.xml
-# StrongBox VINTF restored (installed via PRODUCT_COPY_FILES)
-# was-disabled: 404/405 blobs conflict with platform
-# lib_android_keymaster_keymint_utils (keymint V3 vs V4). Re-enable with a
-# private-SONAME fixup if StrongBox is required.
+    hardware/qcom-caf/sm8750/audio/primary-hal/hal/effects/audioeffectservice_qti.xml
 
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn
