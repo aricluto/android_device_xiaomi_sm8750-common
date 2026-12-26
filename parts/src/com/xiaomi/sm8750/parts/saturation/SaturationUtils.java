@@ -29,6 +29,8 @@ public final class SaturationUtils {
     // Saturation ColorDisplayService applies for the selected color mode
     private static final String PROP_COLOR_MODE_SATURATION = "persist.sys.sf.color_saturation";
 
+    private static IBinder sSurfaceFlinger;
+
     private SaturationUtils() {
         // This class is not supposed to be instantiated
     }
@@ -41,14 +43,24 @@ public final class SaturationUtils {
         }
     }
 
+    private static synchronized IBinder getSurfaceFlinger() {
+        if (sSurfaceFlinger != null && sSurfaceFlinger.isBinderAlive()) {
+            return sSurfaceFlinger;
+        }
+        sSurfaceFlinger = ServiceManager.getService(SURFACE_FLINGER_SERVICE);
+        if (sSurfaceFlinger == null) {
+            Log.e(TAG, "SurfaceFlinger is not available");
+        }
+        return sSurfaceFlinger;
+    }
+
     /** Sets the global saturation in percent; the default restores the color mode's own. */
     static void setSaturation(int percent) {
         final float saturation = percent == DEFAULT_SATURATION
                 ? getColorModeSaturation() : percent / 100f;
 
-        final IBinder flinger = ServiceManager.getService(SURFACE_FLINGER_SERVICE);
+        final IBinder flinger = getSurfaceFlinger();
         if (flinger == null) {
-            Log.e(TAG, "SurfaceFlinger is not available");
             return;
         }
 
@@ -59,6 +71,7 @@ public final class SaturationUtils {
             flinger.transact(SURFACE_FLINGER_TRANSACTION_SATURATION, data, null, 0);
         } catch (RemoteException e) {
             Log.e(TAG, "Failed to set saturation", e);
+            sSurfaceFlinger = null;
         } finally {
             data.recycle();
         }

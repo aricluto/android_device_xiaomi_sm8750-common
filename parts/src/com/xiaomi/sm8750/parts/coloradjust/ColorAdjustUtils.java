@@ -51,6 +51,8 @@ public final class ColorAdjustUtils {
     // How far the temperature slider pushes the red and blue channels apart.
     private static final float TEMPERATURE_RANGE = 0.25f;
 
+    private static IBinder sSurfaceFlinger;
+
     private ColorAdjustUtils() {
         // This class is not supposed to be instantiated
     }
@@ -155,10 +157,20 @@ public final class ColorAdjustUtils {
         return out;
     }
 
-    private static void sendMatrix(float[] matrix) {
-        final IBinder flinger = ServiceManager.getService(SURFACE_FLINGER_SERVICE);
-        if (flinger == null) {
+    private static synchronized IBinder getSurfaceFlinger() {
+        if (sSurfaceFlinger != null && sSurfaceFlinger.isBinderAlive()) {
+            return sSurfaceFlinger;
+        }
+        sSurfaceFlinger = ServiceManager.getService(SURFACE_FLINGER_SERVICE);
+        if (sSurfaceFlinger == null) {
             Log.e(TAG, "SurfaceFlinger is not available");
+        }
+        return sSurfaceFlinger;
+    }
+
+    private static void sendMatrix(float[] matrix) {
+        final IBinder flinger = getSurfaceFlinger();
+        if (flinger == null) {
             return;
         }
 
@@ -176,6 +188,7 @@ public final class ColorAdjustUtils {
             flinger.transact(TRANSACTION_COLOR_MATRIX, data, null, 0);
         } catch (RemoteException e) {
             Log.e(TAG, "Failed to set the colour matrix", e);
+            sSurfaceFlinger = null;
         } finally {
             data.recycle();
         }

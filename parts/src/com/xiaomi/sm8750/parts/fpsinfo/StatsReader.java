@@ -12,18 +12,13 @@ import android.os.BatteryManager;
 
 import com.xiaomi.sm8750.parts.utils.FileUtils;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 /**
  * Reads the values shown by the overlay. The readers return -1 on failure,
  * except the battery temperature, which returns Integer.MIN_VALUE.
  */
 final class StatsReader {
 
-    // e.g. "fps: 120.0 duration:1000000 frame_count:120"
-    private static final Pattern FPS_PATTERN = Pattern.compile("fps:\\s*(\\d+(?:\\.\\d+)?)");
-    private static final Pattern LEADING_NUMBER_PATTERN = Pattern.compile("^\\s*(\\d+)");
+    private static final String FPS_PREFIX = "fps:";
     private static final IntentFilter BATTERY_FILTER =
             new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
 
@@ -35,8 +30,37 @@ final class StatsReader {
         if (line == null) {
             return -1;
         }
-        final Matcher matcher = FPS_PATTERN.matcher(line);
-        return matcher.find() ? Float.parseFloat(matcher.group(1)) : -1;
+        // e.g. "fps: 120.0 duration:1000000 frame_count:120"
+        final int prefixIdx = line.indexOf(FPS_PREFIX);
+        if (prefixIdx < 0) {
+            return -1;
+        }
+        final int len = line.length();
+        int start = prefixIdx + FPS_PREFIX.length();
+        while (start < len && line.charAt(start) <= ' ') {
+            start++;
+        }
+        int end = start;
+        boolean seenDot = false;
+        while (end < len) {
+            final char c = line.charAt(end);
+            if (c >= '0' && c <= '9') {
+                end++;
+            } else if (c == '.' && !seenDot && end > start) {
+                seenDot = true;
+                end++;
+            } else {
+                break;
+            }
+        }
+        if (end == start || line.charAt(end - 1) == '.') {
+            return -1;
+        }
+        try {
+            return Float.parseFloat(line.substring(start, end));
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     /** CPU usage in percent since the previous call. */
@@ -46,20 +70,40 @@ final class StatsReader {
         if (line == null || !line.startsWith("cpu ")) {
             return -1;
         }
-        final String[] fields = line.trim().split("\\s+");
-        if (fields.length < 9) {
-            return -1;
-        }
-
+        final int len = line.length();
+        int idx = 4;
         long total = 0;
-        try {
-            for (int i = 1; i <= 8; i++) {
-                total += Long.parseLong(fields[i]);
+        long idle = 0;
+        int fieldCount = 0;
+        while (fieldCount < 8 && idx < len) {
+            while (idx < len && line.charAt(idx) <= ' ') {
+                idx++;
             }
-        } catch (NumberFormatException e) {
+            if (idx >= len) {
+                break;
+            }
+            long value = 0;
+            final int start = idx;
+            while (idx < len) {
+                final char c = line.charAt(idx);
+                if (c < '0' || c > '9') {
+                    break;
+                }
+                value = value * 10 + (c - '0');
+                idx++;
+            }
+            if (idx == start || (idx < len && line.charAt(idx) > ' ')) {
+                return -1;
+            }
+            fieldCount++;
+            total += value;
+            if (fieldCount == 4 || fieldCount == 5) {
+                idle += value;
+            }
+        }
+        if (fieldCount < 8) {
             return -1;
         }
-        final long idle = Long.parseLong(fields[4]) + Long.parseLong(fields[5]);
 
         final long totalDelta = total - mLastCpuTotal;
         final long idleDelta = idle - mLastCpuIdle;
@@ -95,11 +139,27 @@ final class StatsReader {
         if (line == null) {
             return -1;
         }
-        final Matcher matcher = LEADING_NUMBER_PATTERN.matcher(line);
-        try {
-            return matcher.find() ? Integer.parseInt(matcher.group(1)) : -1;
-        } catch (NumberFormatException e) {
+        final int len = line.length();
+        int idx = 0;
+        while (idx < len && line.charAt(idx) <= ' ') {
+            idx++;
+        }
+        if (idx >= len) {
             return -1;
         }
+        long value = 0;
+        final int start = idx;
+        while (idx < len) {
+            final char c = line.charAt(idx);
+            if (c < '0' || c > '9') {
+                break;
+            }
+            value = value * 10 + (c - '0');
+            if (value > Integer.MAX_VALUE) {
+                return -1;
+            }
+            idx++;
+        }
+        return idx > start ? (int) value : -1;
     }
 }
