@@ -146,6 +146,15 @@ BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
 BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 11800674304
 BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system system_dlkm system_ext product vendor vendor_dlkm odm
 
+# Explicit dynamic partition image sizes (sum must stay below BOARD_QTI_DYNAMIC_PARTITIONS_SIZE).
+# Needed because automatic dynamic-size calculation with AVB overflows the ext4 image
+# when the staging tree is close to the calculated partition size.
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1610612736      # 1.50 GiB
+BOARD_SYSTEM_EXTIMAGE_PARTITION_SIZE := 1610612736  # 1.50 GiB
+BOARD_PRODUCTIMAGE_PARTITION_SIZE := 805306368      # 0.75 GiB
+BOARD_VENDORIMAGE_PARTITION_SIZE := 1073741824      # 1.00 GiB
+BOARD_ODMIMAGE_PARTITION_SIZE := 4294967296         # 4.00 GiB
+
 BOARD_PARTITION_LIST := $(call to-upper, $(BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST))
 $(foreach p, $(BOARD_PARTITION_LIST), $(eval BOARD_$(p)IMAGE_FILE_SYSTEM_TYPE := ext4))
 $(foreach p, $(BOARD_PARTITION_LIST), $(eval TARGET_COPY_OUT_$(p) := $(call to-lower, $(p))))
@@ -162,7 +171,9 @@ TARGET_SYSTEM_EXT_PROP += $(COMMON_PATH)/configs/properties/system_ext.prop
 TARGET_VENDOR_PROP += $(COMMON_PATH)/configs/properties/vendor.prop
 
 # Recovery
+ifneq ($(DSU_NO_KERNEL),true)
 BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
+endif
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/rootdir/etc/fstab.qcom
 TARGET_USERIMAGES_USE_EXT4 := true
