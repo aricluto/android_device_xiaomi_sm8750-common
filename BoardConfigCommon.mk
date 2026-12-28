@@ -162,6 +162,11 @@ $(foreach p, $(BOARD_PARTITION_LIST), $(eval TARGET_COPY_OUT_$(p) := $(call to-l
 # Platform
 BOARD_USES_QCOM_HARDWARE := true
 TARGET_BOARD_PLATFORM := sun
+# Point power HAL at Xiaomi prebuilt libdisplayconfig.qti since display/core &
+# display/hal are excluded from Soong scanning to stay 100% stock display blobs.
+$(call soong_config_set,qtidisplay,libdisplayconfig_qti_namespace,vendor/xiaomi/sm8750-common)
+# Point st-hal-ar at Xiaomi prebuilt libar-pal (contains Tiantong/Xiaomi PAL extensions).
+$(call soong_config_set,qtiaudio,libarpal_namespace,vendor/xiaomi/sm8750-common)
 
 # Properties
 TARGET_ODM_PROP += $(COMMON_PATH)/configs/properties/odm.prop
@@ -235,7 +240,9 @@ DEVICE_MANIFEST_SUN_FILES := \
     $(COMMON_PATH)/configs/vintf/manifest_sun.xml \
     hardware/qcom-caf/sm8750/audio/primary-hal/hal/default/manifest_audiocorehal_default.xml \
     hardware/qcom-caf/sm8750/audio/primary-hal/hal/core/configs/sun/manifest_audio_qti_services.xml \
-    hardware/qcom-caf/sm8750/audio/primary-hal/hal/effects/audioeffectservice_qti.xml
+    hardware/qcom-caf/sm8750/audio/primary-hal/hal/effects/audioeffectservice_qti.xml \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor.xml \
+    vendor/xiaomi/sm8750-common/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml
 
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn

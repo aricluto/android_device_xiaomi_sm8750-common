@@ -25,6 +25,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 # Add common definitions for Qualcomm
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
+# Keep display HAL 100% Xiaomi prebuilt blobs (avoid mixing Lineage source
+# libsdmcore/composer-service with stock blob libsdmextension.so).
+PRODUCT_SOURCE_ROOT_DIRS += -hardware/qcom-caf/sm8750/display/core
+PRODUCT_SOURCE_ROOT_DIRS += -hardware/qcom-caf/sm8750/display/hal
+
 # SHIPPING API
 BOARD_SHIPPING_API_LEVEL := 202404
 PRODUCT_SHIPPING_API_LEVEL := 35
@@ -96,6 +101,7 @@ PRODUCT_PACKAGES += \
     libpalclient \
     libpaleventnotifier \
     libpalipcservice \
+    libsndcardparser \
     libtinyalsav2.vendor
 
 AUDIO_HAL_DIR := hardware/qcom-caf/sm8750/audio/primary-hal
