@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Lift UDFPS enrollment hint Lottie from bottom-anchored layout_container into mid-screen gap -->
+    <dimen name="udfps_lottie_translate_y">-500dp</dimen>
+</resources>
