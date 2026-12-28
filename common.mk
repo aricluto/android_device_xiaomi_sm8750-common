@@ -227,7 +227,7 @@ $(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 
 PRODUCT_PACKAGES += \
-    vendor.xiaomi.hardware.health-service.default
+    vendor.lineage.health-service.default
 
 # Media
 PRODUCT_COPY_FILES += \
@@ -294,7 +294,7 @@ endif
 
 ifneq ($(filter %_haotian %_miro %_piano,$(TARGET_PRODUCT)),)
 PRODUCT_PACKAGES += \
-    vendor.xiaomi.hardware.powershare-service.default
+    vendor.lineage.powershare-service.default
 endif
 
 # RIL
