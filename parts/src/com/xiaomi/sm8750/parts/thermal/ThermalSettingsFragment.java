@@ -24,14 +24,12 @@ import android.content.pm.ResolveInfo;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
-import android.widget.ListView;
 import android.widget.SectionIndexer;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -47,9 +45,7 @@ import com.xiaomi.sm8750.parts.R;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class ThermalSettingsFragment extends SettingsBasePreferenceFragment
         implements ApplicationsState.Callbacks {
@@ -58,8 +54,6 @@ public class ThermalSettingsFragment extends SettingsBasePreferenceFragment
     private ApplicationsState mApplicationsState;
     private ApplicationsState.Session mSession;
     private ActivityFilter mActivityFilter;
-    private Map<String, ApplicationsState.AppEntry> mEntryMap =
-            new HashMap<String, ApplicationsState.AppEntry>();
 
     private RecyclerView mAppsRecyclerView;
 
@@ -78,7 +72,7 @@ public class ThermalSettingsFragment extends SettingsBasePreferenceFragment
         mSession.onResume();
         mActivityFilter = new ActivityFilter(getActivity().getPackageManager());
 
-        mAllPackagesAdapter = new AllPackagesAdapter(getActivity());
+        mAllPackagesAdapter = new AllPackagesAdapter();
 
         mThermalUtils = new ThermalUtils(getActivity());
     }
@@ -201,10 +195,6 @@ public class ThermalSettingsFragment extends SettingsBasePreferenceFragment
         }
 
         mAllPackagesAdapter.setEntries(entries, sections, positions);
-        mEntryMap.clear();
-        for (ApplicationsState.AppEntry e : entries) {
-            mEntryMap.put(e.info.packageName, e);
-        }
     }
 
     private void rebuild() {
@@ -235,7 +225,6 @@ public class ThermalSettingsFragment extends SettingsBasePreferenceFragment
         private TextView title;
         private Spinner mode;
         private ImageView icon;
-        private View rootView;
         private ImageView stateIcon;
 
         private ViewHolder(View view) {
@@ -244,9 +233,6 @@ public class ThermalSettingsFragment extends SettingsBasePreferenceFragment
             this.mode = view.findViewById(R.id.app_mode);
             this.icon = view.findViewById(R.id.app_icon);
             this.stateIcon = view.findViewById(R.id.state);
-            this.rootView = view;
-
-            view.setTag(this);
         }
     }
 
@@ -305,10 +291,6 @@ public class ThermalSettingsFragment extends SettingsBasePreferenceFragment
         private List<ApplicationsState.AppEntry> mEntries = new ArrayList<>();
         private String[] mSections;
         private int[] mPositions;
-
-        public AllPackagesAdapter(Context context) {
-            mActivityFilter = new ActivityFilter(context.getPackageManager());
-        }
 
         @Override
         public int getItemCount() {
