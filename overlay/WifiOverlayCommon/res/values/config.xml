@@ -63,7 +63,6 @@
     <bool name="config_wifiAllowMultipleNetworksOnSameAwareNdi">true</bool>
 
     <!-- Wi-Fi power saving & roaming/WPA3 optimizations (from SM8750 reference trees) -->
-    <bool translatable="false" name="config_wifiDisableFirmwareRoamingInIdleMode">true</bool>
     <bool translatable="false" name="config_wifiUseHalApiToDisableFwRoaming">true</bool>
     <bool translatable="false" name="config_wifiEnablePartialInitialScan">true</bool>
     <bool translatable="false" name="config_wifiSaeH2eSupported">true</bool>
