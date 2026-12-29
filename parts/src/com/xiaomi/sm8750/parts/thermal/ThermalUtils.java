@@ -85,21 +85,7 @@ public final class ThermalUtils {
     private Runnable mOnProfilesChanged;
     private final ArrayMap<String, Integer> mPackageStateMap = new ArrayMap<>();
     private final ArrayMap<String, String> mPackageSconfigMap = new ArrayMap<>();
-    private final SharedPreferences.OnSharedPreferenceChangeListener mPrefsListener =
-            (prefs, key) -> {
-                if (THERMAL_CONTROL.equals(key)) {
-                    reloadCache();
-                    if (mOnProfilesChanged != null) {
-                        mOnProfilesChanged.run();
-                    }
-                    if (hasConfiguredProfiles()) {
-                        startService(mContext);
-                    } else {
-                        setDefaultThermalProfile();
-                        mContext.stopService(new Intent(mContext, ThermalService.class));
-                    }
-                }
-            };
+    private final SharedPreferences.OnSharedPreferenceChangeListener mPrefsListener;
 
     private String mLastAppliedState;
 
@@ -111,6 +97,20 @@ public final class ThermalUtils {
         mContext = context.getApplicationContext();
         mSharedPrefs = PreferenceManager.getDefaultSharedPreferences(context);
         mOnProfilesChanged = onProfilesChanged;
+        mPrefsListener = (prefs, key) -> {
+            if (THERMAL_CONTROL.equals(key)) {
+                reloadCache();
+                if (mOnProfilesChanged != null) {
+                    mOnProfilesChanged.run();
+                }
+                if (hasConfiguredProfiles()) {
+                    startService(mContext);
+                } else {
+                    setDefaultThermalProfile();
+                    mContext.stopService(new Intent(mContext, ThermalService.class));
+                }
+            }
+        };
         reloadCache();
         mSharedPrefs.registerOnSharedPreferenceChangeListener(mPrefsListener);
     }
