@@ -80,6 +80,7 @@ public final class ThermalUtils {
 
     private static final String THERMAL_SCONFIG = "/sys/class/thermal/thermal_message/sconfig";
 
+    private final Context mContext;
     private final SharedPreferences mSharedPrefs;
     private Runnable mOnProfilesChanged;
     private final ArrayMap<String, Integer> mPackageStateMap = new ArrayMap<>();
@@ -91,6 +92,12 @@ public final class ThermalUtils {
                     if (mOnProfilesChanged != null) {
                         mOnProfilesChanged.run();
                     }
+                    if (hasConfiguredProfiles()) {
+                        startService(mContext);
+                    } else {
+                        setDefaultThermalProfile();
+                        mContext.stopService(new Intent(mContext, ThermalService.class));
+                    }
                 }
             };
 
@@ -101,6 +108,7 @@ public final class ThermalUtils {
     }
 
     ThermalUtils(Context context, Runnable onProfilesChanged) {
+        mContext = context.getApplicationContext();
         mSharedPrefs = PreferenceManager.getDefaultSharedPreferences(context);
         mOnProfilesChanged = onProfilesChanged;
         reloadCache();
@@ -116,10 +124,31 @@ public final class ThermalUtils {
     }
 
     public static void startService(Context context) {
-        if (FileUtils.fileExists(THERMAL_SCONFIG)) {
+        if (FileUtils.fileExists(THERMAL_SCONFIG) && hasConfiguredProfiles(context)) {
             context.startServiceAsUser(new Intent(context, ThermalService.class),
                     UserHandle.CURRENT);
         }
+    }
+
+    private static boolean hasConfiguredProfiles(Context context) {
+        final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        final String value = prefs.getString(THERMAL_CONTROL, null);
+        if (value == null || value.isEmpty()) {
+            return false;
+        }
+        final String[] modes = value.split(":");
+        for (int i = 0; i < MODE_PREFIXES.length && i < modes.length; i++) {
+            String segment = modes[i];
+            if (segment.startsWith(MODE_PREFIXES[i])) {
+                segment = segment.substring(MODE_PREFIXES[i].length());
+            }
+            for (String pkg : segment.split(",")) {
+                if (!pkg.isEmpty()) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private void writeValue(String profiles) {
@@ -206,6 +235,9 @@ public final class ThermalUtils {
         } else {
             mPackageStateMap.remove(packageName);
             mPackageSconfigMap.remove(packageName);
+        }
+        if (hasConfiguredProfiles()) {
+            startService(mContext);
         }
     }
 

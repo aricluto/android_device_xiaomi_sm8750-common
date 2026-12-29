@@ -26,7 +26,6 @@ import com.xiaomi.sm8750.parts.coloradjust.ColorAdjustUtils;
 import com.xiaomi.sm8750.parts.dolby.DolbyController;
 import com.xiaomi.sm8750.parts.fpsinfo.FpsInfoUtils;
 import com.xiaomi.sm8750.parts.refreshrate.RefreshRateUtils;
-import com.xiaomi.sm8750.parts.resolution.ResolutionUtils;
 import com.xiaomi.sm8750.parts.saturation.SaturationUtils;
 import com.xiaomi.sm8750.parts.thermal.ThermalUtils;
 import com.xiaomi.sm8750.parts.touch.TouchUtils;
@@ -45,7 +44,6 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         ColorAdjustUtils.onBootCompleted(context);
         RefreshRateUtils.onBootCompleted(context);
         FpsInfoUtils.onBootCompleted(context);
-        ResolutionUtils.onBootCompleted(context);
 
         final Context appContext = context.getApplicationContext();
         final PendingResult pendingResult = goAsync();

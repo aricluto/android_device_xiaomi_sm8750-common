@@ -38,7 +38,6 @@
     <application
         android:icon="@android:drawable/sym_def_app_icon"
         android:label="Device Settings"
-        android:persistent="true"
         android:theme="@style/Theme.SubSettingsBase">
 
         <receiver
@@ -52,8 +51,7 @@
 
         <service
             android:name=".thermal.ThermalService"
-            android:exported="true"
-            android:permission="ThermalService" />
+            android:exported="false" />
 
         <activity
             android:name=".thermal.ThermalActivity"
@@ -315,24 +313,6 @@
                 android:name="android.service.quicksettings.TOGGLEABLE_TILE"
                 android:value="true" />
         </service>
-
-        <activity
-            android:name=".resolution.ResolutionActivity"
-            android:exported="false"
-            android:label="@string/resolution_title">
-            <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <meta-data android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.display" />
-            <meta-data android:name="com.android.settings.icon"
-                android:resource="@drawable/ic_settings_resolution" />
-            <meta-data android:name="com.android.settings.icon_tintable" android:value="true" />
-            <meta-data android:name="com.android.settings.order" android:value="-252" />
-            <meta-data android:name="com.android.settings.summary"
-                android:resource="@string/resolution_summary" />
-        </activity>
 
     </application>
 

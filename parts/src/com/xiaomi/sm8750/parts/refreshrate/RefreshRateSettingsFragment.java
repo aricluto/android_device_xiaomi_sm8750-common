@@ -12,6 +12,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.content.SharedPreferences;
 import android.util.ArraySet;
 
 import androidx.preference.ListPreference;
@@ -43,11 +44,21 @@ public class RefreshRateSettingsFragment extends SettingsBasePreferenceFragment 
 
     private CharSequence[] mEntries;
     private CharSequence[] mEntryValues;
+    private SharedPreferences mPrefs;
+    private final SharedPreferences.OnSharedPreferenceChangeListener mPrefsListener =
+            (prefs, key) -> {
+                final Context context = getContext();
+                if (context != null) {
+                    RefreshRateUtils.onPackagesChanged(context);
+                }
+            };
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         final Context context = requireContext();
         getPreferenceManager().setSharedPreferencesName(RefreshRateUtils.PREFS_NAME);
+        mPrefs = getPreferenceManager().getSharedPreferences();
+        mPrefs.registerOnSharedPreferenceChangeListener(mPrefsListener);
         setPreferenceScreen(getPreferenceManager().createPreferenceScreen(context));
 
         final int[] refreshRates = RefreshRateUtils.getSupportedRefreshRates(context);
@@ -69,6 +80,14 @@ public class RefreshRateSettingsFragment extends SettingsBasePreferenceFragment 
                 }
             });
         });
+    }
+
+    @Override
+    public void onDestroy() {
+        if (mPrefs != null) {
+            mPrefs.unregisterOnSharedPreferenceChangeListener(mPrefsListener);
+        }
+        super.onDestroy();
     }
 
     private void populate(List<AppEntry> apps) {

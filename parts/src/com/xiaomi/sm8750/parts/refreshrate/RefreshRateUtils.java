@@ -29,6 +29,7 @@ public final class RefreshRateUtils {
     private static final String KEY_OVERRIDE_ACTIVE = "override_active";
     private static final String KEY_SAVED_PEAK_REFRESH_RATE = "saved_peak_refresh_rate";
     private static final String KEY_SAVED_MIN_REFRESH_RATE = "saved_min_refresh_rate";
+    private static final String KEY_FORCED_REFRESH_RATE = "forced_refresh_rate";
 
     private RefreshRateUtils() {
         // This class is not supposed to be instantiated
@@ -37,10 +38,20 @@ public final class RefreshRateUtils {
     public static void onBootCompleted(Context context) {
         final boolean supported = getSupportedRefreshRates(context).length > 1;
         ComponentUtils.setComponentEnabled(context, RefreshRateActivity.class, supported);
-        if (supported) {
+        if (supported && hasConfiguredPackages(context)) {
             context.startServiceAsUser(new Intent(context, RefreshRateService.class),
                     UserHandle.CURRENT);
         } else {
+            restoreUserRefreshRate(context);
+        }
+    }
+
+    public static void onPackagesChanged(Context context) {
+        if (hasConfiguredPackages(context)) {
+            context.startServiceAsUser(new Intent(context, RefreshRateService.class),
+                    UserHandle.CURRENT);
+        } else {
+            context.stopService(new Intent(context, RefreshRateService.class));
             restoreUserRefreshRate(context);
         }
     }
@@ -97,6 +108,7 @@ public final class RefreshRateUtils {
         }
         putSetting(resolver, Settings.System.PEAK_REFRESH_RATE, Float.toString(refreshRate));
         putSetting(resolver, Settings.System.MIN_REFRESH_RATE, Float.toString(refreshRate));
+        state.edit().putString(KEY_FORCED_REFRESH_RATE, Float.toString(refreshRate)).apply();
     }
 
     static void restoreUserRefreshRate(Context context) {
@@ -105,10 +117,17 @@ public final class RefreshRateUtils {
             return;
         }
         final ContentResolver resolver = context.getContentResolver();
-        putSetting(resolver, Settings.System.PEAK_REFRESH_RATE,
-                state.getString(KEY_SAVED_PEAK_REFRESH_RATE, null));
-        putSetting(resolver, Settings.System.MIN_REFRESH_RATE,
-                state.getString(KEY_SAVED_MIN_REFRESH_RATE, null));
+        final String forced = state.getString(KEY_FORCED_REFRESH_RATE, null);
+        final String currentPeak = getSetting(resolver, Settings.System.PEAK_REFRESH_RATE);
+        final String currentMin = getSetting(resolver, Settings.System.MIN_REFRESH_RATE);
+        if (forced == null || forced.equals(currentPeak)) {
+            putSetting(resolver, Settings.System.PEAK_REFRESH_RATE,
+                    state.getString(KEY_SAVED_PEAK_REFRESH_RATE, null));
+        }
+        if (forced == null || forced.equals(currentMin)) {
+            putSetting(resolver, Settings.System.MIN_REFRESH_RATE,
+                    state.getString(KEY_SAVED_MIN_REFRESH_RATE, null));
+        }
         state.edit().clear().apply();
     }
 
