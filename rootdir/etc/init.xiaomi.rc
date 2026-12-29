@@ -35,68 +35,10 @@ on post-fs-data
     mkdir /mnt/vendor/persist/fingerprint/meta 0770 system system
     mkdir /mnt/vendor/persist/fingerprint/jiiov 0770 system system
 
-service vendor.sensors-hal-multihal /vendor/bin/hw/android.hardware.sensors-service.xiaomi-sm8750-multihal
-    override
-    class hal
-    user system
-    group system wakelock context_hub input uhid
-    writepid /dev/cpuset/system-background/tasks
-    socket audio_us_socket_1 seqpacket 0666 system system
-    capabilities BLOCK_SUSPEND
-    rlimit rtprio 10 10
-
-# Disable unused vendor telemetry, diagnostic, and log dump daemons.
-# Services started by init classes are overridden as disabled directly;
-# ODM services and property-triggered services are stopped immediately if started.
-service vendor.qms /vendor/bin/qms
+# Disable unused Xiaomi media telemetry daemon.
+service mediaeventgatherservice-default /odm/bin/hw/vendor.xiaomi.hardware.mediaeventgatherservice-service
     override
     class main
-    user root
-    group radio wakelock wifi inet net_admin
-    disabled
-
-service vendor.tlpd /system/vendor/bin/tlpd boot
-    override
-    class main
-    user radio
-    group radio
-    disabled
-
-service vendor.qcc-vendor /system/vendor/bin/qcc-vendor
-    override
-    class late_start
     user system
-    group vendor_qtr readproc system radio vendor_rfs_shared sdcard_rw media_rw sdcard_r
+    group system root radio cache inet misc audio log wakelock
     disabled
-
-service qguard /vendor/bin/qguard
-    override
-    class late_start
-    user root
-    group system readproc
-    disabled
-
-service syshealthmon-service /vendor/bin/vendor.qti.syshealthmon-service
-    override
-    class hal
-    user system
-    group system
-    disabled
-
-on property:init.svc.vendor.shsusrd=running
-    stop vendor.shsusrd
-
-on property:init.svc.vendor.diag-router=running
-    stop vendor.diag-router
-
-on property:init.svc.vendor.qlm-service=running
-    stop vendor.qlm-service
-
-on property:init.svc.mediaeventgatherservice-default=running
-    stop mediaeventgatherservice-default
-
-on property:init.svc.toucheventcheck=running
-    stop toucheventcheck
-
-on property:init.svc.miteelog=running
-    stop miteelog
