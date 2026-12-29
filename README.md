@@ -9,7 +9,7 @@ Common device tree for building **Neoteric OS (CLO QSSI 17, Android 17)** on Qua
 ## Features
 
 - SM8750 (`sun`) proprietary blob integration and VINTF configuration
-- XiaomiParts: DC Dimming, per-app thermal profiles, touch tuning, per-app refresh rate, FPS overlay, saturation, clear speaker
+- Sm8750Parts: color adjustment, per-app thermal profiles, touch tuning, per-app refresh rate, FPS overlay, saturation, clear speaker, Dolby
 - 5G NR SA/NSA telephony configuration
 - Xiaomi fused ambient light sensor
 - Thales StrongBox KeyMint on the ST54L secure element

@@ -28,7 +28,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.m
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 
 # Setup dalvik vm configs
-$(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
+$(call inherit-product, frameworks/native/build/phone-xhdpi-12288-dalvik-heap.mk)
 
 # Enforce generic ramdisk allow list
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
@@ -269,9 +269,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     product_vm-system_mountpoint \
     rfs_msm_mpss_readonly_mbnconfig_symlink \
-    vendor_bt_firmware_mountpoint \
-    vendor_dsp_mountpoint \
-    vendor_firmware_mnt_mountpoint \
     vendor_modem_firmware_mountpoint \
     vendor_vm-system_mountpoint
 
@@ -303,12 +300,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 # PowerHAL & powerhint.xml are provided by device/qcom/common -> vendor/qcom/opensource/power.
-
-# PowerShare
-ifneq ($(filter %_haotian %_miro %_piano,$(TARGET_PRODUCT)),)
-PRODUCT_PACKAGES += \
-    vendor.xiaomi.hardware.powershare-service.default
-endif
 
 # RIL
 PRODUCT_PACKAGES += \
@@ -449,7 +440,7 @@ PRODUCT_PACKAGES -= \
 PRODUCT_PACKAGES += \
     QtiNrConfig
 
-# Sm8750Parts (Color adjustment, Thermal Profiles, Touch, Refresh Rate, FPS, Saturation, Clear Speaker)
+# Sm8750Parts (Color adjustment, Thermal Profiles, Touch, Refresh Rate, FPS, Saturation, Clear Speaker, Dolby)
 PRODUCT_PACKAGES += \
     Sm8750Parts
 
