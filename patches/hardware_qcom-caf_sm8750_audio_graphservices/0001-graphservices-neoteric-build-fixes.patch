@@ -1,0 +1,125 @@
+diff --git a/acdb/Android.bp b/acdb/Android.bp
+index 757bebd..6b2abd9 100644
+--- a/acdb/Android.bp
++++ b/acdb/Android.bp
+@@ -1,4 +1,5 @@
+ cc_library_shared {
++    enabled: false,
+     name: "libar-acdb",
+     owner: "qti",
+     vendor: true,
+@@ -42,6 +43,7 @@ cc_library_shared {
+ }
+ 
+ cc_library_shared {
++    enabled: false,
+     name: "libats",
+     owner: "qti",
+     vendor: true,
+diff --git a/ar_osal/Android.bp b/ar_osal/Android.bp
+index 656aafe..1d101db 100644
+--- a/ar_osal/Android.bp
++++ b/ar_osal/Android.bp
+@@ -4,51 +4,3 @@ cc_library_headers {
+     export_include_dirs: ["api"],
+ }
+ 
+-cc_library_shared {
+-    name: "liblx-osal",
+-    owner: "qti",
+-    vendor: true,
+-
+-    cflags: [
+-        "-D_ANDROID_",
+-        "-DAR_OSAL_USE_CUTILS",
+-        "-DPROPERTY_TRIGGER",
+-    ],
+-
+-    srcs: [
+-        "src/linux/ar_osal_file_io.c",
+-        "src/linux/ar_osal_heap.c",
+-        "src/linux/ar_osal_log.c",
+-        "src/linux/ar_osal_mem_op.c",
+-        "src/linux/ar_osal_mutex.c",
+-        "src/linux/ar_osal_signal.c",
+-        "src/linux/ar_osal_sleep.c",
+-        "src/linux/ar_osal_string.c",
+-        "src/linux/ar_osal_stub_log_pkt_op.c",
+-        "src/linux/ar_osal_thread.c",
+-        "src/linux/ar_osal_timer.c",
+-        "src/linux/qcom/ar_osal_servreg.c",
+-        "src/linux/qcom/ar_osal_shmem_db.c",
+-    ],
+-
+-    include_dirs: [
+-        "system/memory/libion/include",
+-        "system/memory/libion/kernel-headers",
+-    ],
+-
+-    local_include_dirs: ["api"],
+-
+-    export_header_lib_headers: ["libarosal_headers"],
+-
+-    header_libs: [
+-        "audio_kernel_headers",
+-        "libarosal_headers",
+-        "qti_audio_kernel_uapi",
+-    ],
+-
+-    shared_libs: [
+-        "libcutils",
+-        "libion",
+-        "liblog",
+-    ],
+-}
+diff --git a/ar_util/Android.bp b/ar_util/Android.bp
+index cc878c7..d144add 100644
+--- a/ar_util/Android.bp
++++ b/ar_util/Android.bp
+@@ -23,6 +23,7 @@ cc_library_shared {
+     ],
+ 
+     header_libs: [
++        "libarosal_headers",
+         "libspf-headers",
+     ],
+ 
+diff --git a/gpr/Android.bp b/gpr/Android.bp
+index 7531b09..5c21c55 100644
+--- a/gpr/Android.bp
++++ b/gpr/Android.bp
+@@ -1,4 +1,5 @@
+ cc_library_shared {
++    enabled: false,
+     name: "libar-gpr",
+     owner: "qti",
+     vendor: true,
+diff --git a/gsl/Android.bp b/gsl/Android.bp
+index baa484f..5d842a2 100644
+--- a/gsl/Android.bp
++++ b/gsl/Android.bp
+@@ -1,4 +1,24 @@
++cc_library_headers {
++    name: "libargsl_headers",
++    vendor: true,
++    export_include_dirs: [
++        "api",
++        "dls_client_api",
++        "hw_rsc_api",
++        "rtc_api",
++    ],
++    header_libs: [
++        "libarosal_headers",
++        "libspf-headers",
++    ],
++    export_header_lib_headers: [
++        "libarosal_headers",
++        "libspf-headers",
++    ],
++}
++
+ cc_library_shared {
++    enabled: false,
+     name: "libar-gsl",
+     owner: "qti",
+     vendor: true,

@@ -1,0 +1,121 @@
+diff --git a/Android.bp b/Android.bp
+index 4ea46aa..19bd268 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -15,6 +15,7 @@ cc_library_headers {
+ }
+ 
+ cc_library_shared {
++    enabled: false,
+     name: "libar-pal",
+     owner: "qti",
+     vendor: true,
+@@ -29,6 +30,8 @@ cc_library_shared {
+         "-DPAL_SP_TEMP_PATH=\"/data/vendor/audio/audio.cal\"",
+         "-Wall",
+         "-Werror",
++        "-Wno-error=format",
++        "-Wno-error=format-extra-args",
+         "-Wno-macro-redefined",
+         "-Wno-unused-parameter",
+         "-Wno-unused-variable",
+@@ -162,7 +165,7 @@ cc_library_shared {
+         "true": ["libarmemlog"],
+         default: [],
+     }) + select(soong_config_variable("ANDROID", "target_board_platform"), {
+-        "sun": ["libPeripheralStateUtils"],
++        "sun": ["//vendor/xiaomi/sm8750-common:libPeripheralStateUtils"],
+         default: [],
+     }),
+ }
+diff --git a/device/inc/HapticsDevProtection.h b/device/inc/HapticsDevProtection.h
+index a7d833e..bf67e2c 100644
+--- a/device/inc/HapticsDevProtection.h
++++ b/device/inc/HapticsDevProtection.h
+@@ -36,6 +36,7 @@
+ #define HAPTICSDEV_PROT
+ 
+ #include "HapticsDev.h"
++#include <atomic>
+ #include "wsa_haptics_vi_api.h"
+ #include "rx_haptics_api.h"
+ #include <tinyalsa/asoundlib.h>
+diff --git a/device/src/HapticsDevProtection.cpp b/device/src/HapticsDevProtection.cpp
+index 98beb54..2a04ba4 100644
+--- a/device/src/HapticsDevProtection.cpp
++++ b/device/src/HapticsDevProtection.cpp
+@@ -36,6 +36,7 @@
+ 
+ 
+ #include "HapticsDevProtection.h"
++#include <atomic>
+ #include "PalAudioRoute.h"
+ #include "ResourceManager.h"
+ #include "SessionAlsaUtils.h"
+diff --git a/ipc/aidl/client/PalCallback.h b/ipc/aidl/client/PalCallback.h
+index b2da4a9..83fcdbd 100644
+--- a/ipc/aidl/client/PalCallback.h
++++ b/ipc/aidl/client/PalCallback.h
+@@ -6,6 +6,7 @@
+ #pragma once
+ 
+ #include <PalDefs.h>
++#include <atomic>
+ #include <aidl/vendor/qti/hardware/pal/BnPALCallback.h>
+ #include <aidl/vendor/qti/hardware/pal/PalMessageQueueFlagBits.h>
+ #include <fmq/AidlMessageQueue.h>
+diff --git a/ipc/aidl/palnotifierserver/Android.bp b/ipc/aidl/palnotifierserver/Android.bp
+index 083d7ce..fa1c892 100644
+--- a/ipc/aidl/palnotifierserver/Android.bp
++++ b/ipc/aidl/palnotifierserver/Android.bp
+@@ -1,5 +1,5 @@
+ cc_library_shared {
+-    name: "libpaleventnotifier",
++name: "libpaleventnotifier",
+     owner: "qti",
+     vendor: true,
+ 
+diff --git a/ipc/aidl/server/Android.bp b/ipc/aidl/server/Android.bp
+index e424060..a22e744 100644
+--- a/ipc/aidl/server/Android.bp
++++ b/ipc/aidl/server/Android.bp
+@@ -1,5 +1,5 @@
+ cc_library_shared {
+-    name: "libpalipcservice",
++name: "libpalipcservice",
+     owner: "qti",
+     vendor: true,
+ 
+diff --git a/peripheral_utils/Android.bp b/peripheral_utils/Android.bp
+index 8b3e998..76dd86e 100644
+--- a/peripheral_utils/Android.bp
++++ b/peripheral_utils/Android.bp
+@@ -3,8 +3,3 @@ cc_library_headers {
+     vendor: true,
+     export_include_dirs: ["inc"],
+ }
+-
+-cc_library_shared {
+-    name: "libPeripheralStateUtils",
+-    vendor: true,
+-}
+diff --git a/utils/inc/ChargerListener.h b/utils/inc/ChargerListener.h
+index 22b4dac..612514f 100644
+--- a/utils/inc/ChargerListener.h
++++ b/utils/inc/ChargerListener.h
+@@ -29,13 +29,14 @@
+ #ifndef _CHARGER_LISTENER_H_
+ #define _CHARGER_LISTENER_H_
+ 
++#include <functional>
++
+ #include <sys/epoll.h>
+ #ifdef ANDROID
+ #include <bits/epoll_event.h>
+ #else
+ #include <fcntl.h>
+ #include <cstring>
+-#include <functional>
+ #endif
+ 
+ #define MAX_EVENTS 3

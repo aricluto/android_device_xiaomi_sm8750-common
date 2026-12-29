@@ -1,0 +1,34 @@
+diff --git a/audio/aidl/common/include/Utils.h b/audio/aidl/common/include/Utils.h
+index 6b4300a..7e341aa 100644
+--- a/audio/aidl/common/include/Utils.h
++++ b/audio/aidl/common/include/Utils.h
+@@ -110,11 +110,13 @@ constexpr size_t getChannelCount(
+             return __builtin_popcount(layout.get<Tag::layoutMask>() & mask);
+         case Tag::voiceMask:
+             return __builtin_popcount(layout.get<Tag::voiceMask>() & mask);
++#if !defined(AUDIO_UTILS_LEGACY_TYPES)
+         case Tag::acnMask:
+             // acnMask specifies channel count.
+             return layout.get<Tag::acnMask>() &
+                    ::aidl::android::media::audio::common::AudioChannelLayout::
+                            ACN_CHANNEL_COUNT_BIT_MASK;
++#endif
+     }
+     return 0;
+ }
+@@ -164,6 +166,7 @@ constexpr bool isValidAudioMode(::aidl::android::media::audio::common::AudioMode
+            kValidAudioModes.end();
+ }
+ 
++#if !defined(AUDIO_UTILS_LEGACY_TYPES)
+ constexpr ::aidl::android::media::audio::common::AudioChannelLayout makeAcnAudioChannelLayout(
+         ::aidl::android::media::audio::common::AudioChannelLayout::Ambisonics::SourceLayout layout,
+         int channelCount) {
+@@ -173,6 +176,7 @@ constexpr ::aidl::android::media::audio::common::AudioChannelLayout makeAcnAudio
+              AudioChannelLayout::ACN_SOURCE_LAYOUT_BIT_MASK) |
+             (channelCount & AudioChannelLayout::ACN_CHANNEL_COUNT_BIT_MASK));
+ }
++#endif
+ 
+ static inline bool maybeVendorExtension(const std::string& s) {
+     // Only checks whether the string starts with the "vendor prefix".

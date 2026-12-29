@@ -1,0 +1,84 @@
+diff --git a/ipc/aidl/aidlconverter/Android.bp b/ipc/aidl/aidlconverter/Android.bp
+index f5a82a1..1ee0196 100644
+--- a/ipc/aidl/aidlconverter/Android.bp
++++ b/ipc/aidl/aidlconverter/Android.bp
+@@ -20,7 +20,10 @@ cc_library_static {
+ 
+     local_include_dirs: ["inc"],
+ 
+-    header_libs: ["libagm_headers"],
++    header_libs: [
++        "libagm_headers",
++        "libargsl_headers",
++    ],
+ 
+     shared_libs: [
+         "libar-gsl",
+diff --git a/ipc/aidl/client/Android.bp b/ipc/aidl/client/Android.bp
+index d88d076..1422075 100644
+--- a/ipc/aidl/client/Android.bp
++++ b/ipc/aidl/client/Android.bp
+@@ -1,5 +1,5 @@
+ cc_library_shared {
+-    name: "libagmclient",
++name: "libagmclient",
+     owner: "qti",
+     vendor: true,
+ 
+diff --git a/ipc/aidl/server/Android.bp b/ipc/aidl/server/Android.bp
+index dab8f0a..a101567 100644
+--- a/ipc/aidl/server/Android.bp
++++ b/ipc/aidl/server/Android.bp
+@@ -1,5 +1,6 @@
+ cc_library_shared {
+     name: "libagmipcservice",
++    header_libs: ["libagm_headers", "libargsl_headers"],
+     owner: "qti",
+     vendor: true,
+ 
+diff --git a/plugins/tinyalsa/Android.bp b/plugins/tinyalsa/Android.bp
+index 6188abd..dea33de 100644
+--- a/plugins/tinyalsa/Android.bp
++++ b/plugins/tinyalsa/Android.bp
+@@ -1,4 +1,5 @@
+ cc_library_shared {
++    enabled: false,
+     name: "libagm_pcm_plugin",
+     defaults: [
+         "qtiaudio_dynamic_log_defaults",
+@@ -26,6 +27,7 @@ cc_library_shared {
+ }
+ 
+ cc_library_shared {
++    enabled: false,
+     name: "libagm_mixer_plugin",
+     defaults: [
+         "qtiaudio_dynamic_log_defaults",
+@@ -51,6 +53,7 @@ cc_library_shared {
+ }
+ 
+ cc_library_shared {
++    enabled: false,
+     name: "libagm_compress_plugin",
+     defaults: [
+         "qtiaudio_dynamic_log_defaults",
+diff --git a/service/Android.bp b/service/Android.bp
+index b839b2a..a6cf02c 100644
+--- a/service/Android.bp
++++ b/service/Android.bp
+@@ -5,6 +5,7 @@ cc_library_headers {
+ }
+ 
+ cc_library_shared {
++    enabled: false,
+     name: "libagm",
+     defaults: [
+         "qtiaudio_dynamic_log_defaults",
+@@ -20,6 +21,7 @@ cc_library_shared {
+         "-D_ANDROID_",
+         "-D_GNU_SOURCE",
+         "-Wall",
++        "-fcommon", // sess_pool tentative definition in session_obj.h
+         "-Wno-incompatible-pointer-types",
+         "-Wno-macro-redefined",
+         "-Wno-pointer-integer-compare",

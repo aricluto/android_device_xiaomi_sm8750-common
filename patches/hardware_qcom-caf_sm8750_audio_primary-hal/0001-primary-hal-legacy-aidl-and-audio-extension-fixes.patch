@@ -1,0 +1,931 @@
+diff --git a/configs/sun/vendor_audio_interfaces.xml b/configs/sun/vendor_audio_interfaces.xml
+index cdbb603..dbcd74a 100644
+--- a/configs/sun/vendor_audio_interfaces.xml
++++ b/configs/sun/vendor_audio_interfaces.xml
+@@ -21,7 +21,7 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
+     <library name = "listenSoundModel" libraryName="liblistensoundmodelaidl.so"
+             method="registerService" mandatory="false"/>
+     <library name = "audioeffecthal" libraryName="libaudioeffecthal.qti.so"
+-            method="registerService" mandatory="true"/>
++            method="registerService" mandatory="false"/>
+     <library name = "sthal" libraryName="libsoundtriggerhal.qti.so"
+             method="createISoundTriggerFactory" mandatory="true" />
+     <library name="btaudio_sw" libraryName="android.hardware.bluetooth.audio_sw.so"
+diff --git a/hal/Android.mk b/hal/Android.mk
+index 69f3188..7e7ea89 100644
+--- a/hal/Android.mk
++++ b/hal/Android.mk
+@@ -1,2 +1,6 @@
++LOCAL_PATH := $(call my-dir)
++HAL_DIR := $(LOCAL_PATH)
+ 
+ include $(call all-subdir-makefiles)
++
++include $(HAL_DIR)/core/extensions/Android.mk
+diff --git a/hal/converter/Android.mk b/hal/converter/Android.mk
+index 27cbd80..be098f7 100644
+--- a/hal/converter/Android.mk
++++ b/hal/converter/Android.mk
+@@ -1,4 +1,29 @@
++ifneq ($(filter true,$(TARGET_BUILD_SOURCE_AUDIO)),)
+ LOCAL_PATH := $(call my-dir)
++
++AUDIO_SRC_INCLUDES := \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/stream/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/session/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/device/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/ipc/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/utils/inc \
++    $(TOP)/vendor/qcom/opensource/agm/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_osal/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_util/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/modules \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/apm \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include \
++    $(TOP)/frameworks/av/media/libaudiohal/impl \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/effects/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/core/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/default/include \
++
+ CURRENT_PATH := $(call my-dir)
+ include $(CLEAR_VARS)
+ LOCAL_MODULE  := libaudioplatformconverter.qti
+@@ -7,7 +32,9 @@ LOCAL_MODULE_TAGS   := optional
+ LOCAL_VENDOR_MODULE := true
+ 
+ LOCAL_C_INCLUDES    += \
+-     $(LOCAL_PATH)/include
++     $(LOCAL_PATH)/include \
++     $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++     $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc
+ 
+ LOCAL_EXPORT_C_INCLUDE_DIRS   := $(LOCAL_PATH)/include
+ 
+@@ -21,4 +48,14 @@ LOCAL_SHARED_LIBRARIES := \
+     android.media.audio.common.types-V3-ndk \
+     libar-pal
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
+ include $(BUILD_SHARED_LIBRARY)
++
++endif
+diff --git a/hal/core/Android.mk b/hal/core/Android.mk
+index e88b249..82a65f0 100644
+--- a/hal/core/Android.mk
++++ b/hal/core/Android.mk
+@@ -1,5 +1,30 @@
++ifneq ($(filter true,$(TARGET_BUILD_SOURCE_AUDIO)),)
+ ifneq ($(AUDIO_USE_STUB_HAL), true)
+ LOCAL_PATH := $(call my-dir)
++
++AUDIO_SRC_INCLUDES := \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/stream/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/session/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/device/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/ipc/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/utils/inc \
++    $(TOP)/vendor/qcom/opensource/agm/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_osal/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_util/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/modules \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/apm \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include \
++    $(TOP)/frameworks/av/media/libaudiohal/impl \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/effects/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/core/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/default/include \
++
+ CURRENT_PATH := $(call my-dir)
+ 
+ include $(CLEAR_VARS)
+@@ -17,8 +42,7 @@ LOCAL_CFLAGS := \
+     -Werror \
+     -Wthread-safety
+ 
+-LOCAL_VINTF_FRAGMENTS := \
+-    ../../configs/$(TARGET_BOARD_PLATFORM)/manifest_audio_qti_services.xml
++LOCAL_VINTF_FRAGMENTS :=
+ 
+ LOCAL_SRC_FILES := \
+     CoreService.cpp \
+@@ -36,6 +60,9 @@ LOCAL_SRC_FILES := \
+     HalOffloadEffects.cpp
+ 
+ LOCAL_HEADER_LIBRARIES :=  \
++    android.hardware.audio.effect-V2-ndk \
++    android.hardware.audio.core-V2-ndk \
++    android.media.audio.common.types-V3-ndk \
+     libxsdc-utils \
+     libaudioeffects \
+     liberror_headers \
+@@ -86,6 +113,14 @@ LOCAL_SHARED_LIBRARIES := \
+     libmemunreachable \
+     libmediautils_vendor
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
+ include $(BUILD_SHARED_LIBRARY)
+ 
+ include $(CURRENT_PATH)/fuzzer/Android.mk
+@@ -93,3 +128,5 @@ include $(CURRENT_PATH)/extensions/Android.mk
+ include $(CURRENT_PATH)/platform/Android.mk
+ include $(CURRENT_PATH)/utils/Android.mk
+ endif
++
++endif
+diff --git a/hal/core/extensions/Android.mk b/hal/core/extensions/Android.mk
+index b65ee04..d8b1c1f 100644
+--- a/hal/core/extensions/Android.mk
++++ b/hal/core/extensions/Android.mk
+@@ -1,4 +1,43 @@
+ LOCAL_PATH := $(call my-dir)
++
++AUDIO_CAF := $(TOP)/hardware/qcom-caf/sm8750/audio
++EXTRA_PAL_INC := \
++    $(AUDIO_CAF)/pal/inc \
++    $(AUDIO_CAF)/pal/resource_manager/inc \
++    $(AUDIO_CAF)/pal/stream/inc \
++    $(AUDIO_CAF)/pal/session/inc \
++    $(AUDIO_CAF)/pal/device/inc \
++    $(AUDIO_CAF)/pal/ipc/inc \
++    $(AUDIO_CAF)/pal/utils/inc \
++    $(AUDIO_CAF)/agm/inc \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include
++
++AUDIO_SRC_INCLUDES := \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/stream/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/session/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/device/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/ipc/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/utils/inc \
++    $(TOP)/vendor/qcom/opensource/agm/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_osal/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_util/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/modules \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/apm \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include \
++    $(TOP)/frameworks/av/media/libaudiohal/impl \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/effects/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/core/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/default/include \
++
+ include $(CLEAR_VARS)
+ LOCAL_MODULE            := libaudiocore.extension
+ LOCAL_VENDOR_MODULE     := true
+@@ -36,6 +75,16 @@ LOCAL_SHARED_LIBRARIES := \
+     qti-audio-types-aidl-V1-ndk \
+     libar-pal
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
++LOCAL_C_INCLUDES += $(EXTRA_PAL_INC)
++
+ include $(BUILD_STATIC_LIBRARY)
+ 
+ #-------------------------------------------
+@@ -84,6 +133,16 @@ LOCAL_C_INCLUDES := \
+ 
+ LOCAL_HEADER_LIBRARIES += libhardware_headers
+ LOCAL_HEADER_LIBRARIES += libsystem_headers
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
++LOCAL_C_INCLUDES += $(EXTRA_PAL_INC)
++
+ include $(BUILD_SHARED_LIBRARY)
+ 
+ #-------------------------------------------
+@@ -123,6 +182,16 @@ LOCAL_C_INCLUDES := \
+ 
+ LOCAL_HEADER_LIBRARIES += libhardware_headers
+ LOCAL_HEADER_LIBRARIES += libsystem_headers
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
++LOCAL_C_INCLUDES += $(EXTRA_PAL_INC)
++
+ include $(BUILD_SHARED_LIBRARY)
+ 
+ #-------------------------------------------
+@@ -159,5 +228,17 @@ LOCAL_SHARED_LIBRARIES := \
+ 
+ LOCAL_STATIC_LIBRARIES := libhealthhalutils
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
++
++
++LOCAL_C_INCLUDES += $(EXTRA_PAL_INC)
++
+ include $(BUILD_SHARED_LIBRARY)
+ 
+diff --git a/hal/core/extensions/AudioExtension.cpp b/hal/core/extensions/AudioExtension.cpp
+index 59119cc..eaf1d19 100644
+--- a/hal/core/extensions/AudioExtension.cpp
++++ b/hal/core/extensions/AudioExtension.cpp
+@@ -150,12 +150,25 @@ feature_disabled:
+     LOG(INFO) << __func__ << "----- Feature BATTERY_LISTENER is disabled ----";
+ }
+ 
++
++template <typename M, typename K>
++static auto safe_at(const M &m, const K &k) -> typename M::mapped_type {
++    auto it = m.find(k);
++    return it == m.end() ? typename M::mapped_type{} : it->second;
++}
++
++// Lookup session_type to PAL device enum to device name string.
++static std::string reconfigDeviceName(tSESSION_TYPE session_type) {
++    auto dev = safe_at(SessionTypePalDevMap, session_type);
++    return safe_at(deviceNameLUT, dev);
++}
++
+ static int reconfig_cb(tSESSION_TYPE session_type, int state) {
+     int ret = 0;
+     pal_param_bta2dp_t param_bt_a2dp;
+     LOG(DEBUG) << __func__ << " reconfig_cb enter with state "
+-               << reconfigStateName.at(state).c_str() << " for "
+-               << deviceNameLUT.at(SessionTypePalDevMap.at(session_type)).c_str();
++               << safe_at(reconfigStateName, state).c_str() << " for "
++               << reconfigDeviceName(session_type).c_str();
+ 
+     /* If reconfiguration is in progress state (state = 0), perform a2dp suspend.
+      * If reconfiguration is in complete state (state = 1), perform a2dp resume.
+@@ -227,8 +240,8 @@ static int reconfig_cb(tSESSION_TYPE session_type, int state) {
+                                 sizeof(pal_param_bta2dp_t));
+         }
+     }
+-    LOG(DEBUG) << __func__ << " reconfig_cb exit with state " << reconfigStateName.at(state).c_str()
+-               << " for " << deviceNameLUT.at(SessionTypePalDevMap.at(session_type)).c_str();
++    LOG(DEBUG) << __func__ << " reconfig_cb exit with state " << safe_at(reconfigStateName, state).c_str()
++               << " for " << reconfigDeviceName(session_type).c_str();
+     return ret;
+ }
+ 
+diff --git a/hal/core/fuzzer/Android.mk b/hal/core/fuzzer/Android.mk
+index 97f0210..2b41c3d 100644
+--- a/hal/core/fuzzer/Android.mk
++++ b/hal/core/fuzzer/Android.mk
+@@ -1,5 +1,29 @@
+ LOCAL_PATH := $(call my-dir)
+ 
++AUDIO_SRC_INCLUDES := \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/stream/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/session/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/device/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/ipc/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/utils/inc \
++    $(TOP)/vendor/qcom/opensource/agm/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_osal/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_util/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/modules \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/apm \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include \
++    $(TOP)/frameworks/av/media/libaudiohal/impl \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/effects/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/core/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/default/include \
++
++
+ include $(CLEAR_VARS)
+ LOCAL_MODULE            := aidl_fuzzer_audio_core_hal
+ LOCAL_VENDOR_MODULE     := true
+@@ -20,4 +44,12 @@ LOCAL_SHARED_LIBRARIES := \
+ 
+ LOCAL_STATIC_LIBRARIES += libbinder_random_parcel
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
+ include $(BUILD_FUZZ_TEST)
+\ No newline at end of file
+diff --git a/hal/core/module_config/Android.bp b/hal/core/module_config/Android.bp
+index 8d93688..ed65978 100644
+--- a/hal/core/module_config/Android.bp
++++ b/hal/core/module_config/Android.bp
+@@ -12,7 +12,6 @@ cc_library_static {
+         "libstagefright_foundation",
+         "libutils",
+         "libxml2",
+-        "android.media.audio.common.types-V3-ndk",
+         "android.hardware.audio.core-V2-ndk",
+     ],
+     header_libs: [
+diff --git a/hal/core/platform/Android.mk b/hal/core/platform/Android.mk
+index 7d5197b..1c22e80 100644
+--- a/hal/core/platform/Android.mk
++++ b/hal/core/platform/Android.mk
+@@ -1,5 +1,29 @@
+ LOCAL_PATH := $(call my-dir)
+ 
++AUDIO_SRC_INCLUDES := \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/stream/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/session/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/device/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/ipc/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/utils/inc \
++    $(TOP)/vendor/qcom/opensource/agm/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_osal/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_util/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/modules \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/apm \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include \
++    $(TOP)/frameworks/av/media/libaudiohal/impl \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/effects/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/core/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/default/include \
++
++
+ include $(CLEAR_VARS)
+ LOCAL_MODULE  := libaudioplatform.qti
+ LOCAL_MODULE_OWNER  := qti
+@@ -34,4 +58,12 @@ LOCAL_SHARED_LIBRARIES := \
+     libaudioplatformconverter.qti \
+     libar-pal
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
+ include $(BUILD_STATIC_LIBRARY)
+diff --git a/hal/core/utils/Android.mk b/hal/core/utils/Android.mk
+index d284c73..5aded16 100644
+--- a/hal/core/utils/Android.mk
++++ b/hal/core/utils/Android.mk
+@@ -1,5 +1,29 @@
+ LOCAL_PATH := $(call my-dir)
+ 
++AUDIO_SRC_INCLUDES := \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/stream/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/session/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/device/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/ipc/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/utils/inc \
++    $(TOP)/vendor/qcom/opensource/agm/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_osal/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_util/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/modules \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/apm \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include \
++    $(TOP)/frameworks/av/media/libaudiohal/impl \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/effects/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/core/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/default/include \
++
++
+ include $(CLEAR_VARS)
+ 
+ # Recommend to have only utils for Audio types
+@@ -32,9 +56,19 @@ LOCAL_SHARED_LIBRARIES := \
+ 
+ LOCAL_CFLAGS := \
+     -DBACKEND_NDK \
++    -Wno-switch \
++    -Wno-error=switch \
+     -Wall \
+     -Wextra \
+     -Werror \
+     -Wthread-safety
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
+ include $(BUILD_STATIC_LIBRARY)
+diff --git a/hal/default/Android.mk b/hal/default/Android.mk
+index 3c14a63..6096a3c 100644
+--- a/hal/default/Android.mk
++++ b/hal/default/Android.mk
+@@ -1,47 +1,3 @@
+-LOCAL_PATH := $(call my-dir)
+-include $(CLEAR_VARS)
+-
+-LOCAL_MODULE            := libaudiocorehal.default
+-LOCAL_VENDOR_MODULE     := true
+-LOCAL_MODULE_RELATIVE_PATH := hw
+-
+-LOCAL_CFLAGS := \
+-    -DBACKEND_NDK \
+-    -Wall \
+-    -Wextra \
+-    -Werror \
+-    -Wthread-safety
+-
+-LOCAL_VINTF_FRAGMENTS += manifest_audiocorehal_default.xml
+-
+-LOCAL_SRC_FILES := \
+-    DefaultServices.cpp
+-
+-LOCAL_HEADER_LIBRARIES :=  \
+-    libxsdc-utils \
+-    liberror_headers
+-
+-LOCAL_SHARED_LIBRARIES := \
+-    libaudioaidlcommon \
+-    libaudioserviceexampleimpl \
+-    android.hardware.audio.core-V2-ndk \
+-    libbase \
+-    libbinder_ndk \
+-    libcutils \
+-    liblog \
+-    libdl \
+-    libxml2 \
+-    libaudioutils \
+-    libutils \
+-    android.hardware.common-V2-ndk \
+-    android.media.audio.common.types-V3-ndk \
+-    libmedia_helper \
+-    libstagefright_foundation \
+-    libhidlbase \
+-    libhardware \
+-    libfmq \
+-    android.hardware.common-V2-ndk \
+-    android.media.audio.common.types-V3-ndk
+-
+-include $(BUILD_SHARED_LIBRARY)
++ifneq ($(filter true,$(TARGET_BUILD_SOURCE_AUDIO)),)
+ 
++endif
+diff --git a/hal/effects/Android.bp b/hal/effects/Android.bp
+index d4b87a1..b81937e 100644
+--- a/hal/effects/Android.bp
++++ b/hal/effects/Android.bp
+@@ -25,6 +25,8 @@ cc_defaults {
+         "libaudioeffectsaidlqti_headers",
+         "libaudio_system_headers",
+         "libsystem_headers",
++        "libbase_headers",
++        "libcutils_headers",
+     ],
+     cflags: [
+         "-Wall",
+@@ -32,10 +34,32 @@ cc_defaults {
+         "-Werror",
+         "-Wthread-safety",
+     ],
++    include_dirs: [
++        "hardware/qcom-caf/sm8750/audio/hal/effects/include",
++        "hardware/interfaces/audio/aidl/default/include",
++        "system/libbase/include",
++        "system/core/libcutils/include",
++        "system/logging/liblog/include",
++        "system/libutils/include",
++    ],
+ }
+ 
+ cc_library_static {
+     name: "libaudioeffecthal_base_impl_static",
++    enabled: false,
++    include_dirs: [
++        "hardware/qcom-caf/sm8750/audio/hal/effects/include",
++        "system/libbase/include",
++        "system/core/libcutils/include",
++        "system/logging/liblog/include",
++        "system/libutils/include",
++    ],
++    header_libs: [
++        "libbase_headers",
++        "libcutils_headers",
++        "liblog_headers",
++        "libutils_headers",
++    ],
+     srcs: [
+         "EffectThread.cpp",
+         "EffectImpl.cpp",
+@@ -46,6 +70,16 @@ cc_library_static {
+ 
+ cc_library_shared {
+     name: "libaudioeffecthal.qti",
++    enabled: false,
++    include_dirs: [
++        "hardware/qcom-caf/sm8750/audio/hal/effects/include",
++        "hardware/interfaces/audio/aidl/default/include",
++        "system/libbase/include",
++        "system/core/libcutils/include",
++        "system/logging/liblog/include",
++        "system/libutils/include",
++    ],
++    header_libs: ["libbase_headers", "libcutils_headers", "libutils_headers", "liblog_headers"],
+     relative_install_path: "hw",
+     vintf_fragments: ["audioeffectservice_qti.xml"],
+     defaults: ["aidlaudioeffectserviceqti_defaults"],
+diff --git a/hal/effects/Android.mk b/hal/effects/Android.mk
+index 92a5a1c..6096a3c 100644
+--- a/hal/effects/Android.mk
++++ b/hal/effects/Android.mk
+@@ -1,59 +1,3 @@
+-CURRENT_PATH := $(call my-dir)
+-
+-LOCAL_PATH:= $(call my-dir)
+-
+-# Build Header library to expose effect headers
+-include $(CLEAR_VARS)
+-LOCAL_MODULE := libaudioeffectsaidlqti_headers
+-LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
+-LOCAL_VENDOR_MODULE := true
+-include $(BUILD_HEADER_LIBRARY)
+-
+-
+-#Build static library used by all effects
+-include $(CLEAR_VARS)
+-LOCAL_MODULE:= libaudioeffecthal_base_impl_static
+-LOCAL_VENDOR_MODULE := true
+-LOCAL_MODULE_OWNER := qti
+-
+-LOCAL_C_FLAGS += -Werror -Wall -Wextra -Wthread-safety
+-
+-LOCAL_SRC_FILES:= \
+-        EffectThread.cpp \
+-        EffectImpl.cpp \
+-        EffectContext.cpp
+-
+-LOCAL_SHARED_LIBRARIES:= \
+-    $(EFFECTS_DEFAULTS_SHARED_LIBRARIES)
+-
+-LOCAL_HEADER_LIBRARIES:= $(EFFECTS_DEFAULTS_HEADERS_LIBRARIES)
+-
+-include $(BUILD_STATIC_LIBRARY)
+-
+-# build base effects library
+-include $(CLEAR_VARS)
+-
+-LOCAL_MODULE:= libaudioeffecthal.qti
+-LOCAL_VENDOR_MODULE := true
+-LOCAL_MODULE_OWNER := qti
+-LOCAL_MODULE_RELATIVE_PATH := hw
+-
+-LOCAL_C_FLAGS += -Werror -Wall -Wextra
+-
+-LOCAL_SRC_FILES:= \
+-        EffectConfig.cpp \
+-        EffectFactory.cpp \
+-        EffectMain.cpp
+-
+-LOCAL_STATIC_LIBRARIES := libaudioeffecthal_base_impl_static
+-LOCAL_VINTF_FRAGMENTS := audioeffectservice_qti.xml
+-
+-LOCAL_SHARED_LIBRARIES:= \
+-    $(EFFECTS_DEFAULTS_SHARED_LIBRARIES) \
+-    libtinyxml2
+-
+-LOCAL_HEADER_LIBRARIES:= $(EFFECTS_DEFAULTS_HEADERS_LIBRARIES)
+-
+-include $(BUILD_SHARED_LIBRARY)
+-
+-include $(CURRENT_PATH)/qcom-effects/Android.mk
+\ No newline at end of file
++ifneq ($(filter true,$(TARGET_BUILD_SOURCE_AUDIO)),)
++
++endif
+diff --git a/hal/effects/EffectContext.cpp b/hal/effects/EffectContext.cpp
+index 00ed6e2..58e5333 100644
+--- a/hal/effects/EffectContext.cpp
++++ b/hal/effects/EffectContext.cpp
+@@ -220,7 +220,6 @@ RetCode EffectContext::setCommon(const Parameter::Common& common) {
+ }
+ 
+ Parameter::Common EffectContext::getCommon() {
+-    LOG(VERBOSE) << __func__ << mCommon.toString();
+     return mCommon;
+ }
+ 
+@@ -289,4 +288,4 @@ RetCode EffectContext::setOffload(bool offload) {
+     return RetCode::SUCCESS;
+ }
+ 
+-} // namespace aidl::qti::effects
+\ No newline at end of file
++} // namespace aidl::qti::effects
+diff --git a/hal/effects/qcom-effects/offloadbundle/Android.mk b/hal/effects/qcom-effects/offloadbundle/Android.mk
+index b8c06ec..2a39aa3 100644
+--- a/hal/effects/qcom-effects/offloadbundle/Android.mk
++++ b/hal/effects/qcom-effects/offloadbundle/Android.mk
+@@ -1,5 +1,29 @@
+ LOCAL_PATH:= $(call my-dir)
+ 
++
++AUDIO_SRC_INCLUDES := \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/stream/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/session/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/device/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/ipc/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/utils/inc \
++    $(TOP)/vendor/qcom/opensource/agm/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_osal/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_util/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/modules \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/apm \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include \
++    $(TOP)/frameworks/av/media/libaudiohal/impl \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/effects/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/core/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/default/include \
++
+ include $(CLEAR_VARS)
+ 
+ LOCAL_MODULE:= libqcompostprocbundle
+@@ -28,4 +52,12 @@ LOCAL_HEADER_LIBRARIES:= \
+     $(EFFECTS_DEFAULTS_HEADERS_LIBRARIES) \
+     libacdb_headers
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
+ include $(BUILD_SHARED_LIBRARY)
+diff --git a/hal/effects/qcom-effects/offloadvisualizer/Android.mk b/hal/effects/qcom-effects/offloadvisualizer/Android.mk
+index 3f2b24e..71e1801 100644
+--- a/hal/effects/qcom-effects/offloadvisualizer/Android.mk
++++ b/hal/effects/qcom-effects/offloadvisualizer/Android.mk
+@@ -1,5 +1,29 @@
+ LOCAL_PATH:= $(call my-dir)
+ 
++
++AUDIO_SRC_INCLUDES := \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/stream/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/session/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/device/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/ipc/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/utils/inc \
++    $(TOP)/vendor/qcom/opensource/agm/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_osal/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_util/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/modules \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/apm \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include \
++    $(TOP)/frameworks/av/media/libaudiohal/impl \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/effects/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/core/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/default/include \
++
+ include $(CLEAR_VARS)
+ 
+ LOCAL_MODULE:= libqcomvisualizer
+@@ -22,4 +46,12 @@ LOCAL_HEADER_LIBRARIES:= \
+     $(EFFECTS_DEFAULTS_HEADERS_LIBRARIES) \
+     libaudioutils_headers
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
+ include $(BUILD_SHARED_LIBRARY)
+diff --git a/hal/effects/qcom-effects/voiceprocessing/Android.mk b/hal/effects/qcom-effects/voiceprocessing/Android.mk
+index 13d03fc..0e67571 100644
+--- a/hal/effects/qcom-effects/voiceprocessing/Android.mk
++++ b/hal/effects/qcom-effects/voiceprocessing/Android.mk
+@@ -1,5 +1,29 @@
+ LOCAL_PATH:= $(call my-dir)
+ 
++
++AUDIO_SRC_INCLUDES := \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/stream/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/session/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/device/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/ipc/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/utils/inc \
++    $(TOP)/vendor/qcom/opensource/agm/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_osal/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_util/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/modules \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/apm \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include \
++    $(TOP)/frameworks/av/media/libaudiohal/impl \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/effects/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/core/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/default/include \
++
+ include $(CLEAR_VARS)
+ 
+ LOCAL_MODULE:= libqcomvoiceprocessing
+@@ -18,4 +42,12 @@ LOCAL_SHARED_LIBRARIES:= \
+ 
+ LOCAL_HEADER_LIBRARIES:= $(EFFECTS_DEFAULTS_HEADERS_LIBRARIES)
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
+ include $(BUILD_SHARED_LIBRARY)
+diff --git a/hal/effects/qcom-effects/volumelistener/Android.mk b/hal/effects/qcom-effects/volumelistener/Android.mk
+index 998289a..676a025 100644
+--- a/hal/effects/qcom-effects/volumelistener/Android.mk
++++ b/hal/effects/qcom-effects/volumelistener/Android.mk
+@@ -1,5 +1,29 @@
+ LOCAL_PATH:= $(call my-dir)
+ 
++
++AUDIO_SRC_INCLUDES := \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/stream/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/session/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/device/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/ipc/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/utils/inc \
++    $(TOP)/vendor/qcom/opensource/agm/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_osal/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_util/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/modules \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/apm \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include \
++    $(TOP)/frameworks/av/media/libaudiohal/impl \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/effects/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/core/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/default/include \
++
+ include $(CLEAR_VARS)
+ 
+ LOCAL_MODULE:= libvolumelistener
+@@ -24,4 +48,12 @@ LOCAL_SHARED_LIBRARIES:= \
+ 
+ LOCAL_HEADER_LIBRARIES:= $(EFFECTS_DEFAULTS_HEADERS_LIBRARIES)
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
+ include $(BUILD_SHARED_LIBRARY)
+diff --git a/hal/fuzz/Android.mk b/hal/fuzz/Android.mk
+index 067c501..31beda3 100644
+--- a/hal/fuzz/Android.mk
++++ b/hal/fuzz/Android.mk
+@@ -1,5 +1,29 @@
+ LOCAL_PATH := $(call my-dir)
+ 
++AUDIO_SRC_INCLUDES := \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/resource_manager/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/stream/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/session/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/device/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/ipc/inc \
++    $(TOP)/vendor/qcom/opensource/arpal-lx/utils/inc \
++    $(TOP)/vendor/qcom/opensource/agm/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_osal/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/ar_util/inc \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/modules \
++    $(TOP)/vendor/qcom/opensource/audioreach-graphservices/spf/api/apm \
++    $(TOP)/system/libbase/include \
++    $(TOP)/system/logging/liblog/include \
++    $(TOP)/system/core/libcutils/include \
++    $(TOP)/system/core/libutils/include \
++    $(TOP)/frameworks/av/media/libaudiohal/impl \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/effects/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/core/include \
++    $(TOP)/hardware/qcom-caf/sm8750/audio/hal/default/include \
++
++
+ include $(CLEAR_VARS)
+ 
+ LOCAL_MODULE := fuzz-audio-hal
+@@ -19,4 +43,12 @@ LOCAL_SHARED_LIBRARIES := \
+     android.hardware.audio.core-V2-ndk \
+     libclang_rt.ubsan_standalone
+ 
++LOCAL_C_INCLUDES += $(AUDIO_SRC_INCLUDES)
++
++LOCAL_CFLAGS += -Wno-switch -Wno-error=switch
++
++LOCAL_CFLAGS += -DAUDIO_UTILS_LEGACY_TYPES
++
++LOCAL_CFLAGS += -DAUDIO_EFFECT_UUID_NO_ERASER
++
+ include $(BUILD_FUZZ_TEST)
+diff --git a/hal/service/Android.bp b/hal/service/Android.bp
+index 7fabd50..c8bf594 100644
+--- a/hal/service/Android.bp
++++ b/hal/service/Android.bp
+@@ -1,5 +1,6 @@
+ cc_binary {
+     name: "audiohalservice.qti",
++    enabled: false,
+     vendor: true,
+     relative_install_path: "hw",
+     init_rc: ["audiohalservice_qti.rc"],

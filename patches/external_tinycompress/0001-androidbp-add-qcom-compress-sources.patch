@@ -1,0 +1,14 @@
+diff --git a/Android.bp b/Android.bp
+index 0cbb4c8..a29f8db 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -94,6 +94,9 @@ cc_library_shared {
+     srcs: [
+         "compress.c",
+         "utils.c",
++        "compress_hw.c",
++        "compress_plugin.c",
++        "snd_utils.c",
+     ],
+     shared_libs: [
+         "libcutils",

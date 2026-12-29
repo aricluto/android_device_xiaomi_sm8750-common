@@ -1,0 +1,55 @@
+diff --git a/hwfence_client/Android.bp b/hwfence_client/Android.bp.disabled
+similarity index 100%
+rename from hwfence_client/Android.bp
+rename to hwfence_client/Android.bp.disabled
+diff --git a/libubwcp/Android.bp b/libubwcp/Android.bp
+new file mode 100644
+index 0000000..e3bd98a
+--- /dev/null
++++ b/libubwcp/Android.bp
+@@ -0,0 +1,5 @@
++cc_library_headers {
++    name: "libubwcp_headers",
++    vendor: true,
++    export_include_dirs: ["."],
++}
+diff --git a/libubwcp/UBWCPLib.h b/libubwcp/UBWCPLib.h
+new file mode 100644
+index 0000000..e20dd78
+--- /dev/null
++++ b/libubwcp/UBWCPLib.h
+@@ -0,0 +1,30 @@
++#ifndef UBWCPLIB_H
++#define UBWCPLIB_H
++
++typedef enum {
++    UBWCPLib_RGBA8888 = 0,
++    UBWCPLib_NV12,
++    UBWCPLib_TP10,
++    UBWCPLib_P010,
++    UBWCPLib_RGB,
++    UBWCPLib_YUV,
++    UBWCPLib_UNKNOWN,
++    UBWCPLib_NUM_FORMATS
++} UBWCPLib_Image_Format;
++
++typedef struct {
++    unsigned int width;
++    unsigned int height;
++    unsigned int stride;
++    UBWCPLib_Image_Format image_format;
++    unsigned int scanlines;
++    unsigned int planar_padding;
++} UBWCPLib_buf_attrs;
++
++int LINK_UBWCPLib_get_stride_alignment(void *context, UBWCPLib_Image_Format format, size_t *stride);
++int LINK_UBWCPLib_validate_stride(void *context, unsigned int width, UBWCPLib_Image_Format format, unsigned int height);
++int LINK_UBWCPLib_set_buf_attrs(void *context, unsigned int width, UBWCPLib_buf_attrs *attrs);
++void* LINK_UBWCPLib_create_session();
++void LINK_UBWCPLib_destroy_session(void *session);
++
++#endif // UBWCPLIB_H
+diff --git a/qmaa/Android.bp b/qmaa/Android.bp.disabled
+similarity index 100%
+rename from qmaa/Android.bp
+rename to qmaa/Android.bp.disabled

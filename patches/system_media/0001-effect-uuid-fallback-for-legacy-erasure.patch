@@ -1,0 +1,19 @@
+diff --git a/audio/include/system/audio_effects/effect_uuid.h b/audio/include/system/audio_effects/effect_uuid.h
+index a104c23..188f05c 100644
+--- a/audio/include/system/audio_effects/effect_uuid.h
++++ b/audio/include/system/audio_effects/effect_uuid.h
+@@ -59,8 +59,14 @@ inline const char* const& kEffectTypeUuidEnvReverb =
+     Descriptor::EFFECT_TYPE_UUID_ENV_REVERB;
+ inline const char* const& kEffectTypeUuidEqualizer =
+     Descriptor::EFFECT_TYPE_UUID_EQUALIZER;
++#if defined(AUDIO_EFFECT_UUID_NO_ERASER)
++inline const char* const kEffectTypeUuidEraserValue =
++    "fa81a9ac-588b-11ed-9b6a-0242ac120002";
++inline const char* const& kEffectTypeUuidEraser = kEffectTypeUuidEraserValue;
++#else
+ inline const char* const& kEffectTypeUuidEraser =
+     Descriptor::EFFECT_TYPE_UUID_ERASER;
++#endif
+ inline const char* const& kEffectTypeUuidHapticGenerator =
+     Descriptor::EFFECT_TYPE_UUID_HAPTIC_GENERATOR;
+ inline const char* const& kEffectTypeUuidLoudnessEnhancer =

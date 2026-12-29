@@ -1,0 +1,23 @@
+diff --git a/scripts/check_boot_jars/package_allowed_list.txt b/scripts/check_boot_jars/package_allowed_list.txt
+index d977db4..5301e3a 100644
+--- a/scripts/check_boot_jars/package_allowed_list.txt
++++ b/scripts/check_boot_jars/package_allowed_list.txt
+@@ -219,3 +219,18 @@ com\.google\.wear\..*
+ # Packages used for display offload in Wear OS
+ vendor\.google_clockwork\.displayoffload3
+ vendor\.google_clockwork\.displayoffload3\..*
++
++###################################################
++# Neoteric display helpers (frameworks/base core)
++org\.neoteric\.display
++org\.neoteric\.display\..*
++
++###################################################
++# Neoteric / LineageOS framework additions
++org\.neoteric\..*
++org\.lineageos
++org\.lineageos\..*
++vendor\.lineage
++vendor\.lineage\..*
++com\.android\.internal\.lineage
++com\.android\.internal\.lineage\..*

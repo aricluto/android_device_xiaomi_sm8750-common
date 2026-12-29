@@ -1,0 +1,385 @@
+diff --git a/dynamic/hal_lineage_fastcharge.te b/dynamic/hal_lineage_fastcharge.te
+deleted file mode 100644
+index 494b970..0000000
+--- a/dynamic/hal_lineage_fastcharge.te
++++ /dev/null
+@@ -1,8 +0,0 @@
+-# HWBinder IPC from client to server
+-binder_call(hal_lineage_fastcharge_client, hal_lineage_fastcharge_server)
+-
+-add_hwservice(hal_lineage_fastcharge_server, hal_lineage_fastcharge_hwservice)
+-allow hal_lineage_fastcharge_client hal_lineage_fastcharge_hwservice:hwservice_manager find;
+-
+-# Allow binder communication with platform_app
+-binder_call(hal_lineage_fastcharge, platform_app)
+diff --git a/dynamic/hal_lineage_touch.te b/dynamic/hal_lineage_touch.te
+deleted file mode 100644
+index 0cc8082..0000000
+--- a/dynamic/hal_lineage_touch.te
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# HwBinder IPC from client to server
+-binder_call(hal_lineage_touch_client, hal_lineage_touch_server)
+-
+-add_hwservice(hal_lineage_touch_server, hal_lineage_touch_hwservice)
+-allow hal_lineage_touch_client hal_lineage_touch_hwservice:hwservice_manager find;
+diff --git a/dynamic/hwservice.te b/dynamic/hwservice.te
+deleted file mode 100644
+index 4188efa..0000000
+--- a/dynamic/hwservice.te
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Touch
+-type hal_lineage_touch_hwservice, hwservice_manager_type;
+-
+-# Fastcharge
+-type hal_lineage_fastcharge_hwservice, hwservice_manager_type;
+diff --git a/dynamic/hwservice_contexts b/dynamic/hwservice_contexts
+deleted file mode 100644
+index 8fd3e3b..0000000
+--- a/dynamic/hwservice_contexts
++++ /dev/null
+@@ -1,9 +0,0 @@
+-# Touch
+-vendor.lineage.touch::IGloveMode                                        u:object_r:hal_lineage_touch_hwservice:s0
+-vendor.lineage.touch::IKeyDisabler                                      u:object_r:hal_lineage_touch_hwservice:s0
+-vendor.lineage.touch::IKeySwapper                                       u:object_r:hal_lineage_touch_hwservice:s0
+-vendor.lineage.touch::IStylusMode                                       u:object_r:hal_lineage_touch_hwservice:s0
+-vendor.lineage.touch::ITouchscreenGesture                               u:object_r:hal_lineage_touch_hwservice:s0
+-
+-# Fastcharge
+-vendor.lineage.fastcharge::IFastCharge                                  u:object_r:hal_lineage_fastcharge_hwservice:s0
+diff --git a/private/file_contexts b/private/file_contexts
+index 58b9aca..4e094df 100644
+--- a/private/file_contexts
++++ b/private/file_contexts
+@@ -3,3 +3,4 @@
+ 
+ # Pocket Judge
+ /sys/kernel/pocket_judge(/.*)?	        u:object_r:pocket_judge_sysfs:s0
++/(system_ext|system/system_ext)/bin/qspmsvc               u:object_r:vendor_qspmsvc_exec:s0
+diff --git a/private/neoteric_denials.te b/private/neoteric_denials.te
+new file mode 100644
+index 0000000..810c18f
+--- /dev/null
++++ b/private/neoteric_denials.te
+@@ -0,0 +1,45 @@
++# --- Boot-time props read by plat app domains.
++get_prop(priv_app_36, aac_drc_prop)
++get_prop(priv_app_36, ab_update_gki_prop)
++get_prop(platform_app, bluetooth_lea_prop)
++dontaudit priv_app_36 proc_version:file r_file_perms;
++
++# --- eSE keeps its state under /data/system.
++allow secure_element system_data_file:dir { add_name create remove_name write };
++allow secure_element system_data_file:file { create open rename setattr write };
++
++# --- fsck maps the raw block device.
++allow fsck block_device:blk_file { map open read write };
++
++# --- vold scans the product mount.
++allow vold mnt_product_file:dir { ioctl open read };
++
++# --- init mounts the tracing debugfs.
++allow init debugfs_tracing_debug:dir mounton;
++dontaudit init sysfs:file open;
++
++# --- Remaining boot-time denials (round 3).
++get_prop(priv_app_36, adb_timeout_prop)
++get_prop(priv_app_36, adbd_prop)
++dontaudit system_server default_android_service:service_manager find;
++dontaudit secure_element system_data_file:dir { add_name create remove_name write };
++dontaudit secure_element system_data_file:file { create open rename setattr write };
++
++# --- Round 4: boot-time apexd prop reads.
++get_prop(priv_app_36, apexd_config_prop)
++get_prop(priv_app_36, apexd_payload_metadata_prop)
++get_prop(priv_app_36, apexd_private_prop)
++
++get_prop(priv_app_36, apexd_prop)
++get_prop(priv_app_36, appsearch_vm_prop)
++allow system_server vendor_wfd_sys_prop:file r_file_perms;
++allow system_server vendor_wfd_sys_debug_prop:file r_file_perms;
++
++get_prop(flags_health_check, aac_drc_prop)
++get_prop(flags_health_check, ab_update_gki_prop)
++get_prop(priv_app_36, audio_config_prop)
++get_prop(priv_app_36, avf_virtualizationservice_prop)
++allow system_app sysfs_zram:file r_file_perms;
++hal_client_domain(mediaprovider_app, vendor_hal_perf)
++dontaudit flags_health_check property_type:file { open getattr map read };
++dontaudit priv_app_36 property_type:file { open getattr map read };
+diff --git a/private/platform_app.te b/private/platform_app.te
+index b1b2163..b7d7ec4 100644
+--- a/private/platform_app.te
++++ b/private/platform_app.te
+@@ -1,10 +1 @@
+ binder_use(platform_app)
+-
+-# Allow PowerShare HAL service to be found
+-hal_client_domain(platform_app, hal_lineage_powershare)
+-
+-# Allow LineageHealth HAL service to be found
+-hal_client_domain(platform_app, hal_lineage_health)
+-
+-# Allow FastCharge HAL service to be found
+-hal_client_domain(platform_app, hal_lineage_fastcharge)
+diff --git a/private/qspmsvc.te b/private/qspmsvc.te
+new file mode 100644
+index 0000000..cbcb402
+--- /dev/null
++++ b/private/qspmsvc.te
+@@ -0,0 +1,5 @@
++type vendor_qspmsvc_exec, exec_type, system_file_type, file_type;
++init_daemon_domain(vendor_qspmsvc)
++add_service(vendor_qspmsvc, vendor_qspmsvc_service)
++typeattribute vendor_qspmsvc coredomain;
++binder_use(vendor_qspmsvc)
+diff --git a/private/service.te b/private/service.te
+index ec26cde..8ec5fec 100644
+--- a/private/service.te
++++ b/private/service.te
+@@ -4,11 +4,11 @@ type dc_dimming_service, system_api_service, system_server_service, service_mana
+ # Pocket Judge
+ type pocket_service, system_api_service, system_server_service, service_manager_type;
+ 
+-# Lineage
+-type lineage_health_interface_service, system_api_service, system_server_service, service_manager_type;
+-
+ # App lock
+ type app_lock_service, system_api_service, system_server_service, service_manager_type;
+ 
+ # PowerShare
+ type powershare_manager_service, system_api_service, system_server_service, service_manager_type;
++
++# Health
++type neoteric_health_interface_service, system_api_service, system_server_service, service_manager_type;
+diff --git a/private/service_contexts b/private/service_contexts
+index 9e92ca0..c454b68 100644
+--- a/private/service_contexts
++++ b/private/service_contexts
+@@ -4,11 +4,11 @@ dc_dim                                      u:object_r:dc_dimming_service:s0
+ # Pocket Judge
+ pocket                                      u:object_r:pocket_service:s0
+ 
+-# Lineage
+-lineagehealth                               u:object_r:lineage_health_interface_service:s0
+-
+ # App lock
+ app_lock                                  u:object_r:app_lock_service:s0
+ 
+ # PowerShare
+ power_share                               u:object_r:powershare_manager_service:s0
++
++# Health
++neoterichealth                            u:object_r:neoteric_health_interface_service:s0
+diff --git a/private/system_app.te b/private/system_app.te
+index a02d817..3b4b5cb 100644
+--- a/private/system_app.te
++++ b/private/system_app.te
+@@ -1,5 +1 @@
+-# Allow access to the HALs
+-hal_client_domain(system_app, hal_lineage_fastcharge)
+-hal_client_domain(system_app, hal_lineage_touch)
+-
+ set_prop(system_app, logpersistd_logging_prop)
+diff --git a/private/system_server.te b/private/system_server.te
+index abde8c2..b2ee186 100644
+--- a/private/system_server.te
++++ b/private/system_server.te
+@@ -10,21 +10,9 @@ allow system_server pocket_service:service_manager { add find };
+ # Set tethering properties
+ set_prop(system_server, device_config_tethering_prop)
+ 
+-# Powershare
+-hal_client_domain(system_server, hal_lineage_powershare)
+-
+-# Lineage
+-hal_client_domain(system_server, hal_lineage_health)
+-
+ # CachedAppOptimizer
+ allow system_server zygote_tmpfs:file rw_file_perms;
+ 
+-# Lineage Touch
+-hal_client_domain(system_server, hal_lineage_touch)
+-
+-# Lineage fastcharge
+-hal_client_domain(system_server, hal_lineage_fastcharge)
+-
+ # App lock
+ add_service(system_server, app_lock_service);
+ 
+diff --git a/public/attributes b/public/attributes
+deleted file mode 100644
+index 24e46b1..0000000
+--- a/public/attributes
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# HALs
+-hal_attribute_lineage(lineage_powershare)
+-hal_attribute_lineage(lineage_health)
+-hal_attribute_lineage(lineage_touch)
+-hal_attribute_lineage(lineage_fastcharge)
+diff --git a/public/file.te b/public/file.te
+index 46ee2f7..f99efc5 100644
+--- a/public/file.te
++++ b/public/file.te
+@@ -3,7 +3,3 @@ type vendor_sysfs_dc_dim, fs_type, sysfs_type;
+ 
+ # Fastcharge
+ type sysfs_fastcharge, sysfs_type, fs_type;
+-
+-# PowerShare
+-type hal_lineage_powershare_default, domain;
+-type sysfs_powershare, sysfs_type, fs_type;
+diff --git a/public/system_app.te b/public/system_app.te
+deleted file mode 100644
+index c595b87..0000000
+--- a/public/system_app.te
++++ /dev/null
+@@ -1 +0,0 @@
+-binder_call(system_app, hal_lineage_powershare_default)
+diff --git a/public/te_macros b/public/te_macros
+index a43cd49..32fba2d 100644
+--- a/public/te_macros
++++ b/public/te_macros
+@@ -16,13 +16,3 @@ allow $1 $2:dir r_dir_perms;
+ allow $1 $2:{ file lnk_file } create_file_perms;
+ ')
+ 
+-#####################################
+-# hal_attribute_lineage(hal_name)
+-define(`hal_attribute_lineage', `
+-attribute hal_$1;
+-expandattribute hal_$1 true;
+-attribute hal_$1_client;
+-expandattribute hal_$1_client true;
+-attribute hal_$1_server;
+-expandattribute hal_$1_server false;
+-')
+diff --git a/qcom/sepolicy.mk b/qcom/sepolicy.mk
+index 8bf78de..2ecce3e 100644
+--- a/qcom/sepolicy.mk
++++ b/qcom/sepolicy.mk
+@@ -1,6 +1,6 @@
+ #
+ # This policy configuration will be used by all qcom products
+-# that inherit from Lineage
++# that inherit from the common base tree
+ #
+ 
+ ifeq ($(TARGET_COPY_OUT_VENDOR), vendor)
+diff --git a/vendor/file_contexts b/vendor/file_contexts
+index e00c429..61d98cd 100644
+--- a/vendor/file_contexts
++++ b/vendor/file_contexts
+@@ -1,8 +1,2 @@
+-# Powershare
+-/(vendor|system/vendor)/bin/hw/vendor\.lineage\.powershare-service                 u:object_r:hal_lineage_powershare_default_exec:s0
+-
+ # Usb
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.usb@1\.0-service\.basic   u:object_r:hal_usb_default_exec:s0
+-
+-# Health HAL
+-/(vendor|system/vendor)/bin/hw/vendor\.lineage\.health-service\.default     u:object_r:hal_lineage_health_default_exec:s0
+diff --git a/vendor/hal_lineage_fastcharge_default.te b/vendor/hal_lineage_fastcharge_default.te
+deleted file mode 100644
+index 1e55eaf..0000000
+--- a/vendor/hal_lineage_fastcharge_default.te
++++ /dev/null
+@@ -1,5 +0,0 @@
+-type hal_lineage_fastcharge_default, domain;
+-hal_server_domain(hal_lineage_fastcharge_default, hal_lineage_fastcharge)
+-
+-type hal_lineage_fastcharge_default_exec, exec_type, vendor_file_type, file_type;
+-init_daemon_domain(hal_lineage_fastcharge_default)
+diff --git a/vendor/hal_lineage_health.te b/vendor/hal_lineage_health.te
+deleted file mode 100644
+index b8fc1dc..0000000
+--- a/vendor/hal_lineage_health.te
++++ /dev/null
+@@ -1,9 +0,0 @@
+-# HwBinder IPC from client to server
+-binder_call(hal_lineage_health_client, hal_lineage_health_server)
+-
+-hal_attribute_service(hal_lineage_health, hal_lineage_health_service)
+-binder_call(hal_lineage_health_server, servicemanager)
+-allow hal_lineage_health_client hal_lineage_health_service:service_manager find;
+-
+-# Allow binder communication with platform_app
+-binder_call(hal_lineage_health, platform_app)
+diff --git a/vendor/hal_lineage_health_default.te b/vendor/hal_lineage_health_default.te
+deleted file mode 100644
+index 37138c4..0000000
+--- a/vendor/hal_lineage_health_default.te
++++ /dev/null
+@@ -1,13 +0,0 @@
+-type hal_lineage_health_default, domain;
+-hal_server_domain(hal_lineage_health_default, hal_lineage_health)
+-
+-type hal_lineage_health_default_exec, exec_type, vendor_file_type, file_type;
+-init_daemon_domain(hal_lineage_health_default)
+-
+-binder_call(hal_lineage_health_default, servicemanager);
+-
+-# Allow LineageHealth HAL to write to battery and usb sysfs node
+-allow hal_lineage_health_default vendor_sysfs_battery_supply:dir search;
+-allow hal_lineage_health_default vendor_sysfs_battery_supply:file rw_file_perms;
+-allow hal_lineage_health_default vendor_sysfs_usb_supply:dir search;
+-allow hal_lineage_health_default vendor_sysfs_usb_supply:file rw_file_perms;
+diff --git a/vendor/hal_lineage_powershare.te b/vendor/hal_lineage_powershare.te
+deleted file mode 100644
+index 9d3d6be..0000000
+--- a/vendor/hal_lineage_powershare.te
++++ /dev/null
+@@ -1,8 +0,0 @@
+-# HWBinder IPC from client to server
+-binder_call(hal_lineage_powershare_client, hal_lineage_powershare_server)
+-
+-hal_attribute_service(hal_lineage_powershare, hal_lineage_powershare_service)
+-binder_call(hal_lineage_powershare_server, servicemanager)
+-
+-# Allow binder communication with platform_app
+-binder_call(hal_lineage_powershare, platform_app)
+diff --git a/vendor/hal_lineage_powershare_default.te b/vendor/hal_lineage_powershare_default.te
+deleted file mode 100644
+index 81bf960..0000000
+--- a/vendor/hal_lineage_powershare_default.te
++++ /dev/null
+@@ -1,8 +0,0 @@
+-binder_use(hal_lineage_powershare_default);
+-hal_server_domain(hal_lineage_powershare_default, hal_lineage_powershare)
+-
+-type hal_lineage_powershare_default_exec, exec_type, vendor_file_type, file_type;
+-init_daemon_domain(hal_lineage_powershare_default)
+-
+-# Allow PowerShare HAL to write to PowerShare sysfs node
+-allow hal_lineage_powershare_default sysfs_powershare:file rw_file_perms;
+diff --git a/vendor/hal_lineage_touch_default.te b/vendor/hal_lineage_touch_default.te
+deleted file mode 100644
+index dc68b98..0000000
+--- a/vendor/hal_lineage_touch_default.te
++++ /dev/null
+@@ -1,5 +0,0 @@
+-type hal_lineage_touch_default, domain;
+-hal_server_domain(hal_lineage_touch_default, hal_lineage_touch)
+-
+-type hal_lineage_touch_default_exec, exec_type, vendor_file_type, file_type;
+-init_daemon_domain(hal_lineage_touch_default)
+diff --git a/vendor/service.te b/vendor/service.te
+deleted file mode 100644
+index 2f93abb..0000000
+--- a/vendor/service.te
++++ /dev/null
+@@ -1,2 +0,0 @@
+-type hal_lineage_powershare_service, service_manager_type, hal_service_type;
+-type hal_lineage_health_service, service_manager_type, hal_service_type;
+diff --git a/vendor/service_contexts b/vendor/service_contexts
+deleted file mode 100644
+index 394f3e4..0000000
+--- a/vendor/service_contexts
++++ /dev/null
+@@ -1,3 +0,0 @@
+-vendor.lineage.powershare.IPowerShare/default        u:object_r:hal_lineage_powershare_service:s0
+-vendor.lineage.health.IChargingControl/default        u:object_r:hal_lineage_health_service:s0
+-vendor.lineage.health.IFastCharge/default             u:object_r:hal_lineage_health_service:s0

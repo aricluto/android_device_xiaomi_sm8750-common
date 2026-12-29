@@ -1,0 +1,135 @@
+diff --git a/os_pickup.bp b/os_pickup.bp
+index 9515b25..9568e58 100644
+--- a/os_pickup.bp
++++ b/os_pickup.bp
+@@ -1,2 +1,5 @@
+ soong_namespace {
++    imports: [
++        "vendor/xiaomi/sm8750-common",
++    ],
+ }
+diff --git a/sepolicy/generic/vendor/common/file_contexts b/sepolicy/generic/vendor/common/file_contexts
+index ab1acf3..dc2bf39 100644
+--- a/sepolicy/generic/vendor/common/file_contexts
++++ b/sepolicy/generic/vendor/common/file_contexts
+@@ -10,7 +10,7 @@
+ /sys/devices(/platform)?/soc/[a-f0-9]+.ufshc/host0/target0:0:0/0:0:0:[0-9]+/block/sda/queue/discard_max_bytes u:object_r:vendor_sysfs_scsi_target:s0
+ 
+ # Init
+-/(vendor|system/vendor)/bin/init\.aospa\.perf\.common\.sh u:object_r:vendor_qti_init_shell_exec:s0
++/(vendor|system/vendor)/bin/init\.neoteric\.perf\.common\.sh u:object_r:vendor_qti_init_shell_exec:s0
+ 
+ # UFS Devices
+ /dev/block/platform/soc/1d84000.ufshc/by-name/vbmeta_vendor_[ab]    u:object_r:vendor_custom_ab_block_device:s0
+diff --git a/sepolicy/generic/vendor/common/vendor_init.te b/sepolicy/generic/vendor/common/vendor_init.te
+index 97f9b11..9f77001 100644
+--- a/sepolicy/generic/vendor/common/vendor_init.te
++++ b/sepolicy/generic/vendor/common/vendor_init.te
+@@ -1,2 +1,2 @@
+-# Allow init.aospa.perf.rc to read CPUSets
++# Allow init.neoteric.perf.rc to read CPUSets
+ allow vendor_init cgroup:file r_file_perms;
+diff --git a/vendor/init/Android.bp b/vendor/init/Android.bp
+index 19da73c..9fa41cf 100644
+--- a/vendor/init/Android.bp
++++ b/vendor/init/Android.bp
+@@ -16,8 +16,8 @@ soong_namespace {
+ }
+ 
+ prebuilt_etc {
+-    name: "init.aospa.perf.common.rc",
+-    src: "init.aospa.perf.common.rc",
++    name: "init.neoteric.perf.common.rc",
++    src: "init.neoteric.perf.common.rc",
+     sub_dir: "init",
+     vendor: true,
+ }
+@@ -58,8 +58,8 @@ prebuilt_etc {
+ }
+ 
+ prebuilt_etc {
+-    name: "init.qcom.aospa.rc",
+-    src: "init.qcom.aospa.rc",
++    name: "init.qcom.neoteric.rc",
++    src: "init.qcom.neoteric.rc",
+     sub_dir: "init",
+     vendor: true,
+ }
+@@ -100,8 +100,8 @@ prebuilt_etc {
+ }
+ 
+ sh_binary {
+-    name: "init.aospa.perf.common.sh",
+-    src: "init.aospa.perf.common.sh",
++    name: "init.neoteric.perf.common.sh",
++    src: "init.neoteric.perf.common.sh",
+     vendor: true,
+ }
+ 
+diff --git a/vendor/init/init.aospa.perf.common.rc b/vendor/init/init.neoteric.perf.common.rc
+similarity index 98%
+rename from vendor/init/init.aospa.perf.common.rc
+rename to vendor/init/init.neoteric.perf.common.rc
+index fc0d704..370073c 100644
+--- a/vendor/init/init.aospa.perf.common.rc
++++ b/vendor/init/init.neoteric.perf.common.rc
+@@ -131,4 +131,4 @@ on property:vendor.post_boot.parsed=1
+ 
+ # Dynamically set IRQ affinity for KGSL and DRM/MDSS
+ on property:vendor.post_boot.parsed=1
+-    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.aospa.perf.common.sh
++    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.neoteric.perf.common.sh
+diff --git a/vendor/init/init.aospa.perf.common.sh b/vendor/init/init.neoteric.perf.common.sh
+similarity index 100%
+rename from vendor/init/init.aospa.perf.common.sh
+rename to vendor/init/init.neoteric.perf.common.sh
+diff --git a/vendor/init/init.qcom.aospa.rc b/vendor/init/init.qcom.neoteric.rc
+similarity index 100%
+rename from vendor/init/init.qcom.aospa.rc
+rename to vendor/init/init.qcom.neoteric.rc
+diff --git a/vendor/init/qti-init.mk b/vendor/init/qti-init.mk
+index 7a1bd61..ea00fe4 100644
+--- a/vendor/init/qti-init.mk
++++ b/vendor/init/qti-init.mk
+@@ -38,9 +38,9 @@ endif
+ 
+ # Init
+ PRODUCT_PACKAGES += \
+-    init.aospa.perf.common.rc \
+-    init.aospa.perf.common.sh \
+-    init.qcom.aospa.rc \
++    init.neoteric.perf.common.rc \
++    init.neoteric.perf.common.sh \
++    init.qcom.neoteric.rc \
+     init.class_main.sh \
+     init.crda.sh \
+     init.kernel.init_boot-memory.sh \
+diff --git a/vendor/usb/Android.bp b/vendor/usb/Android.bp
+index 6414338..4c237b4 100644
+--- a/vendor/usb/Android.bp
++++ b/vendor/usb/Android.bp
+@@ -16,8 +16,8 @@ soong_namespace {
+ }
+ 
+ prebuilt_etc {
+-    name: "init.aospa.usb.rc",
+-    src: "init.aospa.usb.rc",
++    name: "init.neoteric.usb.rc",
++    src: "init.neoteric.usb.rc",
+     sub_dir: "init",
+     vendor: true,
+ }
+diff --git a/vendor/usb/init.aospa.usb.rc b/vendor/usb/init.neoteric.usb.rc
+similarity index 100%
+rename from vendor/usb/init.aospa.usb.rc
+rename to vendor/usb/init.neoteric.usb.rc
+diff --git a/vendor/usb/qti-usb.mk b/vendor/usb/qti-usb.mk
+index fd9a01b..528bb2b 100644
+--- a/vendor/usb/qti-usb.mk
++++ b/vendor/usb/qti-usb.mk
+@@ -35,4 +35,4 @@ PRODUCT_COPY_FILES += \
+     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml
+ 
+ PRODUCT_PACKAGES += \
+-    init.aospa.usb.rc
++    init.neoteric.usb.rc
