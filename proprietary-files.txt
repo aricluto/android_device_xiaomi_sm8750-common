@@ -216,7 +216,7 @@ vendor/etc/init/hw/init.batterysecret.rc
 
 # Bluetooth
 vendor/bin/hw/android.hardware.bluetooth@aidl-service-qti
-vendor/etc/aidl/hfp/hfp_codec_capabilities.xml
+vendor/etc/aidl/hfp/hfp_codec_capabilities.xml;EXTRACT_ONLY
 vendor/etc/aidl/le_audio/aidl_audio_set_configurations.bfbs
 vendor/etc/aidl/le_audio/aidl_audio_set_configurations.json
 vendor/etc/aidl/le_audio/aidl_audio_set_scenarios.bfbs
@@ -589,11 +589,11 @@ vendor/bin/hw/vendor.qti.hardware.display.demura-service
 vendor/bin/init.qti.display_boot.sh
 vendor/bin/qdcmss
 vendor/bin/ubwcconvert
-vendor/etc/init/init.qti.display_boot.rc
+vendor/etc/init/init.qti.display_boot.rc;EXTRACT_ONLY
 vendor/etc/init/qdcmss.rc
 vendor/etc/init/vendor.qti.hardware.display.allocator-service.rc
 vendor/etc/init/vendor.qti.hardware.display.composer-service.rc
-vendor/etc/init/vendor.qti.hardware.display.demura-service.rc
+vendor/etc/init/vendor.qti.hardware.display.demura-service.rc;EXTRACT_ONLY
 vendor/etc/snapdragon_color_libs_config.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.display.allocator-service.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service3_v3.xml
@@ -1438,8 +1438,8 @@ vendor/lib64/vendor.qti.hardware.qseecom-V1-ndk.so
 vendor/lib64/vendor.qti.hardware.qseecom@1.0.so
 
 # QSPA
-system_ext/etc/init/qspa_system.rc
-system_ext/etc/qspa/qspa_default.rc
+system_ext/etc/init/qspa_system.rc;EXTRACT_ONLY
+system_ext/etc/qspa/qspa_default.rc;EXTRACT_ONLY
 vendor/etc/vintf/manifest/qspa/qspa-modem.xml
 
 # QSPM
