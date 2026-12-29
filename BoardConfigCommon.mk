@@ -212,3 +212,8 @@ SOONG_CONFIG_qtidisplay += neo
 SOONG_CONFIG_qtidisplay += composer_version
 SOONG_CONFIG_qtidisplay_composer_version := v3_3
 SOONG_CONFIG_qtidisplay_neo ?= true
+
+# Recovery UFS BSG: use standard GKI UAPI headers (<linux/bsg.h> / <scsi/scsi_bsg_ufs.h>)
+SOONG_CONFIG_NAMESPACES += ufsbsg
+SOONG_CONFIG_ufsbsg += ufsframework
+SOONG_CONFIG_ufsbsg_ufsframework := bsg
