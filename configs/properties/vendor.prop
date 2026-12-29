@@ -237,3 +237,6 @@ ro.config.vc_call_vol_steps=7
 # WLAN
 wifi.aware.interface=wifi-aware0
 persist.vendor.performance.disable.wlan_logs=1
+
+# Disable QCOM SHSUSR analytics daemon
+persist.vendor.data.shsusr_load=0
