@@ -161,7 +161,6 @@ debug.sf.use_phase_offsets_as_durations=1
 persist.sys.sf.color_saturation=1.0
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
-ro.hwui.use_vulkan=true
 debug.renderengine.backend=skiavkthreaded
 renderthread.skia.reduceopstasksplitting=true
 ro.surface_flinger.clear_slots_with_set_layer_buffer=false
