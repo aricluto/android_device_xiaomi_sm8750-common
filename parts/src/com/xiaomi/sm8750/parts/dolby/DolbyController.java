@@ -60,12 +60,6 @@ public final class DolbyController {
     };
 
     static final int GEQ_PRESET_FLAT = 0;
-    static final int GEQ_PRESET_BASS = 1;
-    static final int GEQ_PRESET_VOCAL = 2;
-    static final int GEQ_PRESET_POP = 3;
-    static final int GEQ_PRESET_ROCK = 4;
-    static final int GEQ_PRESET_JAZZ = 5;
-    static final int GEQ_PRESET_CLASSICAL = 6;
     static final int GEQ_PRESET_CUSTOM = 7;
 
     private static final int[][] GEQ_PRESETS = {

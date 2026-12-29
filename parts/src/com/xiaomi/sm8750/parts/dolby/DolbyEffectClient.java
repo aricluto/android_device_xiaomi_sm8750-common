@@ -29,18 +29,11 @@ final class DolbyEffectClient {
 
     static final int OP_DS_ON = 0;
     static final int OP_PROFILE_PARAM = 1;
-    static final int OP_PROFILE_PORT_PARAM = 2;
-    static final int OP_NUM_PROFILES = 3;
-    static final int OP_NUM_IEQ_PRESETS = 4;
     static final int OP_SELECTED_PROFILE = 10;
     static final int OP_IS_PROFILE_MODIFIED = 11;
     static final int OP_RESET_PROFILE = 12;
-    static final int OP_IS_MONO_SPEAKER = 13;
 
     static final int PROFILE_DYNAMIC = 0;
-    static final int PROFILE_MOVIE = 1;
-    static final int PROFILE_MUSIC = 2;
-    static final int PROFILE_CUSTOM = 3;
     static final int PROFILE_COUNT = 4;
 
     static final int PARAM_HEADPHONE_VIRTUALIZER = 101;
@@ -51,7 +44,6 @@ final class DolbyEffectClient {
     static final int PARAM_GEQ_ENABLE = 106;
     static final int PARAM_IEQ_AMOUNT = 107;
     static final int PARAM_DIALOG_ENHANCER_AMOUNT = 108;
-    static final int PARAM_DIALOG_ENHANCER_DUCKING = 109;
     static final int PARAM_GEQ_GAIN = 110;
     static final int PARAM_BASS_ENHANCER = 111;
     static final int PARAM_VIRTUAL_BASS = 112;
