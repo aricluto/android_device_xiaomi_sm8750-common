@@ -453,7 +453,7 @@ PRODUCT_PACKAGES -= \
 PRODUCT_PACKAGES += \
     QtiNrConfig
 
-# Sm8750Parts (DC Dimming, Thermal Profiles, Touch, Refresh Rate, FPS, Saturation, Clear Speaker)
+# Sm8750Parts (Color adjustment, Thermal Profiles, Touch, Refresh Rate, FPS, Saturation, Clear Speaker)
 PRODUCT_PACKAGES += \
     Sm8750Parts
 
