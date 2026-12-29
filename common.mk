@@ -203,6 +203,8 @@ PRODUCT_COPY_FILES += \
 # Graphics - use stock vendor prebuilts for display HAL code modules.
 # Config/rc files are installed via vendor COPY_FILES or source-side prebuilt_etc.
 PRODUCT_PACKAGES += \
+    hfp_codec_capabilities_xml \
+    init.qti.display_boot.rc \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
     libgralloc.qti \
     mapper.qti \
