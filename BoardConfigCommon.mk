@@ -161,8 +161,7 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     $(COMMON_PATH)/configs/vintf/vendor_framework_compatibility_matrix.xml
 
 DEVICE_MATRIX_FILE := \
-    $(COMMON_PATH)/configs/vintf/compatibility_matrix.xml \
-    $(COMMON_PATH)/configs/vintf/compatibility_matrix_aidl.xml
+    $(COMMON_PATH)/configs/vintf/compatibility_matrix.xml
 
 # The device boots with SKU=sun, so libvintf uses the SKU manifest (manifest_sun.xml)
 # and ignores the non-SKU one. Audio instances are therefore declared once, in the SKU
