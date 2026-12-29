@@ -30,19 +30,10 @@ if [ -n "$mem_total_kb" ] && [ "$mem_total_kb" -ge 10485760 ] && [ -w /proc/sys/
     echo 60 > /proc/sys/vm/swappiness
 fi
 
-# WALT scheduler & Oryon 6+2 burst responsiveness
-if [ -d /proc/sys/walt ]; then
-    echo 85 > /proc/sys/walt/sched_upmigrate
-    echo 75 > /proc/sys/walt/sched_downmigrate
-    echo 1204 > /proc/sys/walt/sched_early_upmigrate
-    echo 1365 > /proc/sys/walt/sched_early_downmigrate
-    echo "1344000 0 0 0 0 0 0 0" > /proc/sys/walt/input_boost/input_boost_freq
-    echo 150 > /proc/sys/walt/input_boost/input_boost_ms
-fi
-
-if [ -w /sys/devices/system/cpu/cpu6/core_ctl/min_cpus ]; then
-    echo 1 > /sys/devices/system/cpu/cpu6/core_ctl/min_cpus
-fi
+# Preserve stock Qualcomm/Xiaomi SM8750 WALT migration thresholds (95/85),
+# input boost (864 MHz / 100 ms), and Prime core_ctl (min_cpus=0) from
+# init.kernel.post_boot-sun_default_6_2.sh so idle/light workloads park the
+# 4.32 GHz Prime cluster instead of burning power and raising board temps.
 
 # Cpuset isolation
 [ -w /dev/cpuset/background/cpus ] && echo 0-1 > /dev/cpuset/background/cpus
