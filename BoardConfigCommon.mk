@@ -194,9 +194,6 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 # Inherit from the proprietary version
 include vendor/xiaomi/sm8750-common/BoardConfigVendor.mk
 
-# Bring-up: keep the policy build tolerant while the tree is adapted
-SELINUX_IGNORE_NEVERALLOWS := true
-
 # Kernel module partitions (needed with the prebuilt kernel)
 BOARD_USES_VENDOR_DLKMIMAGE := true
 BOARD_USES_SYSTEM_DLKMIMAGE := true

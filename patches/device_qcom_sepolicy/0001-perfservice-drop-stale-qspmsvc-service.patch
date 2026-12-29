@@ -1,0 +1,12 @@
+diff --git a/generic/private/perfservice.te b/generic/private/perfservice.te
+index 165227c4..77893312 100644
+--- a/generic/private/perfservice.te
++++ b/generic/private/perfservice.te
+@@ -30,7 +30,6 @@ type vendor_perfservice_exec, exec_type, system_file_type, file_type;
+ init_daemon_domain(vendor_perfservice)
+ 
+ add_service(vendor_perfservice, vendor_perf_service);
+-add_service(vendor_perfservice, vendor_qspmsvc_service);
+ 
+ binder_use(vendor_perfservice);
+ binder_call(vendor_perfservice, system_server);

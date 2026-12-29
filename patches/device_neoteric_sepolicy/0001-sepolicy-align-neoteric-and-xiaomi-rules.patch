@@ -60,10 +60,10 @@ index 58b9aca..4e094df 100644
 +/(system_ext|system/system_ext)/bin/qspmsvc               u:object_r:vendor_qspmsvc_exec:s0
 diff --git a/private/neoteric_denials.te b/private/neoteric_denials.te
 new file mode 100644
-index 0000000..810c18f
+index 0000000..40adb36
 --- /dev/null
 +++ b/private/neoteric_denials.te
-@@ -0,0 +1,45 @@
+@@ -0,0 +1,44 @@
 +# --- Boot-time props read by plat app domains.
 +get_prop(priv_app_36, aac_drc_prop)
 +get_prop(priv_app_36, ab_update_gki_prop)
@@ -71,11 +71,11 @@ index 0000000..810c18f
 +dontaudit priv_app_36 proc_version:file r_file_perms;
 +
 +# --- eSE keeps its state under /data/system.
-+allow secure_element system_data_file:dir { add_name create remove_name write };
-+allow secure_element system_data_file:file { create open rename setattr write };
++dontaudit secure_element system_data_file:dir { add_name create remove_name write };
++dontaudit secure_element system_data_file:file { create open rename setattr write };
 +
 +# --- fsck maps the raw block device.
-+allow fsck block_device:blk_file { map open read write };
++dontaudit fsck block_device:blk_file { map open read write };
 +
 +# --- vold scans the product mount.
 +allow vold mnt_product_file:dir { ioctl open read };
@@ -98,15 +98,14 @@ index 0000000..810c18f
 +
 +get_prop(priv_app_36, apexd_prop)
 +get_prop(priv_app_36, appsearch_vm_prop)
-+allow system_server vendor_wfd_sys_prop:file r_file_perms;
-+allow system_server vendor_wfd_sys_debug_prop:file r_file_perms;
++get_prop(system_server, vendor_wfd_sys_prop)
++get_prop(system_server, vendor_wfd_sys_debug_prop)
 +
 +get_prop(flags_health_check, aac_drc_prop)
 +get_prop(flags_health_check, ab_update_gki_prop)
 +get_prop(priv_app_36, audio_config_prop)
 +get_prop(priv_app_36, avf_virtualizationservice_prop)
 +allow system_app sysfs_zram:file r_file_perms;
-+hal_client_domain(mediaprovider_app, vendor_hal_perf)
 +dontaudit flags_health_check property_type:file { open getattr map read };
 +dontaudit priv_app_36 property_type:file { open getattr map read };
 diff --git a/private/platform_app.te b/private/platform_app.te

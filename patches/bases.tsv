@@ -10,4 +10,4 @@ hardware/qcom-caf/sm8750/audio/primary-hal	b96746cdef87406a570e63c5a9a0cfd520411
 hardware/qcom-caf/sm8750/display/hal	e0dbc7d21ba894c58c20906bdcad21b381bcadb1
 system/media	e9f79f86df57d1bb0aa3b2e0eb7734423427aa50
 system/sepolicy	2c4ad26d16f8fd543e5b3b7387113d6f2705f1fb
-vendor/qcom/opensource/recovery-ext	ce8f5948ce633ffb44abfb9f295dc4fed7d29730
+device/qcom/sepolicy	775d3507ee4ce720c5fb8307660a2ec4b70c5e22
