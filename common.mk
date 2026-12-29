@@ -9,10 +9,14 @@
 # modules while the caf helper libraries are pulled in as dependencies.
 PRODUCT_SOONG_NAMESPACES += \
     vendor/qcom/opensource/data-ipa-cfg-mgr \
+    vendor/qcom/opensource/power \
     hardware/qcom/wlan/qcwcn \
     hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib \
     vendor/xiaomi/sm8750-common \
     vendor/xiaomi/haotian
+
+# vendor/xiaomi/sm8750-common provides the patched init.qti.display_boot module.
+PRODUCT_PACKAGES -= init.qti.display_boot.sh
 
 # Call the proprietary setup.
 $(call inherit-product, vendor/xiaomi/sm8750-common/sm8750-common-vendor.mk)
@@ -100,14 +104,12 @@ PRODUCT_PACKAGES += \
     audio.primary.default \
     audio.r_submix.default \
     audio.usb.default \
-    libaudiohalvendorextn \
-    qtiaudiohalvendorextn
+    libaudiohalvendorextn
 
 PRODUCT_PACKAGES += \
     libaudiochargerlistener \
     libaudiopreprocessing \
     libaudioserviceexampleimpl \
-    libbatterylistener \
     libbundleaidl \
     libcustomva_intf \
     libldnhncr \
@@ -115,9 +117,7 @@ PRODUCT_PACKAGES += \
     libdynproc \
     libdynamicsprocessingaidl \
     libeffectproxy \
-    libhfp_pal \
     libhotword_intf \
-    libfmpal \
     libloudnessenhanceraidl \
     libreverbaidl \
     libreverbwrapper \
@@ -254,10 +254,6 @@ PRODUCT_COPY_FILES += \
 # Linker config
 PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
     $(LOCAL_PATH)/configs/linker.config.json
-
-# Xiaomi Health
-PRODUCT_PACKAGES += \
-    vendor.xiaomi.hardware.health-service.default
 
 # Media
 PRODUCT_COPY_FILES += \
