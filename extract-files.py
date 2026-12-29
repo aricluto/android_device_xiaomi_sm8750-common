@@ -27,9 +27,6 @@ namespace_imports = [
     'hardware/qcom/wlan/qcwcn',
     'hardware/qcom-caf/sm8750',
     'hardware/xiaomi',
-    'vendor/qcom/opensource/commonsys/display',
-    'vendor/qcom/opensource/commonsys-intf/display',
-    'vendor/qcom/opensource/dataservices',
 ]
 
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
