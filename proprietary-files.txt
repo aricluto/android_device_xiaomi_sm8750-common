@@ -1,5 +1,6 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are extracted from Xiaomi 15 Pro (OS3.0.302.0.WOBCNXM) for haotian.
+## are extracted from Xiaomi 15 Pro (OS4.0.4.0.XOBCNXM baseline with selective
+## OS4.0.5.0.XOBCNXM components; see vendor/xiaomi/sm8750-common history).
 
 # ACDB
 vendor/etc/acdbdata/ffv_models/ffv__5.0.2_0.1__eai_4.8_enpu_v5.pmd
@@ -1927,3 +1928,83 @@ vendor/etc/hal_uuid_map_haotian.xml
 # vendor/lib64/libkeymaster_messages.so:vendor/lib64/libkeymaster_messages_prebuilt.so
 # vendor/lib64/libkeymaster_portable.so:vendor/lib64/libkeymaster_portable_prebuilt.so
 # vendor/lib64/android.se.omapi-V1-ndk.so  # provided by frameworks/base/omapi/aidl
+
+# Perf2 / QAPE / Snapdragon services runtime blobs (installed by vendor rules; extract only)
+vendor/etc/init/poweropt-service.rc;EXTRACT_ONLY
+vendor/etc/init/snapdragon_services.rc;EXTRACT_ONLY
+vendor/etc/init/vendor.qti.hardware.perf2-hal-service.rc;EXTRACT_ONLY
+vendor/etc/init/vendor.qti.hardware.servicetrackeraidl-service.rc;EXTRACT_ONLY
+vendor/etc/init/vendor.qti.qspmhal-service.rc;EXTRACT_ONLY
+vendor/etc/lm/AppClassifierFeature.xml;EXTRACT_ONLY
+vendor/etc/lm/LightningLaunchesFeature.xml;EXTRACT_ONLY
+vendor/etc/lm/PreKillFeature.xml;EXTRACT_ONLY
+vendor/etc/lm/PrefAppsFeature.xml;EXTRACT_ONLY
+vendor/etc/lm/ProCompFeature.xml;EXTRACT_ONLY
+vendor/etc/lm/QAPE.xml;EXTRACT_ONLY
+vendor/etc/lm/QGPE.xml;EXTRACT_ONLY
+vendor/etc/lm/QGPEActionMap.xml;EXTRACT_ONLY
+vendor/etc/lm/SagtFeature.xml;EXTRACT_ONLY
+vendor/etc/lm/SilkyScrollsFeature.xml;EXTRACT_ONLY
+vendor/etc/lm/prekill/prekill_2GB.data;EXTRACT_ONLY
+vendor/etc/lm/prekill/prekill_4GB.data;EXTRACT_ONLY
+vendor/etc/lm/prekill/prekill_6GB.data;EXTRACT_ONLY
+vendor/etc/perf/avcsysnodesconfigs.xml;EXTRACT_ONLY
+vendor/etc/perf/commonresourceconfigs.xml;EXTRACT_ONLY
+vendor/etc/perf/commonsysnodesconfigs.xml;EXTRACT_ONLY
+vendor/etc/perf/factorsconfig.xml;EXTRACT_ONLY
+vendor/etc/perf/perfboostsconfig.xml;EXTRACT_ONLY
+vendor/etc/perf/perfboostselection.xml;EXTRACT_ONLY
+vendor/etc/perf/perfconfigstore.xml;EXTRACT_ONLY
+vendor/etc/perf/qapeboostsconfig.xml;EXTRACT_ONLY
+vendor/etc/perf/qapeconfigstore.xml;EXTRACT_ONLY
+vendor/etc/perf/qapegameconfig.txt;EXTRACT_ONLY
+vendor/etc/perf/targetavcsysnodesconfigs.xml;EXTRACT_ONLY
+vendor/etc/perf/targetconfig.xml;EXTRACT_ONLY
+vendor/etc/perf/targetresourceconfigs.xml;EXTRACT_ONLY
+vendor/etc/perf/targetsysnodesconfigs.xml;EXTRACT_ONLY
+vendor/etc/perf/testcommonresourceconfigs.xml;EXTRACT_ONLY
+vendor/etc/perf/testtargetresourceconfigs.xml;EXTRACT_ONLY
+vendor/etc/perf/thermal-boost.conf;EXTRACT_ONLY
+vendor/etc/perf/thermalbreakboostconfig.xml;EXTRACT_ONLY
+vendor/etc/pwr/CameraPowerOptFeature.xml;EXTRACT_ONLY
+vendor/etc/pwr/GamePowerOptFeature.xml;EXTRACT_ONLY
+vendor/etc/pwr/OffScreenPowerOptFeature.xml;EXTRACT_ONLY
+vendor/etc/pwr/PSMPowerOptFeature.xml;EXTRACT_ONLY
+vendor/etc/pwr/PowerFeatureConfig.xml;EXTRACT_ONLY
+vendor/etc/pwr/VideoPowerOptFeature.xml;EXTRACT_ONLY
+vendor/etc/seccomp_policy/qspm.policy;EXTRACT_ONLY
+vendor/etc/sensors/javalibs/odpmanagerlib-aar;EXTRACT_ONLY
+vendor/etc/vintf/manifest/snapdragon_services.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/vendor.qti.hardware.power.powermodule.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/vendor.qti.hardware.servicetrackeraidl-service.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/vendor.qti.qspmhal-service.xml;EXTRACT_ONLY
+vendor/lib64/libaconfig_storage_read_api_cc.so;EXTRACT_ONLY
+vendor/lib64/libalsautilsv2.so;EXTRACT_ONLY
+vendor/lib64/libaudioaidlcommon.so;EXTRACT_ONLY
+vendor/lib64/libflatbuffers-cpp.so;EXTRACT_ONLY
+vendor/lib64/libmediautils_vendor.so;EXTRACT_ONLY
+vendor/lib64/libtinyalsa.so;EXTRACT_ONLY
+vendor/lib64/libtinyalsav2.so;EXTRACT_ONLY
+vendor/lib64/server_configurable_flags.so;EXTRACT_ONLY
+
+# Codec2 VINTF manifests (referenced by BoardConfig/DEVICE_MANIFEST; extract only)
+vendor/etc/vintf/manifest/c2_manifest_vendor.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml;EXTRACT_ONLY
+
+# StrongBox support base/duplicate libs (actual StrongBox runtime lives in vendor/xiaomi/haotian; extract only)
+vendor/lib64/lib_android_keymaster_keymint_utils.so;EXTRACT_ONLY
+vendor/lib64/lib_android_keymaster_keymint_utils.so:vendor/lib64/lib_android_keymaster_keymint_utils_prebuilt.so;EXTRACT_ONLY
+vendor/lib64/libcppbor.so;EXTRACT_ONLY
+vendor/lib64/libcppbor.so:vendor/lib64/libcppbor_prebuilt.so;EXTRACT_ONLY
+vendor/lib64/libcppbor_external.so;EXTRACT_ONLY
+vendor/lib64/libcppbor_external.so:vendor/lib64/libcppbor_external_prebuilt.so;EXTRACT_ONLY
+vendor/lib64/libcppcose_rkp.so;EXTRACT_ONLY
+vendor/lib64/libcppcose_rkp.so:vendor/lib64/libcppcose_rkp_prebuilt.so;EXTRACT_ONLY
+vendor/lib64/libkeymaster_messages.so;EXTRACT_ONLY
+vendor/lib64/libkeymaster_messages.so:vendor/lib64/libkeymaster_messages_prebuilt.so;EXTRACT_ONLY
+vendor/lib64/libkeymaster_portable.so;EXTRACT_ONLY
+vendor/lib64/libkeymaster_portable.so:vendor/lib64/libkeymaster_portable_prebuilt.so;EXTRACT_ONLY
+vendor/lib64/libsoft_attestation_cert.so;EXTRACT_ONLY
+vendor/lib64/libsoft_attestation_cert.so:vendor/lib64/libsoft_attestation_cert_prebuilt.so;EXTRACT_ONLY
+vendor/lib64/android.se.omapi-V1-ndk.so;EXTRACT_ONLY
