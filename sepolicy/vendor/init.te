@@ -1,5 +1,6 @@
 set_prop(vendor_init, vendor_camera_prop)
 set_prop(vendor_init, vendor_deviceid_prop)
+set_prop(vendor_init, vendor_data_shsusr_prop)
 set_prop(vendor_init, vendor_displayfeature_prop)
 set_prop(vendor_init, vendor_fp_prop)
 set_prop(vendor_init, vendor_mischeck_prop)
